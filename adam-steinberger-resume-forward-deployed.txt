@@ -20,7 +20,11 @@ The Vibey Project (open source) | Greenville, SC
 Creator and maintainer | Aug 2026 – Present
 - vibey (MIT; on PyPI as vibey-engine). A conductor that carries a change from a spec interview through design, build and review, handing work between Claude Code, OpenAI Codex, Cursor Agent, Google Antigravity and local open-weight models, and asking a person only for the decisions that are theirs to make. AI coding agents build it, and they answer to its own CI gates.
 - Nothing is lost when an agent dies. Every decision, finding and handoff is a row in an append-only PostgreSQL ledger. Workers claim jobs under SKIP LOCKED leases, and a handoff to another vendor must pass a model-free no-loss check or it retries, escalates or waits for a person. A chaos test runs 500 jobs on 8 workers, crashes a fifth of them mid-job, and passes only if no job is lost or run twice.
-- Held to its own gates. 100% branch-coverage floors in CI, 86 architecture decision records, and a Helm chart (KEDA, kopf operator) installed on minikube in CI. In its first two months: 596 merged pull requests and 25 releases. The design is a paper; the documentation is a book.
+- Held to its own gates. 100% branch-coverage floors in CI, 86 architecture decision records, and a Helm chart (KEDA, kopf operator) installed on minikube in CI. In its first two months: 596 merged pull requests and 25 releases.
+
+engineering-influence (open source) | Greenville, SC
+Creator and maintainer | Nov 2026 – Present
+- engineering-influence (MIT; on PyPI). Writes a complete book on a free local model and builds the KDP package: 9 to 12 hours per book, resumable after a crash, reviewed by a person before publication. A 100% branch-coverage gate; stable 1.0 in three weeks.
 
 The Vizius Group | Greenville, SC
 Senior Azure and AI Development Engineer | Sep 2025 – Aug 2026
@@ -29,7 +33,7 @@ Senior Azure and AI Development Engineer | Sep 2025 – Aug 2026
 - AI governance gateway (sole architect, ~54k lines). One OpenAI-compatible API in front of Azure AI, Anthropic, OpenAI, Cursor, Grok and Gemini, with per-project allowlists and fallback policy, Redis rate limits, per-call cost attribution with hard spend caps, and an HMAC-signed, hash-chained, write-once audit trail. Callers authenticate with Entra ID over workload identity, so no API keys sit in the path; agent sandboxing, egress policy and SSRF checks map to the OWASP LLM Top 10 and NIST AI RMF. Three product teams moved onto it and retired their app-held credentials.
 - Identity governance as code (sole author, two control planes). A Kubernetes operator (kopf) that reconciles directory governance against Git-declared custom resources, with fully secretless multi-tenant auth and an LLM that drafts pull requests for judgment calls. A second platform manages 40 identity-provider resource kinds with drift classification: safe drift is fixed automatically, destructive changes wait for a pull request and a human approval, and any point in time can be restored. A versioned, idempotent sync API for 114+ directory groups replaced a low-code workflow.
 - Regulated advisory. Identity-governance advisory for a SOX-regulated enterprise of about 5,700 identities: a platform decision report, API/SDK/MCP coverage across eight platforms, GxP-classified functional specifications and SOX-to-IAM risk mapping. Also a white paper on export-control compliance and cloud enclave architecture, written from recorded expert interviews, and an AI vendor-terms comparison for legal and procurement.
-- Also. A multi-system ticket relay (N-way sync, 653 tests, 93% coverage, mypy --strict); a multi-tenant observability portal; five architecture document sets, about 180 pages; the Security-First Scrum framework and training manuals; mentoring junior developers on three projects.
+- Also. A multi-system ticket relay (N-way sync, 653 tests); a multi-tenant observability portal; five architecture document sets, about 180 pages; the Security-First Scrum framework and training manuals; mentoring junior developers on three projects.
 
 The Apologist Project | Remote
 Volunteer Software Architect | Apr 2026 – Present
@@ -57,19 +61,19 @@ EARLIER EXPERIENCE
 
 SKILLS
 - AI & LLM systems: Multi-vendor LLM gateways with cost and policy governance, agent sandboxing and egress policy, multi-agent orchestration, MCP servers, RAG (pgvector, FAISS, Azure AI Search, Pinecone), human-in-the-loop gating, structured outputs; Claude, Azure OpenAI/Foundry, GPT, Gemini, Mistral, vLLM, Ollama
-- Data & integration: PostgreSQL, Snowflake, SQL Server, Oracle, MongoDB, Redis; ETL and API integrations (HubSpot, SharePoint, Salesforce, Microsoft Graph); event-driven pipelines (Service Bus, Event Hubs); data-quality gates
+- Data & integration: PostgreSQL, Snowflake, SQL Server, Oracle, MongoDB, Redis, RabbitMQ; ETL and API integrations (HubSpot, SharePoint, Salesforce, Microsoft Graph); event-driven pipelines (Service Bus, Event Hubs); data-quality gates
 - Languages: Python 3.12 (FastAPI, SQLAlchemy 2, Pydantic, kopf), TypeScript/NestJS, Next.js + React, C#/.NET, Java Spring Boot, SQL, KQL, Bash, gRPC/REST, OpenAPI
 - Platform & security: Kubernetes (AKS, KEDA), Terraform, Helm, GitOps, GitHub Actions; Entra ID, Okta, SAML/OIDC, workload identity; STRIDE threat modeling, SOC 2 readiness, OWASP LLM Top 10
 - Delivery: Discovery, a written solution, decomposition into work, then a mentored handoff; executive summaries for stakeholders; Scrum (CSM); author of Security-First Scrum
 
 OPEN SOURCE
-- vibey (https://github.com/the-vibey-project/vibey): Conductor for AI coding agents, five engine runners, the vibey-gh release tool, vibey-bootstrap and krypton apps for desktop, mobile, web and VS Code. MIT; pip install vibey-engine. Contributors welcome.
+- vibey (https://github.com/the-vibey-project/vibey): Conductor for AI coding agents with five engine runners, the vibey-gh release tool and krypton apps. MIT; pip install vibey-engine.
 - vibey-skills (https://github.com/the-vibey-project/vibey): A 149-plugin Claude Code skills marketplace, shipped inside vibey.
 Volunteer with me: https://vibewithadam.matthewsteinberger.com/join-me
 
 PUBLICATIONS
 - Ledger-Mediated Orchestration: Vendor-Independent Autonomous Software Delivery over a Pool of Coding Agents. Paper describing vibey's design (not peer reviewed). (https://the-vibey-project.github.io/vibey/main/paper.pdf)
-- Novice to Navigator: Your Guide to AI Chatbots for Business. Plain-English guide to RAG chatbots for decision-makers; first edition free online (ISBN 979-8274310628). (https://vibewithadam.matthewsteinberger.com/novice-to-navigator)
+- Novice to Navigator: Your Guide to AI Chatbots for Business. Plain-English guide to RAG chatbots for decision-makers; free online (ISBN 979-8274310628). (https://vibewithadam.matthewsteinberger.com/novice-to-navigator)
 
 EDUCATION & CERTIFICATION
 - Skidmore College, B.A., Computer Science (2010–2012)

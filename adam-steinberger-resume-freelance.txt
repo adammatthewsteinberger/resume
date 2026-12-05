@@ -35,6 +35,10 @@ Creator and maintainer | Aug 2026 – Present
 - vibey (MIT; on PyPI as vibey-engine). A conductor that carries a change from a spec interview through design, build and review, handing work between Claude Code, OpenAI Codex, Cursor Agent, Google Antigravity and local open-weight models, and asking a person only for the decisions that are theirs to make. AI coding agents build it, and they answer to its own CI gates.
 - Nothing is lost when an agent dies. Every decision, finding and handoff is a row in an append-only PostgreSQL ledger. Workers claim jobs under SKIP LOCKED leases, and a handoff to another vendor must pass a model-free no-loss check or it retries, escalates or waits for a person. A chaos test runs 500 jobs on 8 workers, crashes a fifth of them mid-job, and passes only if no job is lost or run twice.
 
+engineering-influence (open source) | Greenville, SC
+Creator and maintainer | Nov 2026 – Present
+- engineering-influence (MIT; on PyPI). Writes a complete book on a free local model and builds the KDP package: 9 to 12 hours per book, resumable after a crash, reviewed by a person before publication. A 100% branch-coverage gate; stable 1.0 in three weeks.
+
 The Vizius Group | Greenville, SC
 Senior Azure and AI Development Engineer | Sep 2025 – Aug 2026
 - AI governance gateway (sole architect, ~54k lines). One OpenAI-compatible API in front of Azure AI, Anthropic, OpenAI, Cursor, Grok and Gemini, with per-project allowlists and fallback policy, Redis rate limits, per-call cost attribution with hard spend caps, and an HMAC-signed, hash-chained, write-once audit trail. Callers authenticate with Entra ID over workload identity, so no API keys sit in the path; agent sandboxing, egress policy and SSRF checks map to the OWASP LLM Top 10 and NIST AI RMF. Three product teams moved onto it and retired their app-held credentials.
@@ -67,13 +71,13 @@ SKILLS
 - Languages: Python 3.12 (FastAPI, SQLAlchemy 2, Pydantic, kopf), TypeScript/NestJS, Next.js + React, C#/.NET, Java Spring Boot, SQL, KQL, Bash, gRPC/REST, OpenAPI
 
 OPEN SOURCE
-- vibey (https://github.com/the-vibey-project/vibey): Conductor for AI coding agents, five engine runners, the vibey-gh release tool, vibey-bootstrap and krypton apps for desktop, mobile, web and VS Code. MIT; pip install vibey-engine. Contributors welcome.
+- vibey (https://github.com/the-vibey-project/vibey): Conductor for AI coding agents with five engine runners, the vibey-gh release tool and krypton apps. MIT; pip install vibey-engine.
 - vibey-skills (https://github.com/the-vibey-project/vibey): A 149-plugin Claude Code skills marketplace, shipped inside vibey.
 Volunteer with me: https://vibewithadam.matthewsteinberger.com/join-me
 
 PUBLICATIONS
 - Ledger-Mediated Orchestration: Vendor-Independent Autonomous Software Delivery over a Pool of Coding Agents. Paper describing vibey's design (not peer reviewed). (https://the-vibey-project.github.io/vibey/main/paper.pdf)
-- Novice to Navigator: Your Guide to AI Chatbots for Business. Plain-English guide to RAG chatbots for decision-makers; first edition free online (ISBN 979-8274310628). (https://vibewithadam.matthewsteinberger.com/novice-to-navigator)
+- Novice to Navigator: Your Guide to AI Chatbots for Business. Plain-English guide to RAG chatbots for decision-makers; free online (ISBN 979-8274310628). (https://vibewithadam.matthewsteinberger.com/novice-to-navigator)
 
 EDUCATION & CERTIFICATION
 - Skidmore College, B.A., Computer Science (2010–2012)

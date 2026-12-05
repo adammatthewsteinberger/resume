@@ -2,7 +2,7 @@
 
 > Staff Software Engineer · AI platforms, identity and agent infrastructure. I build AI platforms that other teams can safely build on: no stored secrets, every call on the record, and a person signing off on anything that can't be undone.
 
-For 14 years I've built production software for insurance, lending, healthcare and security teams. Lately I build the controls that let AI run safely inside them. My work is identity-first: workload identity instead of stored keys, audit trails that can't be quietly edited, and policy kept in Git where it can be reviewed. I write the architecture down before the code, train the people who will own it, and hand over systems that keep running after I leave. Since August I've built vibey in the open: a conductor for AI coding agents.
+For 14 years I've built production software for insurance, lending, healthcare and security teams. Lately I build the controls that let AI run safely inside them. My work is identity-first: workload identity instead of stored keys, audit trails that can't be quietly edited, and policy kept in Git where it can be reviewed. I write the architecture down before the code, train the people who will own it, and hand over systems that keep running after I leave. Since August I've built vibey in the open, a conductor for AI coding agents, and since November engineering-influence, a book writer.
 
 Available now for Staff+ engineering roles and fixed-scope contract work. US-remote.
 
@@ -18,6 +18,7 @@ Key facts, each traceable to the résumé and to public repositories:
 - [vibey documentation](https://the-vibey-project.github.io/vibey/main/): install, architecture, decision records
 - [Ledger-Mediated Orchestration (paper)](https://the-vibey-project.github.io/vibey/main/paper.pdf): vibey's design (not peer reviewed)
 - [Contribute to vibey](https://github.com/the-vibey-project/vibey/blob/develop/CONTRIBUTING.md): how to start
+- [engineering-influence](https://github.com/adammatthewsteinberger/engineering-influence): writes a complete book from an idea on a free local model and builds the KDP package; MIT; pip install engineering-influence
 
 ## Fixed-scope engagements
 

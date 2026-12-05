@@ -12,7 +12,7 @@ Greenville, SC (US remote) · [+1-864-517-4117](tel:+18645174117) · [adam@matth
 
 **[Contribute to vibey](#open-source)** · [Hire me for a fixed-scope project](#fixed-scope-engagements) · [Hire me full-time](#experience)
 
-For 14 years I've built production software for insurance, lending, healthcare and security teams. Lately I build the controls that let AI run safely inside them. My work is identity-first: workload identity instead of stored keys, audit trails that can't be quietly edited, and policy kept in Git where it can be reviewed. I write the architecture down before the code, train the people who will own it, and hand over systems that keep running after I leave. Since August I've built vibey in the open: a conductor for AI coding agents.
+For 14 years I've built production software for insurance, lending, healthcare and security teams. Lately I build the controls that let AI run safely inside them. My work is identity-first: workload identity instead of stored keys, audit trails that can't be quietly edited, and policy kept in Git where it can be reviewed. I write the architecture down before the code, train the people who will own it, and hand over systems that keep running after I leave. Since August I've built vibey in the open, a conductor for AI coding agents, and since November engineering-influence, a book writer.
 
 ## Open source
 
@@ -33,6 +33,14 @@ Setup, including PostgreSQL, is in the [install guide](https://github.com/the-vi
 [Contributing](https://github.com/the-vibey-project/vibey/blob/develop/CONTRIBUTING.md) · [Open issues](https://github.com/the-vibey-project/vibey/issues) · [Docs](https://the-vibey-project.github.io/vibey/main/) · [Volunteer with me](https://vibewithadam.matthewsteinberger.com/join-me)
 
 **This repository is a small tool too.** [`tools/build_resume.py`](tools/build_resume.py) is one Python file that renders this page, the PDF, Word and text résumés, a [JSON Resume](resume.json) file and [`llms.txt`](llms.txt) from a single set of facts, so no format can drift from another. The code is MIT; fork it for your own résumé.
+
+**[engineering-influence](https://github.com/adammatthewsteinberger/engineering-influence)** is the newest. Give it an idea and it writes a complete book, non-fiction or a novel, with nobody in the loop, then builds what Amazon KDP asks for: interior PDF, EPUB, covers, listing and a quality report. A free model on your own machine does the writing, a book takes 9 to 12 hours, and `--resume` picks up after a crash without redoing finished work. You read the book before you publish it; nothing is uploaded for you.
+
+```bash
+uv tool install engineering-influence    # then: ei doctor --ready
+```
+
+[Source and install guide](https://github.com/adammatthewsteinberger/engineering-influence) · [Package on PyPI](https://pypi.org/project/engineering-influence/) · [Decision records](https://github.com/adammatthewsteinberger/engineering-influence/tree/main/docs/adr)
 
 ## Fixed-scope engagements
 
@@ -72,7 +80,12 @@ Each is a fixed price, quoted after the written intake. Proof and full scope for
 
 - **vibey** _(MIT; on PyPI as vibey-engine)_. A conductor that carries a change from a spec interview through design, build and review, handing work between Claude Code, OpenAI Codex, Cursor Agent, Google Antigravity and local open-weight models, and asking a person only for the decisions that are theirs to make. AI coding agents build it, and they answer to its own CI gates.
 - **Nothing is lost when an agent dies.** Every decision, finding and handoff is a row in an append-only PostgreSQL ledger. Workers claim jobs under SKIP LOCKED leases, and a handoff to another vendor must pass a model-free no-loss check or it retries, escalates or waits for a person. A chaos test runs 500 jobs on 8 workers, crashes a fifth of them mid-job, and passes only if **no job is lost or run twice**.
-- **Held to its own gates.** 100% branch-coverage floors in CI, 86 architecture decision records, and a Helm chart (KEDA, kopf operator) installed on minikube in CI. In its first two months: 596 merged pull requests and 25 releases. The design is a paper; the documentation is a book.
+- **Held to its own gates.** 100% branch-coverage floors in CI, 86 architecture decision records, and a Helm chart (KEDA, kopf operator) installed on minikube in CI. In its first two months: 596 merged pull requests and 25 releases.
+
+### engineering-influence (open source)
+**Creator and maintainer** · Nov 2026 – Present · Greenville, SC
+
+- **engineering-influence** _(MIT; on PyPI)_. Writes a complete book on a free local model and builds the KDP package: **9 to 12 hours per book**, resumable after a crash, reviewed by a person before publication. A 100% branch-coverage gate; **stable 1.0 in three weeks.**
 
 ### The Vizius Group
 **Senior Azure and AI Development Engineer** · Sep 2025 – Aug 2026 · Greenville, SC
@@ -83,7 +96,7 @@ Each is a fixed price, quoted after the written intake. Proof and full scope for
 - **Technical report platform** _(lead, ~54k lines)_. Turns electrical-testing instrument data into standards-aware client reports: mail-webhook ingestion with per-document fan-out, a multi-vendor parser seam, a deterministic deficiency analyzer with LLM review, and blocking data-quality gates. Added SAML 2.0 and Entra dual-issuer SSO, replaced a shared API key with per-user bearer auth, and wrote the SOC 2 readiness assessment, STRIDE threat model and ADRs. **Ended silent false-success deploys.**
 - **Secretless DevSecOps.** OIDC workload identity federation for 20 CI workflows across 9 repositories; supply-chain pipelines with SAST, SCA, IaC and secret scanning, SBOMs, keyless signing and policy-as-code admission. My own security reviews **caught an auth bypass, path traversal, SSRF, a timing-unsafe comparison, query injection and an over-scoped CI credential before release**. Led a cross-tenant production migration onto OIDC and least-privilege RBAC.
 - **Shared platform library.** The firm's Python library for logging, alerting, dead-letter consumers and the outbox pattern, through three major versions; **adopted by 17+ repositories** and four platforms. It lives on in the open as vibey-bootstrap, part of vibey.
-- **Also.** A multi-system ticket relay (N-way sync, 653 tests, 93% coverage, mypy --strict); a multi-tenant observability portal; five architecture document sets, about 180 pages; the *Security-First Scrum* framework and training manuals; mentoring junior developers on three projects.
+- **Also.** A multi-system ticket relay (N-way sync, 653 tests); a multi-tenant observability portal; five architecture document sets, about 180 pages; the *Security-First Scrum* framework and training manuals; mentoring junior developers on three projects.
 
 ### The Apologist Project
 **Volunteer Software Architect** · Apr 2026 – Present · Remote
@@ -123,7 +136,7 @@ Each is a fixed price, quoted after the written intake. Proof and full scope for
 ## Publications
 
 - **[Ledger-Mediated Orchestration: Vendor-Independent Autonomous Software Delivery over a Pool of Coding Agents](https://the-vibey-project.github.io/vibey/main/paper.pdf)**. Paper describing vibey's design (not peer reviewed).
-- **[Novice to Navigator: Your Guide to AI Chatbots for Business](https://vibewithadam.matthewsteinberger.com/novice-to-navigator)**. Plain-English guide to RAG chatbots for decision-makers; first edition free online (ISBN 979-8274310628).
+- **[Novice to Navigator: Your Guide to AI Chatbots for Business](https://vibewithadam.matthewsteinberger.com/novice-to-navigator)**. Plain-English guide to RAG chatbots for decision-makers; free online (ISBN 979-8274310628).
 
 ## Education & certification
 

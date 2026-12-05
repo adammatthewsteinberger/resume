@@ -21,8 +21,11 @@ They never change a fact. Bullets are written once, in EXPERIENCE, and reference
 Sources of truth: LinkedIn profile export (2026-08-18), vibewithadam.matthewsteinberger.com,
 GitHub, PyPI, and the-vibey-project/vibey at vibey-v4.2.0 (vibey figures measured 2026-10-07:
 86 ADRs, 25 releases, 596 merged PRs, 149-plugin skills marketplace, chaos test at
-tests/infrastructure/db/test_chaos.py, 100% branch-coverage floors in ci.yml). No invented
-metrics. When a figure changes, change it here and rebuild.
+tests/infrastructure/db/test_chaos.py, 100% branch-coverage floors in ci.yml).
+engineering-influence figures measured 2026-12-05 at v1.0.1 (first commit 2026-11-03, v1.0.0
+2026-11-25): 56,606 lines under src/, 5,108 test functions, 18 ADRs, fail_under = 100 with branch
+coverage in pyproject.toml. "9 to 12 hours per book" is the author's own measurement of a full
+run, not something recorded in the repository. No invented metrics. When a figure changes, change it here and rebuild.
 
 Usage:
     python tools/build_resume.py [OUT_DIR] [--no-pdf]
@@ -50,6 +53,8 @@ VIBEY = "https://github.com/the-vibey-project/vibey"
 VIBEY_DOCS = "https://the-vibey-project.github.io/vibey/main/"
 VIBEY_PYPI = "https://pypi.org/project/vibey-engine/"
 PAPER_URL = "https://the-vibey-project.github.io/vibey/main/paper.pdf"
+EI = "https://github.com/adammatthewsteinberger/engineering-influence"
+EI_PYPI = "https://pypi.org/project/engineering-influence/"
 JOIN_ME = SITE + "/join-me"
 
 # ---------------------------------------------------------------- identity
@@ -78,7 +83,8 @@ EXPERIENCE = [
     {
         "key": "vibey", "org": "The Vibey Project (open source)", "loc": "Greenville, SC",
         "role": "Creator and maintainer", "start": "2026-08", "end": None,
-        "url": VIBEY, "kind": "project",
+        "url": VIBEY, "kind": "project", "project": "vibey",
+        "keywords": ["agent orchestration", "PostgreSQL", "Python", "MIT"],
         "bullets": {
             "what": "**vibey** _(MIT; on PyPI as vibey-engine)_. A conductor that carries a change from a spec "
                     "interview through design, build and review, handing work between Claude Code, OpenAI Codex, "
@@ -91,7 +97,18 @@ EXPERIENCE = [
                       "only if **no job is lost or run twice**.",
             "gates": "**Held to its own gates.** 100% branch-coverage floors in CI, 86 architecture decision records, "
                      "and a Helm chart (KEDA, kopf operator) installed on minikube in CI. In its first two months: 596 "
-                     "merged pull requests and 25 releases. The design is a paper; the documentation is a book.",
+                     "merged pull requests and 25 releases.",
+        },
+    },
+    {
+        "key": "ei", "org": "engineering-influence (open source)", "loc": "Greenville, SC",
+        "role": "Creator and maintainer", "start": "2026-11", "end": None,
+        "url": EI, "kind": "project", "project": "engineering-influence",
+        "keywords": ["book generation", "pipeline orchestration", "Python", "MIT"],
+        "bullets": {
+            "what": "**engineering-influence** _(MIT; on PyPI)_. Writes a complete book on a free local model and "
+                    "builds the KDP package: **9 to 12 hours per book**, resumable after a crash, reviewed by a "
+                    "person before publication. A 100% branch-coverage gate; **stable 1.0 in three weeks.**",
         },
     },
     {
@@ -140,8 +157,8 @@ EXPERIENCE = [
                      "version vectors, echo suppression, a conflict-policy engine, and edge HMAC verification with "
                      "per-tenant secrets in a vault. 653 tests at 93% coverage, mypy --strict clean, with property, "
                      "mutation and chaos tests showing convergence.",
-            "also": "**Also.** A multi-system ticket relay (N-way sync, 653 tests, 93% coverage, mypy --strict); a "
-                    "multi-tenant observability portal; five architecture document sets, about 180 pages; the "
+            "also": "**Also.** A multi-system ticket relay (N-way sync, 653 tests); a multi-tenant observability "
+                    "portal; five architecture document sets, about 180 pages; the "
                     "*Security-First Scrum* framework and training manuals; mentoring junior developers on three projects.",
         },
     },
@@ -202,8 +219,8 @@ EARLIER = [
 
 OPEN_SOURCE = [
     ("vibey", VIBEY,
-     "Conductor for AI coding agents, five engine runners, the vibey-gh release tool, vibey-bootstrap and "
-     "krypton apps for desktop, mobile, web and VS Code. MIT; pip install vibey-engine. Contributors welcome."),
+     "Conductor for AI coding agents with five engine runners, the vibey-gh release tool and krypton apps. "
+     "MIT; pip install vibey-engine."),
     ("vibey-skills", VIBEY,
      "A 149-plugin Claude Code skills marketplace, shipped inside vibey."),
 ]
@@ -212,7 +229,7 @@ PUBLICATIONS = [
     ("Ledger-Mediated Orchestration: Vendor-Independent Autonomous Software Delivery over a Pool of Coding Agents",
      "Paper describing vibey's design (not peer reviewed).", PAPER_URL, "2026"),
     ("Novice to Navigator: Your Guide to AI Chatbots for Business",
-     "Plain-English guide to RAG chatbots for decision-makers; first edition free online (ISBN 979-8274310628).",
+     "Plain-English guide to RAG chatbots for decision-makers; free online (ISBN 979-8274310628).",
      SITE + "/novice-to-navigator", "2025"),
 ]
 
@@ -247,7 +264,7 @@ SKILL_SETS = {
                 "pytest, Hypothesis, mutation and chaos testing, contract and end-to-end tests, mypy --strict, ruff, "
                 "import-linter-enforced onion architecture"),
     "data": ("Data & integration",
-             "PostgreSQL, Snowflake, SQL Server, Oracle, MongoDB, Redis; ETL and API integrations (HubSpot, SharePoint, "
+             "PostgreSQL, Snowflake, SQL Server, Oracle, MongoDB, Redis, RabbitMQ; ETL and API integrations (HubSpot, SharePoint, "
              "Salesforce, Microsoft Graph); event-driven pipelines (Service Bus, Event Hubs); data-quality gates"),
     "platform_fd": ("Platform & security",
                     "Kubernetes (AKS, KEDA), Terraform, Helm, GitOps, GitHub Actions; Entra ID, Okta, SAML/OIDC, workload "
@@ -444,7 +461,8 @@ VARIANTS = {
                    "identity-first: workload identity instead of stored keys, audit trails that can't be quietly "
                    "edited, and policy kept in Git where it can be reviewed. I write the architecture down before the "
                    "code, train the people who will own it, and hand over systems that keep running after I leave. "
-                   "Since August I've built vibey in the open: a conductor for AI coding agents.",
+                   "Since August I've built vibey in the open, a conductor for AI coding agents, and "
+                   "since November engineering-influence, a book writer.",
         "highlights": [
             "**Platforms other teams adopted.** Sole architect of a policy-enforced LLM gateway that three product "
             "teams moved onto, and they retired the credentials their apps held. My platform library runs in 17+ repositories.",
@@ -458,13 +476,14 @@ VARIANTS = {
         "skills": ["ai", "identity", "security", "platform", "languages"],
         "bullets": {
             "vibey": ["what", "ledger", "gates"],
+            "ei": ["what"],
             "vizius": ["gateway", "identity", "payroll", "reports", "devsecops", "library", "also"],
             "llc": ["chatbots", "review"],
         },
         "keywords": ["Staff Software Engineer", "AI platform engineering", "agent orchestration", "LLM gateway",
                      "AI governance", "identity and access management", "workload identity", "secretless CI/CD",
-                     "Kubernetes", "Python", "open source", "vibey", "RAG chatbot", "AI security review",
-                     "freelance AI engineer"],
+                     "Kubernetes", "Python", "open source", "vibey", "engineering-influence", "long-running AI pipelines",
+                     "RAG chatbot", "AI security review", "freelance AI engineer"],
     },
     "freelance": {
         "stem": "adam-steinberger-resume-freelance",
@@ -487,12 +506,13 @@ VARIANTS = {
             "pre-release reviews that caught an auth bypass, path traversal and SSRF.",
         ],
         "services": True,
-        "order": ["llc", "vibey", "vizius", "apologist", "limaone"],
+        "order": ["llc", "vibey", "ei", "vizius", "apologist", "limaone"],
         "skills": ["ai", "security", "identity", "languages"],
         "bullets": {
             "llc": ["chatbots", "review", "push"],
             "vizius": ["gateway", "identity", "reports", "devsecops"],
             "vibey": ["what", "ledger"],
+            "ei": ["what"],
         },
         "keywords": ["freelance AI engineer", "AI consultant", "RAG chatbot", "LLM gateway", "AI security review",
                      "SOC 2 readiness", "OWASP LLM Top 10", "Okta", "Microsoft Entra ID", "fixed-price",
@@ -521,6 +541,7 @@ VARIANTS = {
         "skills": ["identity", "security", "ai", "platform", "languages"],
         "bullets": {
             "vibey": ["what", "ledger", "gates"],
+            "ei": ["what"],
             "vizius": ["identity", "gateway", "devsecops", "advisory", "payroll", "reports", "library", "also"],
             "llc": ["chatbots", "review"],
         },
@@ -553,6 +574,7 @@ VARIANTS = {
         "skills": ["ai", "data", "languages", "platform_fd", "delivery"],
         "bullets": {
             "vibey": ["what", "ledger", "gates"],
+            "ei": ["what"],
             "vizius": ["payroll", "reports", "gateway", "identity", "advisory", "also"],
             "llc": ["chatbots", "review", "push"],
         },
@@ -563,7 +585,7 @@ VARIANTS = {
 }
 
 # Experience order per variant: open source first, because it is current and public.
-ORDER = ["vibey", "vizius", "apologist", "llc", "limaone"]
+ORDER = ["vibey", "ei", "vizius", "apologist", "llc", "limaone"]
 
 # ---------------------------------------------------------------- helpers
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
@@ -704,6 +726,19 @@ def md():
         "file that renders this page, the PDF, Word and text résumés, a [JSON Resume](resume.json) file and "
         "[`llms.txt`](llms.txt) from a single set of facts, so no format can drift from another. The code is MIT; "
         "fork it for your own résumé.",
+        "",
+        f"**[engineering-influence]({EI})** is the newest. Give it an idea and it writes a complete book, "
+        "non-fiction or a novel, with nobody in the loop, then builds what Amazon KDP asks for: interior PDF, EPUB, "
+        "covers, listing and a quality report. A free model on your own machine does the writing, a book takes 9 to "
+        "12 hours, and `--resume` picks up after a crash without redoing finished work. You read the book before you "
+        "publish it; nothing is uploaded for you.",
+        "",
+        "```bash",
+        "uv tool install engineering-influence    # then: ei doctor --ready",
+        "```",
+        "",
+        f"[Source and install guide]({EI}) · [Package on PyPI]({EI_PYPI}) · "
+        f"[Decision records]({EI}/tree/main/docs/adr)",
         "",
     ]
 
@@ -951,8 +986,9 @@ def json_ld(v):
         "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": c,
                            "recognizedBy": {"@type": "Organization", "name": o}} for c, o, _ in CERTS],
         "subjectOf": [{"@type": "CreativeWork", "name": t, "url": u} for t, _, u, _ in PUBLICATIONS]
-                     + [{"@type": "SoftwareSourceCode", "name": "vibey", "codeRepository": VIBEY,
-                         "license": "https://opensource.org/licenses/MIT"}],
+                     + [{"@type": "SoftwareSourceCode", "name": n, "codeRepository": r,
+                         "license": "https://opensource.org/licenses/MIT"}
+                        for n, r in (("vibey", VIBEY), ("engineering-influence", EI))],
     }
 
 
@@ -984,10 +1020,10 @@ def json_resume():
     work, volunteer, projects = [], [], []
     for e, bullets in jobs(v):
         if e.get("kind") == "project":
-            projects.append({"name": "vibey", "description": plain(bullets[0]), "url": VIBEY,
+            projects.append({"name": e["project"], "description": plain(bullets[0]), "url": e["url"],
                              "startDate": e["start"], "roles": [e["role"]],
                              "highlights": [plain(b) for b in bullets[1:]],
-                             "keywords": ["agent orchestration", "PostgreSQL", "Python", "MIT"]})
+                             "keywords": e["keywords"]})
         elif e.get("kind") == "volunteer":
             d = entry(e, bullets)
             volunteer.append({"organization": d.pop("name"), **d})
@@ -1031,6 +1067,8 @@ def llms_txt():
     L.append(f"- [vibey documentation]({VIBEY_DOCS}): install, architecture, decision records")
     L.append(f"- [Ledger-Mediated Orchestration (paper)]({PAPER_URL}): vibey's design (not peer reviewed)")
     L.append(f"- [Contribute to vibey]({VIBEY}/blob/develop/CONTRIBUTING.md): how to start")
+    L.append(f"- [engineering-influence]({EI}): writes a complete book from an idea on a free local model and "
+             "builds the KDP package; MIT; pip install engineering-influence")
     L += ["", "## Fixed-scope engagements", "",
           "Available for contract work, each engagement a fixed scope with a written acceptance checklist. "
           "AI use is disclosed: " + AI_USE, ""]
