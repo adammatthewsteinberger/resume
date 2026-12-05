@@ -78,6 +78,14 @@ For 14 years I've built production software, and lately I've written it up as ca
 \end{itemize}
 \Needspace{4\baselineskip}
 \vspace{3pt}
+\noindent{\bfseries\fontsize{10pt}{13pt}\selectfont engineering-influence (open source)} \hfill {\color{muted}\szmeta Nov 2026 – Present}\\[1pt]
+{\itshape Creator and maintainer}{\color{muted}\ \textbullet\ Greenville, SC}
+\vspace{2pt}
+\begin{itemize}
+\item \textbf{engineering-influence} {\color{muted}(MIT; on PyPI)}. Writes a complete book on a free local model and builds the KDP package: \textbf{9 to 12 hours per book}, resumable after a crash, reviewed by a person before publication. A 100\% branch-coverage gate; \textbf{stable 1.0 in three weeks.}
+\end{itemize}
+\Needspace{4\baselineskip}
+\vspace{3pt}
 \noindent{\bfseries\fontsize{10pt}{13pt}\selectfont The Vizius Group} \hfill {\color{muted}\szmeta Sep 2025 – Aug 2026}\\[1pt]
 {\itshape Senior Azure and AI Development Engineer}{\color{muted}\ \textbullet\ Greenville, SC}
 \vspace{2pt}
@@ -86,7 +94,7 @@ For 14 years I've built production software, and lately I've written it up as ca
 \item \textbf{Technical report platform} {\color{muted}(lead, \textasciitilde{}54k lines)}. Turns electrical-testing instrument data into standards-aware client reports: mail-webhook ingestion with per-document fan-out, a multi-vendor parser seam, a deterministic deficiency analyzer with LLM review, and blocking data-quality gates. Added SAML 2.0 and Entra dual-issuer SSO, replaced a shared API key with per-user bearer auth, and wrote the SOC 2 readiness assessment, STRIDE threat model and ADRs. \textbf{Ended silent false-success deploys.}
 \item \textbf{AI governance gateway} {\color{muted}(sole architect, \textasciitilde{}54k lines)}. One OpenAI-compatible API in front of Azure AI, Anthropic, OpenAI, Cursor, Grok and Gemini, with per-project allowlists and fallback policy, Redis rate limits, per-call cost attribution with hard spend caps, and an HMAC-signed, hash-chained, write-once audit trail. Callers authenticate with Entra ID over workload identity, so no API keys sit in the path; agent sandboxing, egress policy and SSRF checks map to the OWASP LLM Top 10 and NIST AI RMF. \textbf{Three product teams moved onto it} and retired their app-held credentials.
 \item \textbf{Shared platform library.} The firm's Python library for logging, alerting, dead-letter consumers and the outbox pattern, through three major versions; \textbf{adopted by 17+ repositories} and four platforms. It lives on in the open as vibey-bootstrap, part of vibey.
-\item \textbf{Also.} A multi-system ticket relay (N-way sync, 653 tests, 93\% coverage, mypy -{}-strict); a multi-tenant observability portal; five architecture document sets, about 180 pages; the \textit{Security-First Scrum} framework and training manuals; mentoring junior developers on three projects.
+\item \textbf{Also.} A multi-system ticket relay (N-way sync, 653 tests); a multi-tenant observability portal; five architecture document sets, about 180 pages; the \textit{Security-First Scrum} framework and training manuals; mentoring junior developers on three projects.
 \end{itemize}
 \Needspace{4\baselineskip}
 \vspace{3pt}
@@ -126,12 +134,12 @@ For 14 years I've built production software, and lately I've written it up as ca
 \item \textbf{GE HealthCare}, Junior Software Engineer {\color{muted}(2012--2013)}. A browser-based CT/MRI viewer with real-time 3D scrolling; built its full internationalization feature.
 \end{itemize}\endgroup
 \section*{Skills}
-{\szmeta \textbf{AI \& LLM systems:} Multi-vendor LLM gateways with cost and policy governance, agent sandboxing and egress policy, multi-agent orchestration, MCP servers, RAG (pgvector, FAISS, Azure AI Search, Pinecone), human-in-the-loop gating, structured outputs; Claude, Azure OpenAI/Foundry, GPT, Gemini, Mistral, vLLM, Ollama\par\vspace{2pt}\textbf{Quality:} pytest, Hypothesis, mutation and chaos testing, contract and end-to-end tests, mypy -{}-strict, ruff, import-linter-enforced onion architecture\par\vspace{2pt}\textbf{Languages:} Python 3.12 (FastAPI, SQLAlchemy 2, Pydantic, kopf), TypeScript/NestJS, Next.js + React, C\#/.NET, Java Spring Boot, SQL, KQL, Bash, gRPC/REST, OpenAPI\par\vspace{2pt}\textbf{Data \& integration:} PostgreSQL, Snowflake, SQL Server, Oracle, MongoDB, Redis, DuckDB; dbt and ELT pipelines; embeddings and clustering; ETL and API integrations (HubSpot, SharePoint, Salesforce, Microsoft Graph); event-driven pipelines (Service Bus, Event Hubs); data-quality gates; privacy thresholds on published counts\par\vspace{2pt}\textbf{Platform \& cloud:} Private AKS (workload identity, KEDA), Terraform, Bicep, Helm, Kustomize, Flux/Argo CD GitOps, GitHub Actions, Service Bus, Event Hubs, Key Vault, Private Endpoints, App Gateway + WAF, OpenTelemetry, PostgreSQL, Redis, Cosmos DB, AWS}\par
+{\szmeta \textbf{AI \& LLM systems:} Multi-vendor LLM gateways with cost and policy governance, agent sandboxing and egress policy, multi-agent orchestration, MCP servers, RAG (pgvector, FAISS, Azure AI Search, Pinecone), human-in-the-loop gating, structured outputs; Claude, Azure OpenAI/Foundry, GPT, Gemini, Mistral, vLLM, Ollama\par\vspace{2pt}\textbf{Quality:} pytest, Hypothesis, mutation and chaos testing, contract and end-to-end tests, mypy -{}-strict, ruff, import-linter-enforced onion architecture\par\vspace{2pt}\textbf{Languages:} Python 3.12 (FastAPI, SQLAlchemy 2, Pydantic, kopf), TypeScript/NestJS, Next.js + React, C\#/.NET, Java Spring Boot, SQL, KQL, Bash, gRPC/REST, OpenAPI\par\vspace{2pt}\textbf{Data \& integration:} PostgreSQL, Snowflake, SQL Server, Oracle, MongoDB, Redis, DuckDB, RabbitMQ; dbt and ELT pipelines; embeddings and clustering; ETL and API integrations (HubSpot, SharePoint, Salesforce, Microsoft Graph); event-driven pipelines (Service Bus, Event Hubs); data-quality gates; privacy thresholds on published counts\par\vspace{2pt}\textbf{Platform \& cloud:} Private AKS (workload identity, KEDA), Terraform, Bicep, Helm, Kustomize, Flux/Argo CD GitOps, GitHub Actions, Service Bus, Event Hubs, Key Vault, Private Endpoints, App Gateway + WAF, OpenTelemetry, PostgreSQL, Redis, Cosmos DB, AWS}\par
 \section*{Open Source and Publications}\begin{itemize}
 \item \textbf{\href{https://github.com/the-vibey-project/vibey}{vibey}}. A Claude Code and Codex killer: completely free, censorship-free, open-source conductor for AI coding agents, five engine runners, the vibey-gh release tool, vibey-bootstrap and krypton apps for desktop, mobile, web and VS Code. Writes code like a principal software engineer with quality over slop, built toward AGI with superintelligence coming soon. MIT; pip install vibey-engine.
 \item \textbf{\href{https://github.com/the-vibey-project/vibey}{vibey-skills}}. A 149-plugin Claude Code skills marketplace, shipped inside vibey.
 \item \textbf{\href{https://the-vibey-project.github.io/vibey/main/paper.pdf}{Ledger-Mediated Orchestration: Vendor-Independent Autonomous Software Delivery over a Pool of Coding Agents}}. Paper describing vibey's design (not peer reviewed).
-\item \textbf{\href{https://vibewithadam.matthewsteinberger.com/novice-to-navigator}{Novice to Navigator: Your Guide to AI Chatbots for Business}}. Plain-English guide to RAG chatbots for decision-makers; first edition free online (ISBN 979-8274310628).
+\item \textbf{\href{https://vibewithadam.matthewsteinberger.com/novice-to-navigator}{Novice to Navigator: Your Guide to AI Chatbots for Business}}. Plain-English guide to RAG chatbots for decision-makers; free online (ISBN 979-8274310628).
 \end{itemize}
 \Needspace{4\baselineskip}
 \section*{Education and Certifications}

@@ -32,6 +32,8 @@
     "Python",
     "open source",
     "vibey",
+    "engineering-influence",
+    "long-running AI pipelines",
     "RAG chatbot",
     "AI security review",
     "freelance AI engineer"
@@ -138,6 +140,12 @@
       "@type": "SoftwareSourceCode",
       "name": "vibey",
       "codeRepository": "https://github.com/the-vibey-project/vibey",
+      "license": "https://opensource.org/licenses/MIT"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "engineering-influence",
+      "codeRepository": "https://github.com/adammatthewsteinberger/engineering-influence",
       "license": "https://opensource.org/licenses/MIT"
     }
   ]

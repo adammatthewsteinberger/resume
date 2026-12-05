@@ -18,6 +18,7 @@ Key facts, each traceable to the résumé and to public repositories:
 - [vibey documentation](https://the-vibey-project.github.io/vibey/main/): install, architecture, decision records
 - [Ledger-Mediated Orchestration (paper)](https://the-vibey-project.github.io/vibey/main/paper.pdf): vibey's design (not peer reviewed)
 - [Contribute to vibey](https://github.com/the-vibey-project/vibey/blob/develop/CONTRIBUTING.md): how to start
+- [engineering-influence](https://github.com/adammatthewsteinberger/engineering-influence): writes a complete book from an idea on a free local model and builds the KDP package; MIT; pip install engineering-influence
 
 ## Fixed-scope engagements
 

@@ -25,7 +25,7 @@ Senior Azure and AI Development Engineer | Sep 2025 – Aug 2026
 - Regulated advisory. Identity-governance advisory for a SOX-regulated enterprise of about 5,700 identities: a platform decision report, API/SDK/MCP coverage across eight platforms, GxP-classified functional specifications and SOX-to-IAM risk mapping. Also a white paper on export-control compliance and cloud enclave architecture, written from recorded expert interviews, and an AI vendor-terms comparison for legal and procurement.
 - Technical report platform (lead, ~54k lines). Turns electrical-testing instrument data into standards-aware client reports: mail-webhook ingestion with per-document fan-out, a multi-vendor parser seam, a deterministic deficiency analyzer with LLM review, and blocking data-quality gates. Added SAML 2.0 and Entra dual-issuer SSO, replaced a shared API key with per-user bearer auth, and wrote the SOC 2 readiness assessment, STRIDE threat model and ADRs. Ended silent false-success deploys.
 - Shared platform library. The firm's Python library for logging, alerting, dead-letter consumers and the outbox pattern, through three major versions; adopted by 17+ repositories and four platforms. It lives on in the open as vibey-bootstrap, part of vibey.
-- Also. A multi-system ticket relay (N-way sync, 653 tests, 93% coverage, mypy --strict); a multi-tenant observability portal; five architecture document sets, about 180 pages; the Security-First Scrum framework and training manuals; mentoring junior developers on three projects.
+- Also. A multi-system ticket relay (N-way sync, 653 tests); a multi-tenant observability portal; five architecture document sets, about 180 pages; the Security-First Scrum framework and training manuals; mentoring junior developers on three projects.
 
 The Vibey Project (open source) | Greenville, SC
 Creator and maintainer | Aug 2026 – Present
@@ -69,7 +69,7 @@ Volunteer with me: https://vibewithadam.matthewsteinberger.com/join-me
 
 PUBLICATIONS
 - Ledger-Mediated Orchestration: Vendor-Independent Autonomous Software Delivery over a Pool of Coding Agents. Paper describing vibey's design (not peer reviewed). (https://the-vibey-project.github.io/vibey/main/paper.pdf)
-- Novice to Navigator: Your Guide to AI Chatbots for Business. Plain-English guide to RAG chatbots for decision-makers; first edition free online (ISBN 979-8274310628). (https://vibewithadam.matthewsteinberger.com/novice-to-navigator)
+- Novice to Navigator: Your Guide to AI Chatbots for Business. Plain-English guide to RAG chatbots for decision-makers; free online (ISBN 979-8274310628). (https://vibewithadam.matthewsteinberger.com/novice-to-navigator)
 
 EDUCATION & CERTIFICATION
 - Skidmore College, B.A., Computer Science (2010–2012)
