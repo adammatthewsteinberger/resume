@@ -15,8 +15,9 @@ so no format can drift from another:
     SERVICES.md                               fixed-scope engagements: scope, proof and price
     freelance/upwork.md, freelance/fiverr-pro.md   platform copy, checked against field limits
 
-Variants change the title, summary, highlights, skill order and which bullets appear.
-They never change a fact. Bullets are written once, in EXPERIENCE, and referenced by key.
+Variants are target audiences (open source, non-profit, academia, government or military,
+freelance, industry). They change the title, summary, highlights, skill order and which bullets
+appear. They never change a fact. Bullets are written once, in EXPERIENCE, and referenced by key.
 
 Sources of truth: LinkedIn profile export (2026-08-18), vibewithadam.matthewsteinberger.com,
 GitHub, PyPI, and the-vibey-project/vibey at vibey-v4.2.0 (vibey figures measured 2026-10-07:
@@ -29,8 +30,13 @@ run, not something recorded in the repository. No invented metrics. When a figur
 
 Usage:
     python tools/build_resume.py [OUT_DIR] [--no-pdf]
+    python tools/build_resume.py [OUT_DIR] --federal [--final] [--no-pdf]
 
 PDF output needs Google Chrome (or set CHROME=/path/to/chrome) and pypdf for metadata.
+
+--federal builds ONLY the private résumé for a USAJOBS announcement into OUT_DIR/applications/...,
+which is git-ignored, and leaves every public output untouched. It follows the announcement's
+format rules (two pages, 10pt+ Arial, 0.5in margins, no links, MM/DD/YYYY dates, hours per week).
 """
 import html
 import json
@@ -45,6 +51,9 @@ import time
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 OUT = ARGS[0] if ARGS else "."
 MAKE_PDF = "--no-pdf" not in sys.argv
+APP = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--application=")), "irs")
+FEDERAL = "--federal" in sys.argv or any(a.startswith("--application=") for a in sys.argv)  # private application résumé
+FINAL = "--final" in sys.argv       # with --federal: fail while any date or hours figure is still a placeholder
 
 REPO = "https://github.com/adammatthewsteinberger/resume"
 RAW = "https://raw.githubusercontent.com/adammatthewsteinberger/resume/HEAD"
@@ -61,13 +70,14 @@ JOIN_ME = SITE + "/join-me"
 NAME = "Adam Matthew Steinberger"
 EMAIL = "adam@matthewsteinberger.com"
 PHONE = "+1-864-517-4117"
-CITY, REGION, COUNTRY = "Greenville", "SC", "US"
+CITY, REGION, COUNTRY = "Albany", "NY", "US"  # primary base, for structured fields
+LOCALE = "Albany, NY · Greenville, SC · US remote"
 PROFILES = [
     ("LinkedIn", "adammatthewsteinberger", "https://www.linkedin.com/in/adammatthewsteinberger/"),
     ("GitHub", "adammatthewsteinberger", "https://github.com/adammatthewsteinberger"),
 ]
 CONTACT = [
-    (f"{CITY}, {REGION} (US remote)", None),
+    (LOCALE, None),
     (PHONE, "tel:+18645174117"),
     (EMAIL, f"mailto:{EMAIL}"),
     ("linkedin.com/in/adammatthewsteinberger", PROFILES[0][2]),
@@ -86,10 +96,10 @@ EXPERIENCE = [
         "url": VIBEY, "kind": "project", "project": "vibey",
         "keywords": ["agent orchestration", "PostgreSQL", "Python", "MIT"],
         "bullets": {
-            "what": "**vibey** _(MIT; on PyPI as vibey-engine)_. A conductor that carries a change from a spec "
-                    "interview through design, build and review, handing work between Claude Code, OpenAI Codex, "
-                    "Cursor Agent, Google Antigravity and local open-weight models, and asking a person only for "
-                    "the decisions that are theirs to make. AI coding agents build it, and they answer to its own CI gates.",
+            "what": "**vibey & krypton** _(MIT; on PyPI as vibey-engine)_. Built as a Claude Code and Codex replacement: "
+                    "completely free, censorship-free, and open to everyone. Writes code the way a principal software "
+                    "engineer does so users get rigorous, production-grade quality instead of code slop, completely "
+                    "free of charge—architected as an AGI platform with superintelligence coming soon.",
             "ledger": "**Nothing is lost when an agent dies.** Every decision, finding and handoff is a row in an "
                       "append-only PostgreSQL ledger. Workers claim jobs under SKIP LOCKED leases, and a handoff to "
                       "another vendor must pass a model-free no-loss check or it retries, escalates or waits for a "
@@ -97,7 +107,7 @@ EXPERIENCE = [
                       "only if **no job is lost or run twice**.",
             "gates": "**Held to its own gates.** 100% branch-coverage floors in CI, 86 architecture decision records, "
                      "and a Helm chart (KEDA, kopf operator) installed on minikube in CI. In its first two months: 596 "
-                     "merged pull requests and 25 releases.",
+                     "merged pull requests and 25 releases. The design is a paper; the documentation is a book.",
         },
     },
     {
@@ -170,6 +180,30 @@ EXPERIENCE = [
                       "volunteers on Chatwoot or EchoGlobal: an explicit session state machine with idempotent "
                       "teardown, Redis-backed sessions, HMAC-verified webhooks and QStash-queued delivery. Shipped as "
                       "split PR stacks with security hardening (DOMPurify, CORS allowlist, Sentry PII off, rate limiting).",
+            "discover": "**APG Insight** _(architect; Python, dbt, PostgreSQL, DuckDB)_. A monthly pipeline that works "
+                        "out what people ask a nonprofit's AI chat about, with no fixed category list: multilingual "
+                        "embeddings are clustered into 40 micro-topics and merged into 12 categories, a local "
+                        "open-weight model (Qwen3-4B) judges whether each is a real subject and names it, and every "
+                        "message joins up to three. Categories are stability-checked across refits and keep their keys "
+                        "from run to run. **Discovery and assignment for 120,901 messages take about two minutes on a "
+                        "laptop; a 27 GB, 5.14-million-row dump is read in 2.5 minutes without being restored.**",
+            "depth": "**Subtopics, tone and conversations.** Each run splits every large, stable category into named "
+                     "subtopics up to three levels deep. An optional tone stage scores messages from Hostile to "
+                     "Friendly: a local model scores a sample (the teacher), a classifier trained on those scores "
+                     "labels the rest (the student), the student is checked out of fold, and a category it cannot "
+                     "judge is withheld. dbt traces conversations from message structure, so topic and tone roll up "
+                     "per conversation.",
+            "privacy": "**A public portal that answers questions without exposing anyone.** A visitor asks what a "
+                       "month talked about; the question is matched against the month's message vectors and the "
+                       "matches are split into topics that come from the data (no taxonomy in the code, and no "
+                       "language model sees the question). A count appears only when ten different people stand "
+                       "behind it, and each secret has one reader, so a compromised portal (Next.js over a read-only "
+                       "API) cannot reach the pipeline or the text. Built and tested end to end; not yet deployed.",
+            "gates": "**Held to its own gates.** 120 architecture decision records, 100% branch coverage on 4,500+ "
+                     "tests, and a queue-driven install (control-plane database, KEDA-scaled stage workers, Helm and "
+                     "Kustomize) exercised on minikube, including stopping a pod mid-task. **A dbt step that ran 4 "
+                     "hours 20 minutes without finishing now builds in about a minute**, and a test fails if the slow "
+                     "query shape returns.",
         },
     },
     {
@@ -219,8 +253,10 @@ EARLIER = [
 
 OPEN_SOURCE = [
     ("vibey", VIBEY,
-     "Conductor for AI coding agents with five engine runners, the vibey-gh release tool and krypton apps. "
-     "MIT; pip install vibey-engine."),
+     "A Claude Code and Codex killer: completely free, censorship-free, open-source conductor for AI coding agents, "
+     "five engine runners, the vibey-gh release tool, vibey-bootstrap and krypton apps for desktop, mobile, web and "
+     "VS Code. Writes code like a principal software engineer with quality over slop, built toward AGI with "
+     "superintelligence coming soon. MIT; pip install vibey-engine."),
     ("vibey-skills", VIBEY,
      "A 149-plugin Claude Code skills marketplace, shipped inside vibey."),
 ]
@@ -264,8 +300,9 @@ SKILL_SETS = {
                 "pytest, Hypothesis, mutation and chaos testing, contract and end-to-end tests, mypy --strict, ruff, "
                 "import-linter-enforced onion architecture"),
     "data": ("Data & integration",
-             "PostgreSQL, Snowflake, SQL Server, Oracle, MongoDB, Redis, RabbitMQ; ETL and API integrations (HubSpot, SharePoint, "
-             "Salesforce, Microsoft Graph); event-driven pipelines (Service Bus, Event Hubs); data-quality gates"),
+             "PostgreSQL, Snowflake, SQL Server, Oracle, MongoDB, Redis, DuckDB, RabbitMQ; dbt and ELT pipelines; embeddings and "
+             "clustering; ETL and API integrations (HubSpot, SharePoint, Salesforce, Microsoft Graph); event-driven "
+             "pipelines (Service Bus, Event Hubs); data-quality gates; privacy thresholds on published counts"),
     "platform_fd": ("Platform & security",
                     "Kubernetes (AKS, KEDA), Terraform, Helm, GitOps, GitHub Actions; Entra ID, Okta, SAML/OIDC, workload "
                     "identity; STRIDE threat modeling, SOC 2 readiness, OWASP LLM Top 10"),
@@ -448,36 +485,41 @@ def check_services():
 
 
 # ---------------------------------------------------------------- variants (the framings)
+# Display order is the dict order: FOSS developers, freelancers, universities and academia,
+# governments and militaries, non-profit orgs, industry teams.
+# "default" is the canonical framing (README, resume.json, llms.txt) and keeps its original filename.
+# A "legacy" variant is still built, so old links keep working, but is not listed in the Formats table or llms.txt.
 VARIANTS = {
     "default": {
         "stem": "adam-steinberger-resume",
-        "label": "General",
+        "label": "FOSS developers",
         "title": "Staff Software Engineer · AI platforms, identity and agent infrastructure",
-        "tagline": "I build AI platforms that other teams can safely build on: no stored secrets, every call on the "
-                   "record, and a person signing off on anything that can't be undone.",
-        "availability": "Available now for Staff+ engineering roles and fixed-scope contract work. US-remote.",
-        "summary": "For 14 years I've built production software for insurance, lending, healthcare and security "
-                   "teams. Lately I build the controls that let AI run safely inside them. My work is "
-                   "identity-first: workload identity instead of stored keys, audit trails that can't be quietly "
-                   "edited, and policy kept in Git where it can be reviewed. I write the architecture down before the "
-                   "code, train the people who will own it, and hand over systems that keep running after I leave. "
-                   "Since August I've built vibey in the open, a conductor for AI coding agents, and "
-                   "since November engineering-influence, a book writer.",
+        "tagline": "Creator of vibey and krypton: a free, censorship-free Claude Code and Codex killer that writes "
+                   "code like a principal engineer without slop, built toward AGI with superintelligence coming soon.",
+        "availability": "Available now for Staff+ engineering roles and fixed-scope contract work. Albany, NY, Greenville, SC or US remote.",
+        "summary": "For 14 years I've built production software for insurance, lending, healthcare and security teams. "
+                   "Lately I build krypton and the vibey engine in the open: a completely free, censorship-free Claude "
+                   "Code and Codex killer meant to replace both and open to everyone. It writes code the way a principal "
+                   "software engineer does so developers get quality code rather than slop, completely free of charge, "
+                   "paving the way to an AGI platform with superintelligence coming soon. I write architecture down before "
+                   "code, enforce 100% branch coverage, and ship systems with no lost jobs.",
         "highlights": [
+            "**Claude Code & Codex replacement.** Built krypton and vibey engine completely free, censorship-free and "
+            "open to everyone, writing code like a principal software engineer with quality over slop.",
             "**Platforms other teams adopted.** Sole architect of a policy-enforced LLM gateway that three product "
             "teams moved onto, and they retired the credentials their apps held. My platform library runs in 17+ repositories.",
             "**Identity at depth.** Sole author of two identity-governance-as-code control planes (40 resource kinds, "
             "multi-tenant, no stored tenant secrets) and advisor to a SOX-regulated enterprise of about 5,700 identities.",
-            "**Handoffs that hold.** Co-led a 20-service AI payroll platform to production-ready architecture by day 45; "
-            "the junior developer I trained alongside it now owns it.",
             "**Open source, in public.** Creator of vibey, whose chaos test crashes a fifth of its workers mid-job and "
             "passes only if no job is lost or run twice.",
         ],
+        "pdf_omit": {"vizius": ["also", "library", "reports"], "llc": ["review"]},
         "skills": ["ai", "identity", "security", "platform", "languages"],
         "bullets": {
             "vibey": ["what", "ledger", "gates"],
             "ei": ["what"],
             "vizius": ["gateway", "identity", "payroll", "reports", "devsecops", "library", "also"],
+            "apologist": ["discover", "privacy"],
             "llc": ["chatbots", "review"],
         },
         "keywords": ["Staff Software Engineer", "AI platform engineering", "agent orchestration", "LLM gateway",
@@ -487,16 +529,17 @@ VARIANTS = {
     },
     "freelance": {
         "stem": "adam-steinberger-resume-freelance",
-        "label": "Freelance & contract",
+        "label": "Freelancers",
         "title": "Independent AI Platform Engineer · fixed-scope AI, identity and security work",
         "tagline": "Senior engineering sold as a fixed scope: RAG chatbots, LLM gateways, identity governance and AI "
                    "security reviews, agreed in writing and handed over clean.",
-        "availability": "Taking fixed-scope and contract engagements now. US-remote.",
+        "availability": "Taking fixed-scope and contract engagements now. Albany, NY, Greenville, SC or US remote.",
         "summary": "For 14 years I've built production software for insurance, lending, healthcare and security "
                    "teams. Now I sell that work as fixed-scope engagements. I've delivered two RAG chatbots in "
                    "30 days each, reviewed a 59,000-line codebase in 10 hours, and architected an AI gateway that "
-                   "three product teams adopted. Each engagement starts with a written intake and an acceptance "
-                   "checklist, and ends with documentation your team can run without me.",
+                   "three product teams adopted. I also build krypton and the vibey engine as a free, censorship-free "
+                   "Claude Code and Codex killer that writes code like a principal software engineer, architected as an "
+                   "AGI platform with superintelligence coming soon.",
         "highlights": [
             "**Fast from zero.** Two RAG chatbots delivered in 30 days each, one fully self-hosted so no data left "
             "the client's servers; a 59,000-line codebase reviewed in 10 hours with a phased roadmap.",
@@ -507,10 +550,12 @@ VARIANTS = {
         ],
         "services": True,
         "order": ["llc", "vibey", "ei", "vizius", "apologist", "limaone"],
+        "pdf_omit": {"llc": ["push"], "apologist": ["excite"]},
         "skills": ["ai", "security", "identity", "languages"],
         "bullets": {
             "llc": ["chatbots", "review", "push"],
             "vizius": ["gateway", "identity", "reports", "devsecops"],
+            "apologist": ["discover", "excite"],
             "vibey": ["what", "ledger"],
             "ei": ["what"],
         },
@@ -518,13 +563,159 @@ VARIANTS = {
                      "SOC 2 readiness", "OWASP LLM Top 10", "Okta", "Microsoft Entra ID", "fixed-price",
                      "Upwork", "Fiverr Pro", "Python"],
     },
+    "academia": {
+        "stem": "adam-steinberger-resume-academia",
+        "label": "Universities and academia",
+        "title": "Software Engineer · AI systems, open source and technical writing",
+        "tagline": "I build AI software whose claims can be checked: the design is a paper, the behavior is pinned by "
+                   "tests, and the code is open.",
+        "availability": "Available now for engineering roles at universities and research groups. Albany, NY, Greenville, SC or US remote.",
+        "summary": "For 14 years I've built production software, and lately I've written it up as carefully as I "
+                   "build it. vibey's design is a paper, its decisions are 86 architecture decision records, its "
+                   "documentation is a book, and its chaos test passes only if no job is lost or run twice. I built "
+                   "krypton and vibey as an open, censorship-free Claude Code and Codex replacement that writes code like "
+                   "a principal software engineer without code slop—advancing towards AGI with superintelligence coming soon. "
+                   "I also wrote a plain-English book on RAG chatbots and mentored engineers across three projects.",
+        "highlights": [
+            "**Design written as a paper.** vibey's design is published as a paper (not peer reviewed), backed by 86 "
+            "architecture decision records and documentation written as a book.",
+            "**Claims pinned by tests.** A chaos test runs 500 jobs on 8 workers, crashes a fifth of them mid-job, "
+            "and passes only if no job is lost or run twice; CI holds 100% branch-coverage floors.",
+            "**Teaching.** Trained the junior developer who now owns a 20-service platform, wrote the Security-First "
+            "Scrum framework and training manuals, and mentored junior developers on three projects.",
+            "**Open and licensed.** vibey is MIT-licensed, résumé content is CC BY 4.0, and anyone can volunteer.",
+        ],
+        "order": ["vibey", "ei", "vizius", "llc", "apologist", "limaone"],
+        "skills": ["ai", "quality", "languages", "data", "platform"],
+        "bullets": {
+            "vibey": ["what", "ledger", "gates"],
+            "ei": ["what"],
+            "vizius": ["payroll", "reports", "gateway", "library", "also"],
+            "apologist": ["discover", "depth"],
+            "llc": ["review", "chatbots"],
+        },
+        "keywords": ["university", "academia", "AI systems", "open source", "technical writing",
+                     "architecture decision records", "chaos testing", "mentoring", "Python"],
+    },
+    "government-military": {
+        "stem": "adam-steinberger-resume-government-military",
+        "label": "Governments and militaries",
+        "title": "Staff Software Engineer · Secure, auditable AI platforms for government and defense",
+        "tagline": "Secretless, auditable AI platforms for environments where compliance and security are "
+                   "requirements from the first day.",
+        "availability": "Available now for Staff+ roles in government, defense and public-sector engineering. Albany, NY, Greenville, SC or US remote.",
+        "summary": "For 14 years I've built production systems in regulated industries: insurance, lending, "
+                   "healthcare and cybersecurity. I architect AI platforms whose identity, audit and supply-chain "
+                   "controls hold up to review: workload identity instead of stored secrets, hash-chained audit "
+                   "trails, signed builds with SBOMs, policy-as-code admission, and governance reconciled from Git. "
+                   "I build krypton and the vibey engine as a free, censorship-free Claude Code and Codex killer that "
+                   "writes code like a principal software engineer rather than slop, built toward an AGI platform with "
+                   "superintelligence coming soon. I also wrote a white paper on export-control compliance.",
+        "highlights": [
+            "**Platforms other teams adopted.** Sole architect of a policy-enforced LLM gateway that three product "
+            "teams moved onto, and they retired their app-held credentials. My platform library runs in 17+ repositories.",
+            "**Controls mapped to frameworks.** Agent sandboxing, egress policy and SSRF checks mapped to the OWASP "
+            "LLM Top 10 and NIST AI RMF; a SOC 2 readiness assessment and STRIDE threat model for a report platform.",
+            "**Secretless delivery and supply chain.** OIDC workload identity federation for 20 CI workflows across "
+            "9 repositories, with SBOMs, keyless signing and policy-as-code admission.",
+            "**Identity at depth.** Sole author of two identity-governance-as-code control planes (40 resource kinds, "
+            "multi-tenant, no stored tenant secrets) and identity advisory for a SOX-regulated enterprise of about "
+            "5,700 identities.",
+        ],
+        "order": ["vizius", "vibey", "llc", "apologist", "limaone"],
+        "skills": ["identity", "security", "platform", "ai", "languages"],
+        "bullets": {
+            "vibey": ["what", "ledger"],
+            "vizius": ["identity", "gateway", "devsecops", "advisory", "reports", "library", "also"],
+            "apologist": ["privacy", "gates"],
+            "llc": ["review"],
+        },
+        "keywords": ["government", "defense", "public sector", "regulated environments",
+             "workload identity federation", "NIST AI RMF", "OWASP LLM Top 10", "SOC 2", "export control",
+                     "SBOM", "supply-chain security", "policy as code", "Kubernetes", "Python"],
+    },
+    "nonprofit": {
+        "stem": "adam-steinberger-resume-nonprofit",
+        "label": "Non-profit orgs",
+        "title": "Senior Software Engineer · AI and web platforms for mission-driven organizations",
+        "tagline": "I build software for mission-driven teams that keeps data on your own servers when it has to, is "
+                   "monitored on every request, and is handed over to the people who will run it.",
+        "availability": "Available now for engineering roles at mission-driven organizations. Albany, NY, Greenville, SC or US remote.",
+        "summary": "For 14 years I've built production software for insurance, lending, healthcare and security "
+                   "teams. Recently that has included non-profit work: a fully self-hosted RAG chatbot delivered in "
+                   "30 days, web push notifications delivered in 5 billable hours against a 30-hour estimate, and, "
+                   "since April, volunteer architecture for The Apologist Project. In open source, I built krypton and "
+                   "the vibey engine as a free, censorship-free Claude Code and Codex killer that writes code like a principal "
+                   "engineer so mission-driven orgs get quality code instead of slop, built toward AGI with superintelligence coming soon.",
+        "highlights": [
+            "**Self-hosted AI, no outside dependencies.** A RAG chatbot for a non-profit in 30 days on Mistral-7B, "
+            "FAISS and vLLM, with Grafana and Prometheus watching every token.",
+            "**Small scope, done fast.** Web push notifications for a non-profit, timezone-aware and personalized: "
+            "159 of 159 tests passing at 86% coverage, delivered in 5 billable hours against a 30-hour estimate.",
+            "**Volunteer architect.** Since April 2026, software architect for The Apologist Project: a relay that "
+            "hands people from an AI chat to live volunteers, and a monthly pipeline that finds what the chat's "
+            "users talk about, publishing only what ten people stand behind.",
+            "**Open source, in public.** I maintain vibey (MIT), and its contributing guide and a volunteer page are "
+            "public.",
+        ],
+        "order": ["apologist", "llc", "vibey", "vizius", "limaone"],
+        "pdf_omit": {"apologist": ["gates"]},
+        "skills": ["ai", "platform", "security", "languages"],
+        "bullets": {
+            "llc": ["chatbots", "push", "review"],
+            "vibey": ["what", "ledger"],
+            "vizius": ["gateway", "identity", "devsecops", "library"],
+            "apologist": ["excite", "discover", "depth", "privacy", "gates"],
+        },
+        "keywords": ["non-profit", "mission-driven organizations", "self-hosted RAG chatbot", "Mistral-7B", "vLLM",
+                     "FAISS", "Prometheus", "Grafana", "web push notifications", "volunteer software architect",
+                     "open source", "Python"],
+    },
+    "industry": {
+        "stem": "adam-steinberger-resume-industry",
+        "label": "Industry teams",
+        "title": "Staff Software Engineer · Enterprise AI and platform engineering, discovery to production",
+        "tagline": "I turn unclear business problems into AI and platform software that product teams adopt and that "
+                   "keeps running after I hand it over.",
+        "availability": "Available now for Staff+ engineering roles in industry. Albany, NY, Greenville, SC or US remote.",
+        "summary": "For 14 years I've turned unclear business problems into production systems for insurance, lending, "
+                   "healthcare, manufacturing and industrial-testing teams. Most recently I architected AI platforms "
+                   "that put language models into real operational work, and built krypton and the vibey engine as a "
+                   "Claude Code and Codex killer—completely free, censorship-free, open to everyone, and writing code "
+                   "the way a principal software engineer does so teams get quality code not slop, advancing toward an "
+                   "AGI platform with superintelligence coming soon.",
+        "highlights": [
+            "**Platforms other teams adopted.** Sole architect of a policy-enforced LLM gateway that three product "
+            "teams moved onto, and they retired the credentials their apps held. My platform library runs in 17+ repositories.",
+            "**Shipped in customer reality.** Co-led a 20-service AI payroll platform to production-ready architecture "
+            "by day 45, with human-approved phases and an irreversible final submission; the junior developer I "
+            "trained alongside it now owns it.",
+            "**Fast from zero.** Two RAG chatbots delivered in 30 days each for different clients; a 59,000-line "
+            "codebase reviewed in 10 hours with a phased roadmap.",
+            "**Replaced tools, not just added them.** Snow Portal replaced Alteryx at a fraction of the cost, and a "
+            "versioned sync API for 114+ directory groups replaced a low-code workflow.",
+        ],
+        "order": ["vizius", "limaone", "llc", "vibey", "apologist"],
+        "pdf_omit": {"vizius": ["library"], "apologist": ["gates"]},
+        "skills": ["ai", "platform", "data", "languages", "delivery"],
+        "bullets": {
+            "vizius": ["gateway", "payroll", "reports", "identity", "devsecops", "library"],
+            "apologist": ["discover", "privacy", "gates"],
+            "llc": ["chatbots", "review"],
+            "vibey": ["what", "ledger"],
+        },
+        "keywords": ["Staff Software Engineer", "enterprise AI", "AI platform engineering", "LLM gateway", "RAG",
+                     "data integration", "insurance", "lending", "healthcare", "manufacturing", "Kubernetes",
+                     "Python", "TypeScript"],
+    },
     "platform-identity": {
+        "legacy": True,
         "stem": "adam-steinberger-resume-platform-identity",
         "label": "Platform & identity focus",
         "title": "Staff Software Engineer · AI platform, identity and regulated deployments",
         "tagline": "Secretless, auditable AI platforms for environments where compliance and security are "
                    "requirements from the first day.",
-        "availability": "Available now for Staff+ roles in AI platform, identity and public-sector engineering. US-remote.",
+        "availability": "Available now for Staff+ roles in AI platform, identity and public-sector engineering. Albany, NY, Greenville, SC or US remote.",
         "summary": "For 14 years I've built production systems in regulated industries: insurance, lending, "
                    "healthcare and cybersecurity. I architect AI platforms whose identity, audit and supply-chain "
                    "controls hold up to review, with workload identity instead of stored secrets, hash-chained audit "
@@ -538,11 +729,13 @@ VARIANTS = {
             "**Handoffs that hold.** Co-led a 20-service platform to production-ready architecture by day 45; the junior "
             "developer trained in parallel now owns it.",
         ],
+        "pdf_omit": {"vizius": ["also", "library"]},
         "skills": ["identity", "security", "ai", "platform", "languages"],
         "bullets": {
             "vibey": ["what", "ledger", "gates"],
             "ei": ["what"],
             "vizius": ["identity", "gateway", "devsecops", "advisory", "payroll", "reports", "library", "also"],
+            "apologist": ["privacy"],
             "llc": ["chatbots", "review"],
         },
         "keywords": ["Staff Software Engineer", "identity and access management", "workload identity federation",
@@ -550,12 +743,13 @@ VARIANTS = {
                      "supply-chain security", "Kubernetes", "Python"],
     },
     "forward-deployed": {
+        "legacy": True,
         "stem": "adam-steinberger-resume-forward-deployed",
         "label": "Forward-deployed focus",
         "title": "Forward Deployed AI Engineer · Enterprise AI, discovery to production",
         "tagline": "I embed with the business, break the messy problem into parts, and ship AI workflows the customer "
                    "can run after I leave.",
-        "availability": "Available now for forward-deployed and customer-facing AI engineering roles. US-remote.",
+        "availability": "Available now for forward-deployed and customer-facing AI engineering roles. Albany, NY, Greenville, SC or US remote.",
         "summary": "For 14 years I've turned unclear business problems into production systems for insurance, lending, "
                    "healthcare and industrial-testing teams, as an employee, a founding engineer and an independent "
                    "consultant. My method is steady: discovery, a written solution, decomposition into work, then a "
@@ -571,11 +765,13 @@ VARIANTS = {
             "**Adoption, not demos.** Three product teams moved onto the AI gateway I architected; my platform library "
             "is used by 17+ repositories.",
         ],
+        "order": ["vibey", "vizius", "apologist", "llc", "limaone"],
+        "pdf_omit": {"vizius": ["also", "advisory"]},
         "skills": ["ai", "data", "languages", "platform_fd", "delivery"],
         "bullets": {
             "vibey": ["what", "ledger", "gates"],
-            "ei": ["what"],
             "vizius": ["payroll", "reports", "gateway", "identity", "advisory", "also"],
+            "apologist": ["discover", "privacy"],
             "llc": ["chatbots", "review", "push"],
         },
         "keywords": ["Forward Deployed Engineer", "Forward Deployed AI Engineer", "enterprise AI", "RAG",
@@ -583,6 +779,8 @@ VARIANTS = {
                      "Python", "TypeScript"],
     },
 }
+
+LISTED = {k: v for k, v in VARIANTS.items() if not v.get("legacy")}
 
 # Experience order per variant: open source first, because it is current and public.
 ORDER = ["vibey", "ei", "vizius", "apologist", "llc", "limaone"]
@@ -604,13 +802,16 @@ def span(start, end):
     return f"{fmt_date(start)} – {fmt_date(end)}"
 
 
-def jobs(v):
-    """(entry, [bullet text]) in display order for variant v."""
+def jobs(v, pdf=False):
+    """(entry, [bullet text]) in display order for variant v. A variant's "pdf_omit" drops bullets from the
+    two-page PDF only; every other format keeps them."""
     by_key = {e["key"]: e for e in EXPERIENCE}
     out = []
     for k in v.get("order", ORDER):
         e = by_key[k]
         keys = v["bullets"].get(k, list(e["bullets"]))
+        if pdf:
+            keys = [b for b in keys if b not in v.get("pdf_omit", {}).get(k, [])]
         out.append((e, [e["bullets"][b] for b in keys]))
     return out
 
@@ -670,9 +871,42 @@ def rich(s):
     return "".join(out)
 
 
+def tex_escape(s):
+    replacements = [
+        ("\\", r"\textbackslash{}"),
+        ("&", r"\&"),
+        ("%", r"\%"),
+        ("$", r"\$"),
+        ("#", r"\#"),
+        ("_", r"\_"),
+        ("{", r"\{"),
+        ("}", r"\}"),
+        ("~", r"\textasciitilde{}"),
+        ("^", r"\textasciicircum{}"),
+    ]
+    for old, new in replacements:
+        s = s.replace(old, new)
+    return s.replace("--", "-{}-")  # keep command-line flags such as mypy --strict from becoming an en dash
+
+
+def tex_rich(s):
+    out = []
+    for text, style in spans(s):
+        esc = tex_escape(text)
+        if style == "b":
+            out.append(f"\\textbf{{{esc}}}")
+        elif style == "i":
+            out.append(f"\\textit{{{esc}}}")
+        elif style == "muted":
+            out.append(f"{{\\color{{muted}}{esc}}}")
+        else:
+            out.append(esc)
+    return "".join(out)
+
+
 def files(v):
     s = v["stem"]
-    return {"pdf": f"{s}.pdf", "docx": f"{s}.docx", "txt": f"{s}.txt", "html": f"{s}.html"}
+    return {"pdf": f"{s}.pdf", "docx": f"{s}.docx", "txt": f"{s}.txt", "html": f"{s}.html", "tex": f"{s}.tex"}
 
 
 # ---------------------------------------------------------------- README (default framing, FOSS first)
@@ -751,14 +985,16 @@ def md():
         L.append(f"### {e['org']}")
         L.append(f"**{e['role']}** · {span(e['start'], e['end'])} · {e['loc']}")
         L.append("")
-        L += [f"- {b}" for b in bullets]
+        # The README has no page limit, so it shows every bullet of the volunteer entry in full.
+        L += [f"- {b}" for b in (list(e["bullets"].values()) if e["key"] == "apologist" else bullets)]
         L.append("")
     L += ["### Earlier experience", ""]
     for org, role, loc, s, e, line in EARLIER:
         L.append(f"- **{org}**, {role} ({span(s, e)}). {line}")
     L.append("")
 
-    L += ["## Skills", ""] + [f"- **{k}:** {t}" for k, t in skills(v)] + [""]
+    readme_skills = skills(v) + ([SKILL_SETS["data"]] if "data" not in v["skills"] else [])
+    L += ["## Skills", ""] + [f"- **{k}:** {t}" for k, t in readme_skills] + [""]
 
     L += ["## Publications", ""]
     for title, desc, url, _ in PUBLICATIONS:
@@ -772,10 +1008,10 @@ def md():
         L.append(f"- **{c}**, {org} ({yr}) · [certificate](scrum-certificate.pdf)")
     L.append("")
 
-    L += ["## Formats", "", "| Framing | PDF | Word | Text |", "|---|---|---|---|"]
-    for key in VARIANTS:
-        f = files(VARIANTS[key])
-        L.append(f"| {VARIANTS[key]['label']} | [PDF]({f['pdf']}) | [DOCX]({f['docx']}) | [TXT]({f['txt']}) |")
+    L += ["## Formats", "", "| Audience | PDF | Word | Text |", "|---|---|---|---|"]
+    for v_ in LISTED.values():
+        f = files(v_)
+        L.append(f"| {v_['label']} | [PDF]({f['pdf']}) | [DOCX]({f['docx']}) | [TXT]({f['txt']}) |")
     L.append("")
     L.append(f"Machine-readable: [resume.json](resume.json) (JSON Resume) · [llms.txt](llms.txt) · "
              f"[profile.jsonld](profile.jsonld) (schema.org) · [CITATION.cff](CITATION.cff) · "
@@ -1080,8 +1316,7 @@ def llms_txt():
     L.append(f"- [Résumé (Markdown)]({REPO}/blob/HEAD/README.md): the full résumé, including open-source work")
     L.append(f"- [Résumé (JSON Resume)]({RAW}/resume.json): structured, machine-readable")
     L.append(f"- [Profile (schema.org JSON-LD)]({RAW}/profile.jsonld): Person, with the engagements as offers")
-    for key in VARIANTS:
-        vv = VARIANTS[key]
+    for vv in LISTED.values():
         L.append(f"- [{vv['label']} résumé (text)]({RAW}/{files(vv)['txt']}): {plain(vv['title'])}")
     L += ["", "## Contact", ""]
     L.append(f"- [Email](mailto:{EMAIL})")
@@ -1215,61 +1450,222 @@ def html_doc(v):
     return "".join(L)
 
 
-def chrome_path():
-    for p in (os.environ.get("CHROME"), "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-              shutil.which("google-chrome"), shutil.which("chromium"), shutil.which("chromium-browser")):
+# ---------------------------------------------------------------- LaTeX (→ PDF)
+def latex_doc(v):
+    L = [
+        r"\documentclass[10pt,letterpaper]{article}",
+        r"\usepackage[letterpaper,top=0.4in,bottom=0.4in,left=0.6in,right=0.6in]{geometry}",
+        r"\usepackage[utf8]{inputenc}",
+        r"\usepackage{cmap}",
+        r"\usepackage[T1]{fontenc}",
+        r"\input{glyphtounicode}",
+        r"\ifdefined\pdfgentounicode\pdfgentounicode=1\fi",
+        r"\usepackage{helvet}",
+        r"\renewcommand{\familydefault}{\sfdefault}",
+        r"\usepackage[protrusion=true,expansion=true]{microtype}",
+        r"\usepackage{xcolor}",
+        r"\usepackage[hidelinks,pdfusetitle]{hyperref}",
+        r"\usepackage{enumitem}",
+        r"\usepackage{titlesec}",
+        r"\usepackage{needspace}",
+        "",
+        r"% Palette",
+        r"\definecolor{primary}{HTML}{0F172A}",
+        r"\definecolor{accent}{HTML}{1D4ED8}",
+        r"\definecolor{ink}{HTML}{1E293B}",
+        r"\definecolor{muted}{HTML}{64748B}",
+        r"\definecolor{rulecolor}{HTML}{CBD5E1}",
+        "",
+        r"% One type scale, used everywhere: name 20, title 10.5, body 9, meta 8.",
+        r"\newcommand{\szname}{\fontsize{20pt}{24pt}\selectfont}",
+        r"\newcommand{\sztitle}{\fontsize{10.5pt}{13pt}\selectfont}",
+        r"\newcommand{\szbody}{\fontsize{9pt}{10.8pt}\selectfont}",
+        r"\newcommand{\szmeta}{\fontsize{8pt}{10pt}\selectfont}",
+        r"\newcommand{\secfmt}[1]{\MakeUppercase{#1}}",
+        "",
+        r"\pagestyle{empty}",
+        r"\setlength{\parindent}{0pt}",
+        r"\setlength{\parskip}{0pt}",
+        r"\raggedright",
+        r"\setlength{\emergencystretch}{3em}",
+        r"\clubpenalty=10000",
+        r"\widowpenalty=10000",
+        r"\displaywidowpenalty=10000",
+        r"\hyphenpenalty=2000",
+        "",
+        r"\titleformat{\section}{\fontsize{9pt}{11pt}\bfseries\color{primary}}{}{0em}{\secfmt}[\vspace{-1pt}\color{rulecolor}\titlerule]",
+        r"\titlespacing*{\section}{0pt}{6pt}{3pt}",
+        "",
+        r"\setlist[itemize]{leftmargin=11pt,labelsep=5pt,topsep=1pt,partopsep=0pt,parsep=0pt,itemsep=1.1pt}",
+        r"\renewcommand\labelitemi{{\color{accent}\textbullet}}",
+        "",
+        r"\begin{document}",
+        r"\color{ink}\szbody",
+        "",
+        r"\begin{center}",
+        f"{{\\szname\\bfseries\\color{{primary}} {tex_escape(NAME)}}}\\\\[3pt]",
+        f"{{\\sztitle\\bfseries\\color{{accent}} {tex_escape(v['title'])}}}\\\\[4pt]",
+        f"{{\\szbody {tex_rich(v['tagline'])}}}\\\\[6pt]",
+    ]
+
+    c_line1 = [
+        tex_escape(LOCALE).replace("·", r"\textbullet{}"),
+        f"\\href{{tel:+18645174117}}{{{tex_escape(PHONE)}}}",
+        f"\\href{{mailto:{EMAIL}}}{{{tex_escape(EMAIL)}}}"
+    ]
+    c_line2 = [
+        f"\\href{{{PROFILES[0][2]}}}{{linkedin.com/in/{PROFILES[0][1]}}}",
+        f"\\href{{{PROFILES[1][2]}}}{{github.com/{PROFILES[1][1]}}}",
+        f"\\href{{{SITE}}}{{vibewithadam.matthewsteinberger.com}}"
+    ]
+    dot = r"\ {\color{rulecolor}\textbar}\ "
+    L.append(f"{{\\szmeta\\color{{muted}} {dot.join(c_line1)}}}\\\\[2pt]")
+    L.append(f"{{\\szmeta\\color{{muted}} {dot.join(c_line2)}}}\\\\[6pt]")
+    L.append(f"{{\\szbody\\bfseries {tex_escape(v['availability'])}}}")
+    L.append(r"\end{center}")
+    L.append(r"\vspace{-6pt}")
+
+    L.append(f"\\section*{{Summary}}\n{tex_rich(v['summary'])}\\par")
+
+    L.append("\\section*{Highlights}\n\\begin{itemize}")
+    for b in v["highlights"]:
+        L.append(f"\\item {tex_rich(b)}")
+    L.append(r"\end{itemize}")
+
+    if v.get("services"):
+        L.append(r"\section*{Fixed-scope engagements}\begin{itemize}")
+        for s in SERVICES:
+            L.append(f"\\item \\textbf{{{tex_escape(s['name'])}.}} {tex_escape(s['pitch'])}")
+        L.append(r"\end{itemize}")
+        L.append(f"{{\\szmeta {tex_escape(SERVICES_NOTE)} Details and proof: \\href{{{REPO}/blob/HEAD/SERVICES.md}}{{SERVICES.md}}}}\\par")
+
+    L.append(r"\section*{Professional Experience}")
+    for idx, (e, bullets) in enumerate(jobs(v, pdf=True)):
+        org = tex_escape(e["org"])
+        loc = tex_escape(e["loc"])
+        dates = tex_escape(span(e["start"], e["end"]))
+        role = tex_escape(e["role"])
+        L.append(r"\Needspace{4\baselineskip}")
+        L.append(r"\vspace{" + ("0pt" if idx == 0 else "3pt") + "}")
+        L.append(f"\\noindent{{\\bfseries\\fontsize{{10pt}}{{13pt}}\\selectfont {org}}} \\hfill {{\\color{{muted}}\\szmeta {dates}}}\\\\[1pt]")
+        L.append(f"{{\\itshape {role}}}{{\\color{{muted}}\\ \\textbullet\\ {loc}}}")
+        L.append(r"\vspace{2pt}")
+        L.append(r"\begin{itemize}")
+        for b in bullets:
+            L.append(f"\\item {tex_rich(b)}")
+        L.append(r"\end{itemize}")
+
+    L.append(r"\section*{Earlier Experience}")
+    L.append(r"\begingroup\szmeta\begin{itemize}[leftmargin=11pt,labelsep=5pt,topsep=1pt,partopsep=0pt,parsep=0pt,itemsep=1pt]")
+    for org, role, loc, s_, e_, line in EARLIER:
+        L.append(f"\\item \\textbf{{{tex_escape(org)}}}, {tex_escape(role)} {{\\color{{muted}}({s_[:4]}--{e_[:4]})}}. {tex_escape(line)}")
+    L.append(r"\end{itemize}\endgroup")
+
+    L.append(r"\section*{Skills}")
+    skills_lines = []
+    for k, t in skills(v):
+        skills_lines.append(f"\\textbf{{{tex_escape(k)}:}} {tex_rich(t)}")
+    L.append("{\\szmeta " + r"\par\vspace{2pt}".join(skills_lines) + "}\\par")
+
+    L.append(r"\section*{Open Source and Publications}\begin{itemize}")
+    for n, u, desc in OPEN_SOURCE:
+        L.append(f"\\item \\textbf{{\\href{{{u}}}{{{tex_escape(n)}}}}}. {tex_escape(desc)}")
+    for t, desc, u, _ in PUBLICATIONS:
+        L.append(f"\\item \\textbf{{\\href{{{u}}}{{{tex_escape(t)}}}}}. {tex_escape(desc)}")
+    L.append(r"\end{itemize}")
+
+    L.append(r"\Needspace{4\baselineskip}")
+    L.append(r"\section*{Education and Certifications}")
+    edu = [f"\\textbf{{{tex_escape(s_)}}}, {tex_escape(d.replace('Electrical and Electronics Engineering coursework', 'Electrical Engineering coursework'))} {{\\color{{muted}}({a_}--{b_})}}" for s_, d, a_, b_ in EDUCATION]
+    edu += [f"\\textbf{{{tex_escape(c)}}}, {tex_escape(o)} {{\\color{{muted}}({y})}}" for c, o, y in CERTS]
+    L.append("{\\szmeta " + "; ".join(edu) + "}\\par")
+
+    L.append(r"\end{document}")
+    return "\n".join(L)
+
+
+def latex_compiler():
+    for cmd in ("pdflatex", "xelatex", "lualatex", "tectonic"):
+        p = shutil.which(cmd)
         if p and os.path.exists(p):
-            return p
+            return cmd
     return None
 
 
-def pdf(v, html_path, pdf_path):
-    chrome = chrome_path()
-    if not chrome:
-        print(f"  skipped {pdf_path}: Chrome not found (set CHROME=...)")
+ATS_HEADINGS = ["SUMMARY", "PROFESSIONAL EXPERIENCE", "EARLIER EXPERIENCE", "SKILLS", "EDUCATION AND CERTIFICATIONS"]
+
+
+def ats_check(reader, v):
+    """What an applicant-tracking parser needs from the PDF's text layer: real text in reading order, standard section
+    headings, contact details as plain text, a real bullet character, and no icon glyphs or letter-spaced words."""
+    text = "\n".join((page.extract_text() or "") for page in reader.pages)
+    problems = []
+    if len(text) < 2000:
+        problems.append("the text layer is nearly empty")
+    for heading in ATS_HEADINGS:
+        if heading not in text:
+            problems.append(f"missing section heading {heading!r}")
+    if text.find("SUMMARY") > text.find("PROFESSIONAL EXPERIENCE") >= 0:
+        problems.append("sections are out of order")
+    for needle in (EMAIL, PHONE):
+        if needle not in text:
+            problems.append(f"contact detail {needle!r} is not in the text")
+    if any(0xE000 <= ord(c) <= 0xF8FF or ord(c) in (0x25CB, 0x25CF) for c in text):
+        problems.append("icon or private-use glyphs in the text layer")
+    if re.search(r"\b(?:[A-Z] ){4,}[A-Z]\b", text):
+        problems.append("letter-spaced words")
+    if re.search(r"[a-z0-9\)][|][A-Za-z]", text):
+        problems.append("words glued across a separator")
+    if "\u2022" not in text:
+        problems.append("no bullet character in the text")
+    return problems
+
+
+def pdf(v, tex_path, pdf_path):
+    compiler = latex_compiler()
+    if not compiler:
+        print(f"  skipped {pdf_path}: LaTeX compiler (pdflatex/xelatex/tectonic) not found")
         return
-    if os.path.exists(pdf_path):
-        os.remove(pdf_path)
-    with tempfile.TemporaryDirectory() as profile:
-        # Headless Chrome sometimes lingers after printing, so wait for a complete PDF
-        # (size stable and ending in %%EOF), then stop the process ourselves.
-        proc = subprocess.Popen([chrome, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
-                                 "--no-first-run", "--no-default-browser-check", "--disable-extensions",
-                                 f"--user-data-dir={profile}", f"--print-to-pdf={os.path.abspath(pdf_path)}",
-                                 "file://" + os.path.abspath(html_path)],
-                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        last, deadline = -1, time.time() + 90
-        while time.time() < deadline:
-            time.sleep(0.5)
-            if proc.poll() is not None and os.path.exists(pdf_path):
-                break
-            if os.path.exists(pdf_path):
-                size = os.path.getsize(pdf_path)
-                with open(pdf_path, "rb") as fh:
-                    fh.seek(max(0, size - 1024))
-                    done = b"%%EOF" in fh.read()
-                if done and size == last:
-                    break
-                last = size
-        if proc.poll() is None:
-            proc.terminate()
-            try:
-                proc.wait(timeout=10)
-            except subprocess.TimeoutExpired:
-                proc.kill()
-    if not os.path.exists(pdf_path):
-        raise RuntimeError(f"Chrome did not produce {pdf_path}")
+    with tempfile.TemporaryDirectory() as td:
+        tex_file = os.path.basename(tex_path)
+        shutil.copyfile(tex_path, os.path.join(td, tex_file))
+        if compiler == "tectonic":
+            cmd = ["tectonic", tex_file]
+        else:
+            cmd = [compiler, "-interaction=nonstopmode", tex_file]
+        res = subprocess.run(cmd, cwd=td, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        out_pdf = os.path.join(td, os.path.splitext(tex_file)[0] + ".pdf")
+        if res.returncode != 0 or not os.path.exists(out_pdf):
+            err_msg = res.stdout.decode("latin1", errors="replace")
+            raise RuntimeError(f"{compiler} failed to compile {tex_path}:\n{err_msg[-1000:]}")
+        shutil.copyfile(out_pdf, pdf_path)
+
     try:
         from pypdf import PdfReader, PdfWriter
     except ImportError:
         print("  pypdf not installed: PDF written without metadata")
         return
-    writer = PdfWriter(clone_from=PdfReader(pdf_path))
-    writer.add_metadata({"/Title": f"{NAME}: {v['title']}", "/Author": NAME,
-                         "/Subject": plain(v["tagline"]), "/Keywords": ", ".join(v["keywords"]),
-                         "/Creator": "tools/build_resume.py"})
+
+    reader = PdfReader(pdf_path)
+    page_count = len(reader.pages)
+    if page_count != 2:
+        print(f"  WARNING: {pdf_path} is {page_count} pages (expected exactly 2 pages)")
+    ats_problems = ats_check(reader, v)
+    for problem in ats_problems:
+        print(f"  WARNING: {pdf_path} is not ATS-safe: {problem}")
+    writer = PdfWriter(clone_from=reader)
+    from pypdf.generic import NameObject, TextStringObject
+    writer._root_object[NameObject("/Lang")] = TextStringObject("en-US")  # the document language, for parsers and readers
+    writer.add_metadata({
+        "/Title": f"{NAME}: {v['title']}",
+        "/Author": NAME,
+        "/Subject": plain(v["tagline"]),
+        "/Keywords": ", ".join(v["keywords"]),
+        "/Creator": "tools/build_resume.py (Markdown -> LaTeX -> PDF)",
+    })
     with open(pdf_path, "wb") as f:
         writer.write(f)
+
 
 
 # ---------------------------------------------------------------- DOCX
@@ -1384,11 +1780,389 @@ def docx_doc(v, path):
     d.save(path)
 
 
+# ================================================================ FEDERAL RÉSUMÉ
+# A USAJOBS résumé plays by different rules from the public ones above, so it has its own
+# renderer instead of a VARIANTS entry. A federal announcement typically requires:
+#   - two pages at most, Arial or Calibri at 10pt or larger, 0.5in margins (readability tricks
+#     to squeeze in more are grounds for ineligibility);
+#   - no embedded links, no photo, no SSN, no copied announcement language;
+#   - MM/DD/YYYY start and end dates and hours per week for every position.
+# Facts still live once: title, employer, location and months come from EXPERIENCE/EARLIER, and
+# check_federal() fails the build if a condensed bullet states a number its source does not.
+# The output is private per-application material, so it goes to a git-ignored folder.
+# Per-application data (announcement, wording, exact dates and hours) is PRIVATE. It lives in the
+# git-ignored applications/profiles.py and is loaded by load_private_profiles(); see
+# tools/federal_profiles.example.py for the shape. Until then these names are unset.
+FED_ANNOUNCEMENT = FED_DIR = FED = FED_BULLETS = FED_NOTES = FED_DAYS = FED_HOURS = None
+FED_HOURS_CONFIRMED = False
+APPLICATIONS = {}
+
+
+def load_private_profiles():
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "applications", "profiles.py")
+    if not os.path.exists(path):
+        sys.exit("applications/profiles.py not found. It holds your private per-application data and is "
+                 "git-ignored; copy tools/federal_profiles.example.py there and fill it in.")
+    with open(path, encoding="utf-8") as fh:
+        exec(compile(fh.read(), path, "exec"), globals())
+
+
+FED_CSS = """
+@page { size: Letter; margin: 0.5in; }
+:root { --ink: #111; --muted: #444; --rule: #999; }
+* { box-sizing: border-box; }
+body { font-family: Arial, "Liberation Sans", Helvetica, sans-serif; color: var(--ink); font-size: 10pt;
+       line-height: 1.17; margin: 0; }
+h1 { font-size: 18pt; line-height: 1.1; margin: 0 0 1pt; }
+.target { font-weight: 700; margin: 0; }
+.contact { margin: 0 0 2pt; }
+h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: 0.6px; border-bottom: 1px solid var(--rule);
+     padding-bottom: 1pt; margin: 6pt 0 2pt; break-after: avoid; page-break-after: avoid; }
+p { margin: 0 0 2pt; }
+ul { margin: 1pt 0 2pt; padding-left: 13pt; }
+li { margin: 0 0 1.2pt; }
+.job { margin: 0 0 3pt; }
+.row { display: flex; justify-content: space-between; align-items: baseline; break-after: avoid;
+       page-break-after: avoid; }
+.org { font-weight: 700; }
+.loc, .muted { color: var(--muted); font-weight: 400; }
+.dates, .hrs { white-space: nowrap; color: var(--muted); }
+.role { font-style: italic; }
+.note { color: var(--muted); margin: 0 0 1pt; }
+ul.plain { list-style: none; padding-left: 0; }
+"""
+
+
+FED_LOCATION = f"{CITY}, {REGION}"   # per profile; a profile may override it
+
+
+def fed_contact():
+    """Plain text only: no links, and no 'US remote', because the duty stations are on-site."""
+    return [FED_LOCATION, PHONE, EMAIL]
+
+
+DATE_STYLE = "day"   # "day" = MM/DD/YYYY (federal); "month" = MM/YYYY (New York State)
+
+
+def fed_date(ym, day):
+    if ym is None:
+        return "Present"
+    y, m = ym.split("-")
+    if DATE_STYLE == "month":
+        return f"{m}/{y}"
+    return f"{m}/{day:02d}/{y}" if day else f"{m}/DD/{y}"
+
+
+def fed_span(key, start, end):
+    sd, ed = FED_DAYS.get(key, (None, None))
+    return f"{fed_date(start, sd)} – {fed_date(end, ed)}"
+
+
+def fed_hrs(key):
+    h_ = FED_HOURS.get(key)
+    return f"{h_} hrs/week" if h_ else "## hrs/week"
+
+
+def fed_jobs():
+    by_key = {e["key"]: e for e in EXPERIENCE}
+    return [(by_key[k], FED_BULLETS[k]) for k in ORDER]
+
+
+def fed_earlier():
+    """(org, role, loc, dates, hours, line) for each earlier position."""
+    return [(org, role, loc, fed_span(org, s, e), fed_hrs(org), line) for org, role, loc, s, e, line in EARLIER]
+
+
+def fed_unresolved():
+    """Everything the applicant still has to supply or confirm before this can be submitted."""
+    todo = []
+    rows = [(e["key"], e["org"], e["start"], e["end"]) for e, _ in fed_jobs()]
+    rows += [(org, org, s, e) for org, _, _, s, e, _ in EARLIER]
+    for key, org, start, end in rows:
+        sd, ed = FED_DAYS.get(key, (None, None))
+        if DATE_STYLE == "month":
+            sd = ed = True
+        if not sd:
+            todo.append(f"{org}: start day for {start}")
+        if end is not None and not ed:
+            todo.append(f"{org}: end day for {end}")
+        if not FED_HOURS.get(key):
+            todo.append(f"{org}: hours per week")
+    if not FED_HOURS_CONFIRMED:
+        todo.append("hours per week: 40 is assumed for the salaried roles; confirm them, then set FED_HOURS_CONFIRMED")
+    return todo
+
+
+def check_federal():
+    """Fail the build if the federal text breaks a rule or states a number its sources do not."""
+    nums = lambda s: re.findall(r"\d[\d,.]*\d|\d", s)
+    by_key = {e["key"]: e for e in EXPERIENCE}
+    canon = " ".join(
+        [b for e in EXPERIENCE for b in e["bullets"].values()] + [e.get("summary", "") for e in EXPERIENCE]
+        + [line for *_, line in EARLIER] + [v["summary"] for v in VARIANTS.values()]
+        + [" ".join(p[:2]) + " " + p[3] for p in PUBLICATIONS] + [s["proof"] for s in SERVICES]
+        + [f"{e['start']} {e['end'] or ''}" for e in EXPERIENCE])  # job years are facts too
+    assert set(FED_BULLETS) == set(ORDER), "FED_BULLETS must cover every job in ORDER"
+    for key, bullets in FED_BULLETS.items():
+        src = " ".join(by_key[key]["bullets"].values()) + " " + by_key[key].get("summary", "")
+        for b in bullets:
+            for n in nums(plain(b)):
+                assert n in src, f"federal '{key}': '{n}' is not in that job's source bullets"
+    for t in FED["highlights"] + [FED["summary"], FED["publications"]]:
+        for n in nums(plain(t)):
+            assert n in canon, f"federal highlights/summary: '{n}' is not in the source facts"
+    for size in re.findall(r"font-size:\s*([\d.]+)pt", FED_CSS):
+        assert float(size) >= 10, f"federal CSS has a {size}pt font; the announcement requires 10pt or larger"
+    assert "0.5in" in FED_CSS and "Arial" in FED_CSS
+    assert FED["title"] and "http" not in json.dumps(FED), "no links are allowed on a federal résumé"
+
+
+def fed_txt():
+    L = [NAME.upper(), FED["title"], FED["target"], "",
+         " | ".join(fed_contact()), "",
+         "SUMMARY", FED["summary"], "", "QUALIFICATION HIGHLIGHTS"] + [f"- {b}" for b in FED["highlights"]]
+    L += ["", "PROFESSIONAL EXPERIENCE"]
+    for e, bullets in fed_jobs():
+        L += ["", f"{e['org']} | {e['loc']}", f"{e['role']} | {fed_span(e['key'], e['start'], e['end'])} | "
+                                              f"{fed_hrs(e['key'])}"]
+        if FED_NOTES.get(e["key"]):
+            L.append(FED_NOTES[e["key"]])
+        L += [f"- {b}" for b in bullets]
+    L += ["", "EARLIER EXPERIENCE"]
+    L += [f"- {org}, {role}, {loc}, {dates}, {hrs}. {line}" for org, role, loc, dates, hrs, line in fed_earlier()]
+    L += ["", "SKILLS"] + [f"- {k}: {t}" for k, t in FED["skills"]]
+    L += ["", "PUBLICATIONS", FED["publications"], "", "EDUCATION AND CERTIFICATION"]
+    L += [f"- {s}, {d} ({a}–{b})" for s, d, a, b in EDUCATION] + [f"- {c}, {o} ({y})" for c, o, y in CERTS]
+    L.append("")
+    return plain("\n".join(L))
+
+
+def fed_html():
+    contact = " &nbsp;·&nbsp; ".join(h(t) for t in fed_contact())
+    L = ["<!doctype html><html lang='en'><head><meta charset='utf-8'>",
+         f"<title>{h(NAME)} · {h(FED['title'])}</title>",
+         f"<meta name='author' content='{h(NAME)}'>", f"<style>{FED_CSS}</style></head><body>",
+         f"<header><h1>{h(NAME)}</h1><div class='target'>{h(FED['title'])}</div>"
+         f"<div class='target muted'>{h(FED['target'])}</div><div class='contact'>{contact}</div></header>",
+         f"<h2>Summary</h2><p>{rich(FED['summary'])}</p>",
+         "<h2>Qualification highlights</h2><ul>" + "".join(f"<li>{rich(b)}</li>" for b in FED["highlights"])
+         + "</ul>", "<h2>Professional experience</h2>"]
+    for e, bullets in fed_jobs():
+        L.append("<div class='job'><div class='row'>"
+                 f"<span class='org'>{h(e['org'])} <span class='loc'>· {h(e['loc'])}</span></span>"
+                 f"<span class='dates'>{h(fed_span(e['key'], e['start'], e['end']))}</span></div>"
+                 f"<div class='row'><span class='role'>{h(e['role'])}</span>"
+                 f"<span class='hrs'>{h(fed_hrs(e['key']))}</span></div>"
+                 + (f"<div class='note'>{h(FED_NOTES[e['key']])}</div>" if FED_NOTES.get(e["key"]) else "")
+                 + "<ul>" + "".join(f"<li>{rich(b)}</li>" for b in bullets) + "</ul></div>")
+    L.append("<h2>Earlier experience</h2><ul class='plain'>" + "".join(
+        f"<li><b>{h(org)}</b>, {h(role)}, {h(loc)}, {h(dates)}, {h(hrs)}. {h(line)}</li>"
+        for org, role, loc, dates, hrs, line in fed_earlier()) + "</ul>")
+    L.append("<h2>Skills</h2><ul class='plain'>" + "".join(
+        f"<li><b>{h(k)}:</b> {h(t)}</li>" for k, t in FED["skills"]) + "</ul>")
+    L.append(f"<h2>Publications, education and certification</h2><p>{rich(FED['publications'])}</p><p>"
+             + " &nbsp;·&nbsp; ".join([f"<b>{h(s)}</b>, {h(d)} ({a}–{b})" for s, d, a, b in EDUCATION]
+                                      + [f"<b>{h(c)}</b>, {h(o)} ({y})" for c, o, y in CERTS]) + "</p>")
+    L.append("</body></html>")
+    return "".join(L)
+
+
+def fed_docx(path):
+    from docx import Document
+    from docx.shared import Pt, Inches
+    from docx.oxml.ns import qn
+    from docx.oxml import OxmlElement
+
+    d = Document()
+    for s in d.sections:
+        s.top_margin = s.bottom_margin = s.left_margin = s.right_margin = Inches(0.5)
+    base = d.styles["Normal"]
+    base.font.name = "Arial"
+    base.element.rPr.rFonts.set(qn("w:eastAsia"), "Arial")
+    base.font.size = Pt(10)
+    base.paragraph_format.space_after = Pt(1.5)
+    base.paragraph_format.line_spacing = 1.0
+    for style in ("List Bullet",):
+        d.styles[style].font.name = "Arial"
+        d.styles[style].font.size = Pt(10)
+
+    def add_rich(par, text):
+        for t, style in spans(text):
+            r = par.add_run(t)
+            r.bold = style == "b" or None
+            r.italic = style == "i" or None
+
+    def heading(text):
+        p = d.add_paragraph(); r = p.add_run(text.upper()); r.bold = True
+        p.paragraph_format.space_before = Pt(5); p.paragraph_format.space_after = Pt(1.5)
+        p.paragraph_format.keep_with_next = True
+        bdr = OxmlElement("w:pBdr"); b = OxmlElement("w:bottom")
+        for k, val in (("w:val", "single"), ("w:sz", "4"), ("w:space", "1"), ("w:color", "999999")):
+            b.set(qn(k), val)
+        bdr.append(b); p._p.get_or_add_pPr().append(bdr)
+
+    def bullet(text):
+        p = d.add_paragraph(style="List Bullet"); p.paragraph_format.space_after = Pt(1)
+        # Match the PDF's 13pt bullet indent so Word wraps lines where Chrome does (page count).
+        p.paragraph_format.left_indent = Pt(13); p.paragraph_format.first_line_indent = Pt(-10)
+        add_rich(p, text)
+
+    def two_col(left, right, bold=False, italic=False):
+        p = d.add_paragraph(); p.paragraph_format.space_after = Pt(0); p.paragraph_format.keep_with_next = True
+        p.paragraph_format.tab_stops.add_tab_stop(Inches(7.5), alignment=2)
+        r = p.add_run(left); r.bold = bold or None; r.italic = italic or None
+        p.add_run(f"\t{right}")
+
+    p = d.add_paragraph(); r = p.add_run(NAME); r.bold = True; r.font.size = Pt(18)
+    p.paragraph_format.space_after = Pt(0)
+    p = d.add_paragraph(); r = p.add_run(FED["title"]); r.bold = True; p.paragraph_format.space_after = Pt(0)
+    p = d.add_paragraph(); r = p.add_run(FED["target"]); r.bold = True; p.paragraph_format.space_after = Pt(0)
+    d.add_paragraph("  ·  ".join(fed_contact()))
+
+    heading("Summary"); add_rich(d.add_paragraph(), FED["summary"])
+    heading("Qualification highlights")
+    for b in FED["highlights"]:
+        bullet(b)
+    heading("Professional experience")
+    for e, bullets in fed_jobs():
+        two_col(f"{e['org']}  ·  {e['loc']}", fed_span(e["key"], e["start"], e["end"]), bold=True)
+        two_col(e["role"], fed_hrs(e["key"]), italic=True)
+        if FED_NOTES.get(e["key"]):
+            d.add_paragraph(FED_NOTES[e["key"]]).paragraph_format.space_after = Pt(1)
+        for b in bullets:
+            bullet(b)
+    heading("Earlier experience")
+    for org, role, loc, dates, hrs, line in fed_earlier():
+        p = d.add_paragraph(); r = p.add_run(org); r.bold = True
+        p.add_run(f", {role}, {loc}, {dates}, {hrs}. {line}")
+    heading("Skills")
+    for k, t in FED["skills"]:
+        p = d.add_paragraph(); r = p.add_run(f"{k}: "); r.bold = True; p.add_run(t)
+    heading("Publications, education and certification")
+    add_rich(d.add_paragraph(), FED["publications"])
+    p = d.add_paragraph()
+    for i, (s, deg, a, b) in enumerate(EDUCATION):
+        p.add_run("  ·  " if i else "").bold = None
+        r = p.add_run(s); r.bold = True; p.add_run(f", {deg} ({a}–{b})")
+    for c, o, y in CERTS:
+        p.add_run("  ·  "); r = p.add_run(c); r.bold = True; p.add_run(f", {o} ({y})")
+
+    cp = d.core_properties
+    cp.author = NAME
+    cp.title = f"{NAME}: {FED['title']}"
+    cp.subject = FED["tagline"]
+    cp.keywords = ", ".join(FED["keywords"])
+    d.save(path)
+
+
+def select_application(name):
+    """Rebind the module-level federal data to another application profile."""
+    if name == "irs":
+        return
+    if name not in APPLICATIONS:
+        sys.exit(f"unknown --application={name}; choose irs or one of {', '.join(sorted(APPLICATIONS))}")
+    a = APPLICATIONS[name]
+    globals().update(FED=a["fed"], FED_BULLETS=a["bullets"], FED_DIR=a["dir"], DATE_STYLE=a["date_style"],
+                     FED_LOCATION=a.get("location", FED_LOCATION))
+
+
+# Federal PDFs come from headless Chrome (exact 10pt layout), not the LaTeX path the public résumés use.
+def chrome_path():
+    for p in (os.environ.get("CHROME"), "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+              shutil.which("google-chrome"), shutil.which("chromium"), shutil.which("chromium-browser")):
+        if p and os.path.exists(p):
+            return p
+    return None
+
+
+def fed_pdf(v, html_path, pdf_path):
+    chrome = chrome_path()
+    if not chrome:
+        print(f"  skipped {pdf_path}: Chrome not found (set CHROME=...)")
+        return
+    if os.path.exists(pdf_path):
+        os.remove(pdf_path)
+    with tempfile.TemporaryDirectory() as profile:
+        # Headless Chrome sometimes lingers after printing, so wait for a complete PDF
+        # (size stable and ending in %%EOF), then stop the process ourselves.
+        proc = subprocess.Popen([chrome, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
+                                 "--no-first-run", "--no-default-browser-check", "--disable-extensions",
+                                 f"--user-data-dir={profile}", f"--print-to-pdf={os.path.abspath(pdf_path)}",
+                                 "file://" + os.path.abspath(html_path)],
+                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        last, deadline = -1, time.time() + 90
+        while time.time() < deadline:
+            time.sleep(0.5)
+            if proc.poll() is not None and os.path.exists(pdf_path):
+                break
+            if os.path.exists(pdf_path):
+                size = os.path.getsize(pdf_path)
+                with open(pdf_path, "rb") as fh:
+                    fh.seek(max(0, size - 1024))
+                    done = b"%%EOF" in fh.read()
+                if done and size == last:
+                    break
+                last = size
+        if proc.poll() is None:
+            proc.terminate()
+            try:
+                proc.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+    if not os.path.exists(pdf_path):
+        raise RuntimeError(f"Chrome did not produce {pdf_path}")
+    try:
+        from pypdf import PdfReader, PdfWriter
+    except ImportError:
+        print("  pypdf not installed: PDF written without metadata")
+        return
+    writer = PdfWriter(clone_from=PdfReader(pdf_path))
+    writer.add_metadata({"/Title": f"{NAME}: {v['title']}", "/Author": NAME,
+                         "/Subject": plain(v["tagline"]), "/Keywords": ", ".join(v["keywords"]),
+                         "/Creator": "tools/build_resume.py (federal)"})
+    with open(pdf_path, "wb") as f:
+        writer.write(f)
+
+
+def build_federal():
+    check_federal()
+    out = os.path.join(OUT, FED_DIR)
+    os.makedirs(out, exist_ok=True)
+    stem = os.path.join(out, FED["stem"])
+    with open(stem + ".txt", "w", encoding="utf-8") as f:
+        f.write(fed_txt())
+    with open(stem + ".html", "w", encoding="utf-8") as f:
+        f.write(fed_html())
+    fed_docx(stem + ".docx")
+    pages = None
+    if MAKE_PDF:
+        fed_pdf(FED, stem + ".html", stem + ".pdf")
+        try:
+            from pypdf import PdfReader
+            pages = len(PdfReader(stem + ".pdf").pages)
+        except (ImportError, FileNotFoundError):
+            pass
+    print(f"wrote federal résumé → {out}/{FED['stem']}.(txt|html|docx|pdf)")
+    if pages is not None:
+        print(f"  PDF is {pages} page(s); the announcement allows 2")
+    todo = fed_unresolved()
+    for t in todo:
+        print(f"  TODO {t}")
+    if (pages is not None and pages > 2) or (FINAL and todo):
+        sys.exit(f"federal build failed: {'over two pages' if pages and pages > 2 else f'{len(todo)} items unresolved'}")
+
+
 # ---------------------------------------------------------------- write
 def write(name, text):
     with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
         f.write(text)
 
+
+if FEDERAL:
+    load_private_profiles()
+    select_application(APP)
+    build_federal()
+    sys.exit(0)
 
 check_services()
 os.makedirs(os.path.join(OUT, "freelance"), exist_ok=True)
@@ -1404,8 +2178,9 @@ for key, v in VARIANTS.items():
     f = files(v)
     write(f["txt"], txt(v))
     write(f["html"], html_doc(v))
+    write(f["tex"], latex_doc(v))
     docx_doc(v, os.path.join(OUT, f["docx"]))
     if MAKE_PDF:
-        pdf(v, os.path.join(OUT, f["html"]), os.path.join(OUT, f["pdf"]))
+        pdf(v, os.path.join(OUT, f["tex"]), os.path.join(OUT, f["pdf"]))
     print(f"wrote {key}: {', '.join(sorted(f.values()))}")
 print("wrote README.md, SERVICES.md, freelance/, profile.jsonld, resume.json, llms.txt, CITATION.cff →", OUT)

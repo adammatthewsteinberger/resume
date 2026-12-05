@@ -2,17 +2,17 @@
 
 **Staff Software Engineer · AI platforms, identity and agent infrastructure**
 
-I build AI platforms that other teams can safely build on: no stored secrets, every call on the record, and a person signing off on anything that can't be undone.
+Creator of vibey and krypton: a free, censorship-free Claude Code and Codex killer that writes code like a principal engineer without slop, built toward AGI with superintelligence coming soon.
 
-Greenville, SC (US remote) · [+1-864-517-4117](tel:+18645174117) · [adam@matthewsteinberger.com](mailto:adam@matthewsteinberger.com) · [linkedin.com/in/adammatthewsteinberger](https://www.linkedin.com/in/adammatthewsteinberger/) · [github.com/adammatthewsteinberger](https://github.com/adammatthewsteinberger) · [vibewithadam.matthewsteinberger.com](https://vibewithadam.matthewsteinberger.com)
+Albany, NY · Greenville, SC · US remote · [+1-864-517-4117](tel:+18645174117) · [adam@matthewsteinberger.com](mailto:adam@matthewsteinberger.com) · [linkedin.com/in/adammatthewsteinberger](https://www.linkedin.com/in/adammatthewsteinberger/) · [github.com/adammatthewsteinberger](https://github.com/adammatthewsteinberger) · [vibewithadam.matthewsteinberger.com](https://vibewithadam.matthewsteinberger.com)
 
 [![vibey on PyPI](https://img.shields.io/pypi/v/vibey-engine?label=vibey)](https://pypi.org/project/vibey-engine/) [![Code: MIT](https://img.shields.io/badge/code-MIT-yellow.svg)](LICENSE) [![Content: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSE-CONTENT.md)
 
-> Available now for Staff+ engineering roles and fixed-scope contract work. US-remote.
+> Available now for Staff+ engineering roles and fixed-scope contract work. Albany, NY, Greenville, SC or US remote.
 
 **[Contribute to vibey](#open-source)** · [Hire me for a fixed-scope project](#fixed-scope-engagements) · [Hire me full-time](#experience)
 
-For 14 years I've built production software for insurance, lending, healthcare and security teams. Lately I build the controls that let AI run safely inside them. My work is identity-first: workload identity instead of stored keys, audit trails that can't be quietly edited, and policy kept in Git where it can be reviewed. I write the architecture down before the code, train the people who will own it, and hand over systems that keep running after I leave. Since August I've built vibey in the open, a conductor for AI coding agents, and since November engineering-influence, a book writer.
+For 14 years I've built production software for insurance, lending, healthcare and security teams. Lately I build krypton and the vibey engine in the open: a completely free, censorship-free Claude Code and Codex killer meant to replace both and open to everyone. It writes code the way a principal software engineer does so developers get quality code rather than slop, completely free of charge, paving the way to an AGI platform with superintelligence coming soon. I write architecture down before code, enforce 100% branch coverage, and ship systems with no lost jobs.
 
 ## Open source
 
@@ -68,9 +68,9 @@ Each is a fixed price, quoted after the written intake. Proof and full scope for
 
 ## Highlights
 
+- **Claude Code & Codex replacement.** Built krypton and vibey engine completely free, censorship-free and open to everyone, writing code like a principal software engineer with quality over slop.
 - **Platforms other teams adopted.** Sole architect of a policy-enforced LLM gateway that three product teams moved onto, and they retired the credentials their apps held. My platform library runs in 17+ repositories.
 - **Identity at depth.** Sole author of two identity-governance-as-code control planes (40 resource kinds, multi-tenant, no stored tenant secrets) and advisor to a SOX-regulated enterprise of about 5,700 identities.
-- **Handoffs that hold.** Co-led a 20-service AI payroll platform to production-ready architecture by day 45; the junior developer I trained alongside it now owns it.
 - **Open source, in public.** Creator of vibey, whose chaos test crashes a fifth of its workers mid-job and passes only if no job is lost or run twice.
 
 ## Experience
@@ -78,9 +78,9 @@ Each is a fixed price, quoted after the written intake. Proof and full scope for
 ### The Vibey Project (open source)
 **Creator and maintainer** · Aug 2026 – Present · Greenville, SC
 
-- **vibey** _(MIT; on PyPI as vibey-engine)_. A conductor that carries a change from a spec interview through design, build and review, handing work between Claude Code, OpenAI Codex, Cursor Agent, Google Antigravity and local open-weight models, and asking a person only for the decisions that are theirs to make. AI coding agents build it, and they answer to its own CI gates.
+- **vibey & krypton** _(MIT; on PyPI as vibey-engine)_. Built as a Claude Code and Codex replacement: completely free, censorship-free, and open to everyone. Writes code the way a principal software engineer does so users get rigorous, production-grade quality instead of code slop, completely free of charge—architected as an AGI platform with superintelligence coming soon.
 - **Nothing is lost when an agent dies.** Every decision, finding and handoff is a row in an append-only PostgreSQL ledger. Workers claim jobs under SKIP LOCKED leases, and a handoff to another vendor must pass a model-free no-loss check or it retries, escalates or waits for a person. A chaos test runs 500 jobs on 8 workers, crashes a fifth of them mid-job, and passes only if **no job is lost or run twice**.
-- **Held to its own gates.** 100% branch-coverage floors in CI, 86 architecture decision records, and a Helm chart (KEDA, kopf operator) installed on minikube in CI. In its first two months: 596 merged pull requests and 25 releases.
+- **Held to its own gates.** 100% branch-coverage floors in CI, 86 architecture decision records, and a Helm chart (KEDA, kopf operator) installed on minikube in CI. In its first two months: 596 merged pull requests and 25 releases. The design is a paper; the documentation is a book.
 
 ### engineering-influence (open source)
 **Creator and maintainer** · Nov 2026 – Present · Greenville, SC
@@ -102,6 +102,10 @@ Each is a fixed price, quoted after the written intake. Proof and full scope for
 **Volunteer Software Architect** · Apr 2026 – Present · Remote
 
 - **Project Excite.** An adapter-based relay service that hands people from an AI chat to live volunteers on Chatwoot or EchoGlobal: an explicit session state machine with idempotent teardown, Redis-backed sessions, HMAC-verified webhooks and QStash-queued delivery. Shipped as split PR stacks with security hardening (DOMPurify, CORS allowlist, Sentry PII off, rate limiting).
+- **APG Insight** _(architect; Python, dbt, PostgreSQL, DuckDB)_. A monthly pipeline that works out what people ask a nonprofit's AI chat about, with no fixed category list: multilingual embeddings are clustered into 40 micro-topics and merged into 12 categories, a local open-weight model (Qwen3-4B) judges whether each is a real subject and names it, and every message joins up to three. Categories are stability-checked across refits and keep their keys from run to run. **Discovery and assignment for 120,901 messages take about two minutes on a laptop; a 27 GB, 5.14-million-row dump is read in 2.5 minutes without being restored.**
+- **Subtopics, tone and conversations.** Each run splits every large, stable category into named subtopics up to three levels deep. An optional tone stage scores messages from Hostile to Friendly: a local model scores a sample (the teacher), a classifier trained on those scores labels the rest (the student), the student is checked out of fold, and a category it cannot judge is withheld. dbt traces conversations from message structure, so topic and tone roll up per conversation.
+- **A public portal that answers questions without exposing anyone.** A visitor asks what a month talked about; the question is matched against the month's message vectors and the matches are split into topics that come from the data (no taxonomy in the code, and no language model sees the question). A count appears only when ten different people stand behind it, and each secret has one reader, so a compromised portal (Next.js over a read-only API) cannot reach the pipeline or the text. Built and tested end to end; not yet deployed.
+- **Held to its own gates.** 120 architecture decision records, 100% branch coverage on 4,500+ tests, and a queue-driven install (control-plane database, KEDA-scaled stage workers, Helm and Kustomize) exercised on minikube, including stopping a pod mid-task. **A dbt step that ran 4 hours 20 minutes without finishing now builds in about a minute**, and a test fails if the slow query shape returns.
 
 ### Adam Matthew Steinberger LLC
 **Senior Software Engineering Consultant** · Mar 2025 – Aug 2025 · Greenville, SC
@@ -132,6 +136,7 @@ Each is a fixed price, quoted after the written intake. Proof and full scope for
 - **Security & compliance:** Secretless delivery (OIDC federated credentials, managed identity, CSI-driver vault secrets); Trivy, Semgrep, CodeQL, Bandit, Gitleaks, Checkov, SBOM (Syft/CycloneDX), Cosign keyless signing, Kyverno/OPA admission; STRIDE threat modeling, SOC 2 readiness, OWASP LLM Top 10, NIST AI RMF
 - **Platform & cloud:** Private AKS (workload identity, KEDA), Terraform, Bicep, Helm, Kustomize, Flux/Argo CD GitOps, GitHub Actions, Service Bus, Event Hubs, Key Vault, Private Endpoints, App Gateway + WAF, OpenTelemetry, PostgreSQL, Redis, Cosmos DB, AWS
 - **Languages:** Python 3.12 (FastAPI, SQLAlchemy 2, Pydantic, kopf), TypeScript/NestJS, Next.js + React, C#/.NET, Java Spring Boot, SQL, KQL, Bash, gRPC/REST, OpenAPI
+- **Data & integration:** PostgreSQL, Snowflake, SQL Server, Oracle, MongoDB, Redis, DuckDB, RabbitMQ; dbt and ELT pipelines; embeddings and clustering; ETL and API integrations (HubSpot, SharePoint, Salesforce, Microsoft Graph); event-driven pipelines (Service Bus, Event Hubs); data-quality gates; privacy thresholds on published counts
 
 ## Publications
 
@@ -146,12 +151,14 @@ Each is a fixed price, quoted after the written intake. Proof and full scope for
 
 ## Formats
 
-| Framing | PDF | Word | Text |
+| Audience | PDF | Word | Text |
 |---|---|---|---|
-| General | [PDF](adam-steinberger-resume.pdf) | [DOCX](adam-steinberger-resume.docx) | [TXT](adam-steinberger-resume.txt) |
-| Freelance & contract | [PDF](adam-steinberger-resume-freelance.pdf) | [DOCX](adam-steinberger-resume-freelance.docx) | [TXT](adam-steinberger-resume-freelance.txt) |
-| Platform & identity focus | [PDF](adam-steinberger-resume-platform-identity.pdf) | [DOCX](adam-steinberger-resume-platform-identity.docx) | [TXT](adam-steinberger-resume-platform-identity.txt) |
-| Forward-deployed focus | [PDF](adam-steinberger-resume-forward-deployed.pdf) | [DOCX](adam-steinberger-resume-forward-deployed.docx) | [TXT](adam-steinberger-resume-forward-deployed.txt) |
+| FOSS developers | [PDF](adam-steinberger-resume.pdf) | [DOCX](adam-steinberger-resume.docx) | [TXT](adam-steinberger-resume.txt) |
+| Freelancers | [PDF](adam-steinberger-resume-freelance.pdf) | [DOCX](adam-steinberger-resume-freelance.docx) | [TXT](adam-steinberger-resume-freelance.txt) |
+| Universities and academia | [PDF](adam-steinberger-resume-academia.pdf) | [DOCX](adam-steinberger-resume-academia.docx) | [TXT](adam-steinberger-resume-academia.txt) |
+| Governments and militaries | [PDF](adam-steinberger-resume-government-military.pdf) | [DOCX](adam-steinberger-resume-government-military.docx) | [TXT](adam-steinberger-resume-government-military.txt) |
+| Non-profit orgs | [PDF](adam-steinberger-resume-nonprofit.pdf) | [DOCX](adam-steinberger-resume-nonprofit.docx) | [TXT](adam-steinberger-resume-nonprofit.txt) |
+| Industry teams | [PDF](adam-steinberger-resume-industry.pdf) | [DOCX](adam-steinberger-resume-industry.docx) | [TXT](adam-steinberger-resume-industry.txt) |
 
 Machine-readable: [resume.json](resume.json) (JSON Resume) · [llms.txt](llms.txt) · [profile.jsonld](profile.jsonld) (schema.org) · [CITATION.cff](CITATION.cff) · [Scrum certificate](scrum-certificate.pdf) · Everything else: [vibewithadam.matthewsteinberger.com/join-me](https://vibewithadam.matthewsteinberger.com/join-me)
 

@@ -2,9 +2,9 @@ ADAM MATTHEW STEINBERGER
 Forward Deployed AI Engineer · Enterprise AI, discovery to production
 I embed with the business, break the messy problem into parts, and ship AI workflows the customer can run after I leave.
 
-Greenville, SC (US remote) | +1-864-517-4117 | adam@matthewsteinberger.com | linkedin.com/in/adammatthewsteinberger | github.com/adammatthewsteinberger | vibewithadam.matthewsteinberger.com
+Albany, NY · Greenville, SC · US remote | +1-864-517-4117 | adam@matthewsteinberger.com | linkedin.com/in/adammatthewsteinberger | github.com/adammatthewsteinberger | vibewithadam.matthewsteinberger.com
 
-Available now for forward-deployed and customer-facing AI engineering roles. US-remote.
+Available now for forward-deployed and customer-facing AI engineering roles. Albany, NY, Greenville, SC or US remote.
 
 SUMMARY
 For 14 years I've turned unclear business problems into production systems for insurance, lending, healthcare and industrial-testing teams, as an employee, a founding engineer and an independent consultant. My method is steady: discovery, a written solution, decomposition into work, then a handoff to someone I've mentored. Most recently I led AI platforms that put language models into real operational work, such as payroll, engineering reports and identity governance, with a person approving every step that can't be undone.
@@ -18,13 +18,9 @@ EXPERIENCE
 
 The Vibey Project (open source) | Greenville, SC
 Creator and maintainer | Aug 2026 – Present
-- vibey (MIT; on PyPI as vibey-engine). A conductor that carries a change from a spec interview through design, build and review, handing work between Claude Code, OpenAI Codex, Cursor Agent, Google Antigravity and local open-weight models, and asking a person only for the decisions that are theirs to make. AI coding agents build it, and they answer to its own CI gates.
+- vibey & krypton (MIT; on PyPI as vibey-engine). Built as a Claude Code and Codex replacement: completely free, censorship-free, and open to everyone. Writes code the way a principal software engineer does so users get rigorous, production-grade quality instead of code slop, completely free of charge—architected as an AGI platform with superintelligence coming soon.
 - Nothing is lost when an agent dies. Every decision, finding and handoff is a row in an append-only PostgreSQL ledger. Workers claim jobs under SKIP LOCKED leases, and a handoff to another vendor must pass a model-free no-loss check or it retries, escalates or waits for a person. A chaos test runs 500 jobs on 8 workers, crashes a fifth of them mid-job, and passes only if no job is lost or run twice.
-- Held to its own gates. 100% branch-coverage floors in CI, 86 architecture decision records, and a Helm chart (KEDA, kopf operator) installed on minikube in CI. In its first two months: 596 merged pull requests and 25 releases.
-
-engineering-influence (open source) | Greenville, SC
-Creator and maintainer | Nov 2026 – Present
-- engineering-influence (MIT; on PyPI). Writes a complete book on a free local model and builds the KDP package: 9 to 12 hours per book, resumable after a crash, reviewed by a person before publication. A 100% branch-coverage gate; stable 1.0 in three weeks.
+- Held to its own gates. 100% branch-coverage floors in CI, 86 architecture decision records, and a Helm chart (KEDA, kopf operator) installed on minikube in CI. In its first two months: 596 merged pull requests and 25 releases. The design is a paper; the documentation is a book.
 
 The Vizius Group | Greenville, SC
 Senior Azure and AI Development Engineer | Sep 2025 – Aug 2026
@@ -37,7 +33,8 @@ Senior Azure and AI Development Engineer | Sep 2025 – Aug 2026
 
 The Apologist Project | Remote
 Volunteer Software Architect | Apr 2026 – Present
-- Project Excite. An adapter-based relay service that hands people from an AI chat to live volunteers on Chatwoot or EchoGlobal: an explicit session state machine with idempotent teardown, Redis-backed sessions, HMAC-verified webhooks and QStash-queued delivery. Shipped as split PR stacks with security hardening (DOMPurify, CORS allowlist, Sentry PII off, rate limiting).
+- APG Insight (architect; Python, dbt, PostgreSQL, DuckDB). A monthly pipeline that works out what people ask a nonprofit's AI chat about, with no fixed category list: multilingual embeddings are clustered into 40 micro-topics and merged into 12 categories, a local open-weight model (Qwen3-4B) judges whether each is a real subject and names it, and every message joins up to three. Categories are stability-checked across refits and keep their keys from run to run. Discovery and assignment for 120,901 messages take about two minutes on a laptop; a 27 GB, 5.14-million-row dump is read in 2.5 minutes without being restored.
+- A public portal that answers questions without exposing anyone. A visitor asks what a month talked about; the question is matched against the month's message vectors and the matches are split into topics that come from the data (no taxonomy in the code, and no language model sees the question). A count appears only when ten different people stand behind it, and each secret has one reader, so a compromised portal (Next.js over a read-only API) cannot reach the pipeline or the text. Built and tested end to end; not yet deployed.
 
 Adam Matthew Steinberger LLC | Greenville, SC
 Senior Software Engineering Consultant | Mar 2025 – Aug 2025
@@ -61,13 +58,13 @@ EARLIER EXPERIENCE
 
 SKILLS
 - AI & LLM systems: Multi-vendor LLM gateways with cost and policy governance, agent sandboxing and egress policy, multi-agent orchestration, MCP servers, RAG (pgvector, FAISS, Azure AI Search, Pinecone), human-in-the-loop gating, structured outputs; Claude, Azure OpenAI/Foundry, GPT, Gemini, Mistral, vLLM, Ollama
-- Data & integration: PostgreSQL, Snowflake, SQL Server, Oracle, MongoDB, Redis, RabbitMQ; ETL and API integrations (HubSpot, SharePoint, Salesforce, Microsoft Graph); event-driven pipelines (Service Bus, Event Hubs); data-quality gates
+- Data & integration: PostgreSQL, Snowflake, SQL Server, Oracle, MongoDB, Redis, DuckDB, RabbitMQ; dbt and ELT pipelines; embeddings and clustering; ETL and API integrations (HubSpot, SharePoint, Salesforce, Microsoft Graph); event-driven pipelines (Service Bus, Event Hubs); data-quality gates; privacy thresholds on published counts
 - Languages: Python 3.12 (FastAPI, SQLAlchemy 2, Pydantic, kopf), TypeScript/NestJS, Next.js + React, C#/.NET, Java Spring Boot, SQL, KQL, Bash, gRPC/REST, OpenAPI
 - Platform & security: Kubernetes (AKS, KEDA), Terraform, Helm, GitOps, GitHub Actions; Entra ID, Okta, SAML/OIDC, workload identity; STRIDE threat modeling, SOC 2 readiness, OWASP LLM Top 10
 - Delivery: Discovery, a written solution, decomposition into work, then a mentored handoff; executive summaries for stakeholders; Scrum (CSM); author of Security-First Scrum
 
 OPEN SOURCE
-- vibey (https://github.com/the-vibey-project/vibey): Conductor for AI coding agents with five engine runners, the vibey-gh release tool and krypton apps. MIT; pip install vibey-engine.
+- vibey (https://github.com/the-vibey-project/vibey): A Claude Code and Codex killer: completely free, censorship-free, open-source conductor for AI coding agents, five engine runners, the vibey-gh release tool, vibey-bootstrap and krypton apps for desktop, mobile, web and VS Code. Writes code like a principal software engineer with quality over slop, built toward AGI with superintelligence coming soon. MIT; pip install vibey-engine.
 - vibey-skills (https://github.com/the-vibey-project/vibey): A 149-plugin Claude Code skills marketplace, shipped inside vibey.
 Volunteer with me: https://vibewithadam.matthewsteinberger.com/join-me
 

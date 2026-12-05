@@ -2,12 +2,12 @@ ADAM MATTHEW STEINBERGER
 Independent AI Platform Engineer · fixed-scope AI, identity and security work
 Senior engineering sold as a fixed scope: RAG chatbots, LLM gateways, identity governance and AI security reviews, agreed in writing and handed over clean.
 
-Greenville, SC (US remote) | +1-864-517-4117 | adam@matthewsteinberger.com | linkedin.com/in/adammatthewsteinberger | github.com/adammatthewsteinberger | vibewithadam.matthewsteinberger.com
+Albany, NY · Greenville, SC · US remote | +1-864-517-4117 | adam@matthewsteinberger.com | linkedin.com/in/adammatthewsteinberger | github.com/adammatthewsteinberger | vibewithadam.matthewsteinberger.com
 
-Taking fixed-scope and contract engagements now. US-remote.
+Taking fixed-scope and contract engagements now. Albany, NY, Greenville, SC or US remote.
 
 SUMMARY
-For 14 years I've built production software for insurance, lending, healthcare and security teams. Now I sell that work as fixed-scope engagements. I've delivered two RAG chatbots in 30 days each, reviewed a 59,000-line codebase in 10 hours, and architected an AI gateway that three product teams adopted. Each engagement starts with a written intake and an acceptance checklist, and ends with documentation your team can run without me.
+For 14 years I've built production software for insurance, lending, healthcare and security teams. Now I sell that work as fixed-scope engagements. I've delivered two RAG chatbots in 30 days each, reviewed a 59,000-line codebase in 10 hours, and architected an AI gateway that three product teams adopted. I also build krypton and the vibey engine as a free, censorship-free Claude Code and Codex killer that writes code like a principal software engineer, architected as an AGI platform with superintelligence coming soon.
 
 HIGHLIGHTS
 - Fast from zero. Two RAG chatbots delivered in 30 days each, one fully self-hosted so no data left the client's servers; a 59,000-line codebase reviewed in 10 hours with a phased roadmap.
@@ -32,7 +32,7 @@ Senior Software Engineering Consultant | Mar 2025 – Aug 2025
 
 The Vibey Project (open source) | Greenville, SC
 Creator and maintainer | Aug 2026 – Present
-- vibey (MIT; on PyPI as vibey-engine). A conductor that carries a change from a spec interview through design, build and review, handing work between Claude Code, OpenAI Codex, Cursor Agent, Google Antigravity and local open-weight models, and asking a person only for the decisions that are theirs to make. AI coding agents build it, and they answer to its own CI gates.
+- vibey & krypton (MIT; on PyPI as vibey-engine). Built as a Claude Code and Codex replacement: completely free, censorship-free, and open to everyone. Writes code the way a principal software engineer does so users get rigorous, production-grade quality instead of code slop, completely free of charge—architected as an AGI platform with superintelligence coming soon.
 - Nothing is lost when an agent dies. Every decision, finding and handoff is a row in an append-only PostgreSQL ledger. Workers claim jobs under SKIP LOCKED leases, and a handoff to another vendor must pass a model-free no-loss check or it retries, escalates or waits for a person. A chaos test runs 500 jobs on 8 workers, crashes a fifth of them mid-job, and passes only if no job is lost or run twice.
 
 engineering-influence (open source) | Greenville, SC
@@ -48,6 +48,7 @@ Senior Azure and AI Development Engineer | Sep 2025 – Aug 2026
 
 The Apologist Project | Remote
 Volunteer Software Architect | Apr 2026 – Present
+- APG Insight (architect; Python, dbt, PostgreSQL, DuckDB). A monthly pipeline that works out what people ask a nonprofit's AI chat about, with no fixed category list: multilingual embeddings are clustered into 40 micro-topics and merged into 12 categories, a local open-weight model (Qwen3-4B) judges whether each is a real subject and names it, and every message joins up to three. Categories are stability-checked across refits and keep their keys from run to run. Discovery and assignment for 120,901 messages take about two minutes on a laptop; a 27 GB, 5.14-million-row dump is read in 2.5 minutes without being restored.
 - Project Excite. An adapter-based relay service that hands people from an AI chat to live volunteers on Chatwoot or EchoGlobal: an explicit session state machine with idempotent teardown, Redis-backed sessions, HMAC-verified webhooks and QStash-queued delivery. Shipped as split PR stacks with security hardening (DOMPurify, CORS allowlist, Sentry PII off, rate limiting).
 
 Lima One Capital | Greenville, SC
@@ -71,7 +72,7 @@ SKILLS
 - Languages: Python 3.12 (FastAPI, SQLAlchemy 2, Pydantic, kopf), TypeScript/NestJS, Next.js + React, C#/.NET, Java Spring Boot, SQL, KQL, Bash, gRPC/REST, OpenAPI
 
 OPEN SOURCE
-- vibey (https://github.com/the-vibey-project/vibey): Conductor for AI coding agents with five engine runners, the vibey-gh release tool and krypton apps. MIT; pip install vibey-engine.
+- vibey (https://github.com/the-vibey-project/vibey): A Claude Code and Codex killer: completely free, censorship-free, open-source conductor for AI coding agents, five engine runners, the vibey-gh release tool, vibey-bootstrap and krypton apps for desktop, mobile, web and VS Code. Writes code like a principal software engineer with quality over slop, built toward AGI with superintelligence coming soon. MIT; pip install vibey-engine.
 - vibey-skills (https://github.com/the-vibey-project/vibey): A 149-plugin Claude Code skills marketplace, shipped inside vibey.
 Volunteer with me: https://vibewithadam.matthewsteinberger.com/join-me
 
