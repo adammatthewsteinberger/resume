@@ -2158,29 +2158,44 @@ def write(name, text):
         f.write(text)
 
 
-if FEDERAL:
-    load_private_profiles()
-    select_application(APP)
-    build_federal()
-    sys.exit(0)
-
-check_services()
-os.makedirs(os.path.join(OUT, "freelance"), exist_ok=True)
-write("README.md", md())
-write("SERVICES.md", services_page())
-write("freelance/upwork.md", upwork_page())
-write("freelance/fiverr-pro.md", fiverr_page())
-write("profile.jsonld", json.dumps(json_ld(VARIANTS["default"]), indent=2, ensure_ascii=False) + "\n")
-write("resume.json", json.dumps(json_resume(), indent=2, ensure_ascii=False) + "\n")
-write("llms.txt", llms_txt())
-write("CITATION.cff", citation_cff())
-for key, v in VARIANTS.items():
+def render(v, out_dir=None, make_pdf=None):
+    """Write one variant's TXT, HTML, TeX, DOCX and (optionally) PDF into out_dir; return its file names."""
+    out_dir = OUT if out_dir is None else out_dir
+    make_pdf = MAKE_PDF if make_pdf is None else make_pdf
     f = files(v)
-    write(f["txt"], txt(v))
-    write(f["html"], html_doc(v))
-    write(f["tex"], latex_doc(v))
-    docx_doc(v, os.path.join(OUT, f["docx"]))
-    if MAKE_PDF:
-        pdf(v, os.path.join(OUT, f["tex"]), os.path.join(OUT, f["pdf"]))
-    print(f"wrote {key}: {', '.join(sorted(f.values()))}")
-print("wrote README.md, SERVICES.md, freelance/, profile.jsonld, resume.json, llms.txt, CITATION.cff →", OUT)
+    for name, text in ((f["txt"], txt(v)), (f["html"], html_doc(v)), (f["tex"], latex_doc(v))):
+        with open(os.path.join(out_dir, name), "w", encoding="utf-8") as fh:
+            fh.write(text)
+    docx_doc(v, os.path.join(out_dir, f["docx"]))
+    if make_pdf:
+        pdf(v, os.path.join(out_dir, f["tex"]), os.path.join(out_dir, f["pdf"]))
+    return f
+
+
+def main():
+    if FEDERAL:
+        load_private_profiles()
+        select_application(APP)
+        build_federal()
+        sys.exit(0)
+
+    check_services()
+    os.makedirs(os.path.join(OUT, "freelance"), exist_ok=True)
+    write("README.md", md())
+    write("SERVICES.md", services_page())
+    write("freelance/upwork.md", upwork_page())
+    write("freelance/fiverr-pro.md", fiverr_page())
+    write("profile.jsonld", json.dumps(json_ld(VARIANTS["default"]), indent=2, ensure_ascii=False) + "\n")
+    write("resume.json", json.dumps(json_resume(), indent=2, ensure_ascii=False) + "\n")
+    write("llms.txt", llms_txt())
+    write("CITATION.cff", citation_cff())
+    for key, v in VARIANTS.items():
+        f = render(v)
+        print(f"wrote {key}: {', '.join(sorted(f.values()))}")
+    print("wrote README.md, SERVICES.md, freelance/, profile.jsonld, resume.json, llms.txt, CITATION.cff →", OUT)
+
+
+# Importable: `import build_resume` reuses the facts and renderers without writing anything,
+# so a private script (for example under the git-ignored applications/) can build its own framing.
+if __name__ == "__main__":
+    main()
