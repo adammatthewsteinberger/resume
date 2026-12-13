@@ -10,7 +10,7 @@ Key facts, each traceable to the résumé and to public repositories:
 - Claude Code & Codex replacement. Built krypton and vibey engine completely free, censorship-free and open to everyone, writing code like a principal software engineer with quality over slop.
 - Platforms other teams adopted. Sole architect of a policy-enforced LLM gateway that three product teams moved onto, and they retired the credentials their apps held. My platform library runs in 17+ repositories.
 - Identity at depth. Sole author of two identity-governance-as-code control planes (40 resource kinds, multi-tenant, no stored tenant secrets) and advisor to a SOX-regulated enterprise of about 5,700 identities.
-- Open source, in public. Creator of vibey, whose chaos test crashes a fifth of its workers mid-job and passes only if no job is lost or run twice.
+- Open source, in public. Creator of vibey, whose chaos test crashes a fifth of its workers mid-job and passes only if no job is lost or run twice, and of Arcadia, a course-site engine that is free to run.
 
 ## Open source
 
@@ -19,6 +19,8 @@ Key facts, each traceable to the résumé and to public repositories:
 - [Ledger-Mediated Orchestration (paper)](https://the-vibey-project.github.io/vibey/main/paper.pdf): vibey's design (not peer reviewed)
 - [Contribute to vibey](https://github.com/the-vibey-project/vibey/blob/develop/CONTRIBUTING.md): how to start
 - [engineering-influence](https://github.com/adammatthewsteinberger/engineering-influence): writes a complete book from an idea on a free local model and builds the KDP package; MIT; pip install engineering-influence
+- [Arcadia](https://github.com/the-vibey-project/arcadia): your own course site, free to run on Cloudflare's free plan; graded practice, daily review, quizzes and verifiable certificates; MIT
+- [Learn with Adam](https://learnwithadam.matthewsteinberger.com): the live course platform built on Arcadia, teaching from my books and code
 
 ## Fixed-scope engagements
 

@@ -34,13 +34,17 @@ Setup, including PostgreSQL, is in the [install guide](https://github.com/the-vi
 
 **This repository is a small tool too.** [`tools/build_resume.py`](tools/build_resume.py) is one Python file that renders this page, the PDF, Word and text résumés, a [JSON Resume](resume.json) file and [`llms.txt`](llms.txt) from a single set of facts, so no format can drift from another. The code is MIT; fork it for your own résumé.
 
-**[engineering-influence](https://github.com/adammatthewsteinberger/engineering-influence)** is the newest. Give it an idea and it writes a complete book, non-fiction or a novel, with nobody in the loop, then builds what Amazon KDP asks for: interior PDF, EPUB, covers, listing and a quality report. A free model on your own machine does the writing, a book takes 9 to 12 hours, and `--resume` picks up after a crash without redoing finished work. You read the book before you publish it; nothing is uploaded for you.
+**[engineering-influence](https://github.com/adammatthewsteinberger/engineering-influence)** writes books. Give it an idea and it writes a complete book, non-fiction or a novel, with nobody in the loop, then builds what Amazon KDP asks for: interior PDF, EPUB, covers, listing and a quality report. A free model on your own machine does the writing, a book takes 9 to 12 hours, and `--resume` picks up after a crash without redoing finished work. You read the book before you publish it; nothing is uploaded for you.
 
 ```bash
 uv tool install engineering-influence    # then: ei doctor --ready
 ```
 
 [Source and install guide](https://github.com/adammatthewsteinberger/engineering-influence) · [Package on PyPI](https://pypi.org/project/engineering-influence/) · [Decision records](https://github.com/adammatthewsteinberger/engineering-influence/tree/main/docs/adr)
+
+**[Arcadia](https://github.com/the-vibey-project/arcadia)** is the newest. It is your own course site, free to run: it turns Markdown, DOCX, EPUB or LaTeX into short lessons with graded practice, a daily review, quizzes, grades and certificates anyone can verify, and serves them from Cloudflare's free plan for $0 a month. Payments, email and narration are optional. It is the open-source engine behind [Learn with Adam](https://learnwithadam.matthewsteinberger.com), where I teach from my own books.
+
+[Source and quick start](https://github.com/the-vibey-project/arcadia#quick-start) · [Decision records](https://github.com/the-vibey-project/arcadia/tree/develop/docs/adr)
 
 ## Fixed-scope engagements
 
@@ -71,7 +75,7 @@ Each is a fixed price, quoted after the written intake. Proof and full scope for
 - **Claude Code & Codex replacement.** Built krypton and vibey engine completely free, censorship-free and open to everyone, writing code like a principal software engineer with quality over slop.
 - **Platforms other teams adopted.** Sole architect of a policy-enforced LLM gateway that three product teams moved onto, and they retired the credentials their apps held. My platform library runs in 17+ repositories.
 - **Identity at depth.** Sole author of two identity-governance-as-code control planes (40 resource kinds, multi-tenant, no stored tenant secrets) and advisor to a SOX-regulated enterprise of about 5,700 identities.
-- **Open source, in public.** Creator of vibey, whose chaos test crashes a fifth of its workers mid-job and passes only if no job is lost or run twice.
+- **Open source, in public.** Creator of vibey, whose chaos test crashes a fifth of its workers mid-job and passes only if no job is lost or run twice, and of Arcadia, a course-site engine that is free to run.
 
 ## Experience
 
@@ -86,6 +90,12 @@ Each is a fixed price, quoted after the written intake. Proof and full scope for
 **Creator and maintainer** · Nov 2026 – Present · Greenville, SC
 
 - **engineering-influence** _(MIT; on PyPI)_. Writes a complete book on a free local model and builds the KDP package: **9 to 12 hours per book**, resumable after a crash, reviewed by a person before publication. A 100% branch-coverage gate; **stable 1.0 in three weeks.**
+
+### Arcadia (open source)
+**Creator and maintainer** · Dec 2026 – Present · Greenville, SC
+
+- **Arcadia** _(MIT)_. The open-source engine behind Learn with Adam: your own course site, free to run at **$0 a month** on Cloudflare's free plan. Turns Markdown, DOCX, EPUB or LaTeX into lessons with graded practice, a daily review, quizzes, grades and verifiable certificates.
+- **Published without leaking.** Extracted from a private repository whose history held full book manuscripts, so it starts a fresh history. A privacy scan checks every commit against a private deny-list, and a secret scan runs in CI for everyone.
 
 ### The Vizius Group
 **Senior Azure and AI Development Engineer** · Sep 2025 – Aug 2026 · Greenville, SC
@@ -134,7 +144,7 @@ Each is a fixed price, quoted after the written intake. Proof and full scope for
 - **AI & LLM systems:** Multi-vendor LLM gateways with cost and policy governance, agent sandboxing and egress policy, multi-agent orchestration, MCP servers, RAG (pgvector, FAISS, Azure AI Search, Pinecone), human-in-the-loop gating, structured outputs; Claude, Azure OpenAI/Foundry, GPT, Gemini, Mistral, vLLM, Ollama
 - **Identity & access:** Microsoft Entra ID, Okta (core, IGA, Workflows), SAML 2.0, OIDC/OAuth 2.0, workload identity federation, RBAC (control and data plane), governance-as-code reconciliation, SOX-aligned access governance, GxP-classified functional specifications
 - **Security & compliance:** Secretless delivery (OIDC federated credentials, managed identity, CSI-driver vault secrets); Trivy, Semgrep, CodeQL, Bandit, Gitleaks, Checkov, SBOM (Syft/CycloneDX), Cosign keyless signing, Kyverno/OPA admission; STRIDE threat modeling, SOC 2 readiness, OWASP LLM Top 10, NIST AI RMF
-- **Platform & cloud:** Private AKS (workload identity, KEDA), Terraform, Bicep, Helm, Kustomize, Flux/Argo CD GitOps, GitHub Actions, Service Bus, Event Hubs, Key Vault, Private Endpoints, App Gateway + WAF, OpenTelemetry, PostgreSQL, Redis, Cosmos DB, AWS
+- **Platform & cloud:** Private AKS (workload identity, KEDA), Terraform, Bicep, Helm, Kustomize, Flux/Argo CD GitOps, GitHub Actions, Service Bus, Event Hubs, Key Vault, Private Endpoints, App Gateway + WAF, OpenTelemetry, PostgreSQL, Redis, Cosmos DB, AWS, Cloudflare Workers, Stripe
 - **Languages:** Python 3.12 (FastAPI, SQLAlchemy 2, Pydantic, kopf), TypeScript/NestJS, Next.js + React, C#/.NET, Java Spring Boot, SQL, KQL, Bash, gRPC/REST, OpenAPI
 - **Data & integration:** PostgreSQL, Snowflake, SQL Server, Oracle, MongoDB, Redis, DuckDB, RabbitMQ; dbt and ELT pipelines; embeddings and clustering; ETL and API integrations (HubSpot, SharePoint, Salesforce, Microsoft Graph); event-driven pipelines (Service Bus, Event Hubs); data-quality gates; privacy thresholds on published counts
 
