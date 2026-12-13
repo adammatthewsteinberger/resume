@@ -25,7 +25,13 @@ GitHub, PyPI, and the-vibey-project/vibey at vibey-v4.2.0 (vibey figures measure
 tests/infrastructure/db/test_chaos.py, 100% branch-coverage floors in ci.yml).
 engineering-influence figures measured 2026-12-05 at v1.0.1 (first commit 2026-11-03, v1.0.0
 2026-11-25): 56,606 lines under src/, 5,108 test functions, 18 ADRs, fail_under = 100 with branch
-coverage in pyproject.toml. "9 to 12 hours per book" is the author's own measurement of a full
+coverage in pyproject.toml. Arcadia figures measured 2026-12-13 at origin/develop 89aa979 (public, MIT; 12 commits
+because it starts a fresh history, ADR 0013): 45,134 non-test lines of TypeScript, 156 test files, 1,167 it/test
+declarations, 14 ADRs, 100% per-package coverage floors in vitest.config.ts. Learn with Adam figures measured the same
+day at 740f6b2 (private repository; the live site is public): 223 commits from 2026-12-09 to 2026-12-13, 43,231
+non-test lines, 148 test files, 1,105 it/test declarations, 11 ADRs, six courses and 135 lessons in
+content/generated (38 + 11 + 5 + 27 + 16 + 38; the 2-lesson demo is excluded), and the 404 CPU change (38 to 55 ms
+down to 0 to 3 ms) from ADR 0001 and the perf commit. "9 to 12 hours per book" is the author's own measurement of a full
 run, not something recorded in the repository. No invented metrics. When a figure changes, change it here and rebuild.
 
 Usage:
@@ -64,6 +70,8 @@ VIBEY_PYPI = "https://pypi.org/project/vibey-engine/"
 PAPER_URL = "https://the-vibey-project.github.io/vibey/main/paper.pdf"
 EI = "https://github.com/adammatthewsteinberger/engineering-influence"
 EI_PYPI = "https://pypi.org/project/engineering-influence/"
+ARCADIA = "https://github.com/the-vibey-project/arcadia"
+LEARN = "https://learnwithadam.matthewsteinberger.com"
 JOIN_ME = SITE + "/join-me"
 
 # ---------------------------------------------------------------- identity
@@ -119,6 +127,45 @@ EXPERIENCE = [
             "what": "**engineering-influence** _(MIT; on PyPI)_. Writes a complete book on a free local model and "
                     "builds the KDP package: **9 to 12 hours per book**, resumable after a crash, reviewed by a "
                     "person before publication. A 100% branch-coverage gate; **stable 1.0 in three weeks.**",
+        },
+    },
+    {
+        "key": "arcadia", "org": "Arcadia (open source)", "loc": "Greenville, SC",
+        "role": "Creator and maintainer", "start": "2026-12", "end": None,
+        "url": ARCADIA, "kind": "project", "project": "arcadia",
+        "keywords": ["course platform", "Cloudflare Workers", "TypeScript", "MIT"],
+        "bullets": {
+            "what": "**Arcadia** _(MIT)_. The open-source engine behind Learn with Adam: your own course site, free to "
+                    "run at **$0 a month** on Cloudflare's free plan. Turns Markdown, DOCX, EPUB or LaTeX into lessons "
+                    "with graded practice, a daily review, quizzes, grades and verifiable certificates.",
+            "config": "**One file makes it yours.** Name, colours, prices, categories and legal names live in one "
+                      "type-checked `arcadia.config.ts`; the build stops on a typo, and a guided setup writes it. "
+                      "About 45k lines of TypeScript, 1,100+ tests, 14 architecture decision records, and 100% "
+                      "coverage floors on every package.",
+            "history": "**Published without leaking.** Extracted from a private repository whose history held full "
+                       "book manuscripts, so it starts a fresh history. A privacy scan checks every commit against a "
+                       "private deny-list, and a secret scan runs in CI for everyone.",
+        },
+    },
+    {
+        "key": "learn", "org": "Learn with Adam", "loc": "Greenville, SC",
+        "role": "Creator and engineer", "start": "2026-12", "end": None,
+        "url": LEARN, "kind": "project", "project": "learnwithadam",
+        "keywords": ["course platform", "Cloudflare Workers", "Stripe", "TypeScript"],
+        "bullets": {
+            "what": "**Learn with Adam** _(live; private repository)_. My books and code as six courses and 135 "
+                    "lessons, with an FSRS-scheduled daily review, graded practice, quizzes, grades and verifiable "
+                    "certificates; a free first chapter and a Stripe Pro subscription. **$0 a month** on Cloudflare's "
+                    "free plan.",
+            "free": "**Built to fit a free plan.** An onion architecture enforced by dependency-cruiser, every page "
+                    "prerendered, the Worker held under 2.8 MiB, and an hourly check that emails me when any free-tier "
+                    "meter passes 70%. **Pages that don't exist went from 38 to 55 ms of CPU to 0 to 3 ms** by "
+                    "answering from a prerendered copy.",
+            "gates": "**Held to its own gates.** 100% coverage floors on four packages, 1,100+ tests, 11 architecture "
+                     "decision records, and browser tests with Playwright, axe and Lighthouse. Sign-in has no "
+                     "passwords, access changes only in the Stripe webhook, and paid lessons sit in a private bucket. "
+                     "The build refuses any page without its title, description and canonical address. **223 commits "
+                     "in the first five days.**",
         },
     },
     {
@@ -292,13 +339,13 @@ SKILL_SETS = {
     "platform": ("Platform & cloud",
                  "Private AKS (workload identity, KEDA), Terraform, Bicep, Helm, Kustomize, Flux/Argo CD GitOps, GitHub "
                  "Actions, Service Bus, Event Hubs, Key Vault, Private Endpoints, App Gateway + WAF, OpenTelemetry, "
-                 "PostgreSQL, Redis, Cosmos DB, AWS"),
+                 "PostgreSQL, Redis, Cosmos DB, AWS, Cloudflare Workers, Stripe"),
     "languages": ("Languages",
                   "Python 3.12 (FastAPI, SQLAlchemy 2, Pydantic, kopf), TypeScript/NestJS, Next.js + React, C#/.NET, "
                   "Java Spring Boot, SQL, KQL, Bash, gRPC/REST, OpenAPI"),
     "quality": ("Quality",
-                "pytest, Hypothesis, mutation and chaos testing, contract and end-to-end tests, mypy --strict, ruff, "
-                "import-linter-enforced onion architecture"),
+                "pytest, Hypothesis, Vitest, Playwright, mutation and chaos testing, contract and end-to-end tests, "
+                "mypy --strict, ruff, import-linter-enforced onion architecture"),
     "data": ("Data & integration",
              "PostgreSQL, Snowflake, SQL Server, Oracle, MongoDB, Redis, DuckDB, RabbitMQ; dbt and ELT pipelines; embeddings and "
              "clustering; ETL and API integrations (HubSpot, SharePoint, Salesforce, Microsoft Graph); event-driven "
@@ -511,20 +558,24 @@ VARIANTS = {
             "**Identity at depth.** Sole author of two identity-governance-as-code control planes (40 resource kinds, "
             "multi-tenant, no stored tenant secrets) and advisor to a SOX-regulated enterprise of about 5,700 identities.",
             "**Open source, in public.** Creator of vibey, whose chaos test crashes a fifth of its workers mid-job and "
-            "passes only if no job is lost or run twice.",
+            "passes only if no job is lost or run twice, and of Arcadia, a course-site engine that is free to run.",
         ],
-        "pdf_omit": {"vizius": ["also", "library", "reports"], "llc": ["review"]},
+        "order": ["vibey", "ei", "arcadia", "vizius", "apologist", "llc", "limaone"],
+        "pdf_omit": {"vizius": ["also", "library", "reports"], "llc": ["review"], "arcadia": ["history"],
+                    "apologist": ["privacy"], "vibey": ["gates"]},
         "skills": ["ai", "identity", "security", "platform", "languages"],
         "bullets": {
             "vibey": ["what", "ledger", "gates"],
             "ei": ["what"],
+            "arcadia": ["what", "history"],
             "vizius": ["gateway", "identity", "payroll", "reports", "devsecops", "library", "also"],
             "apologist": ["discover", "privacy"],
             "llc": ["chatbots", "review"],
         },
         "keywords": ["Staff Software Engineer", "AI platform engineering", "agent orchestration", "LLM gateway",
                      "AI governance", "identity and access management", "workload identity", "secretless CI/CD",
-                     "Kubernetes", "Python", "open source", "vibey", "engineering-influence", "long-running AI pipelines",
+                     "Kubernetes", "Python", "open source", "vibey", "engineering-influence", "Arcadia", "course platform",
+                     "long-running AI pipelines",
                      "RAG chatbot", "AI security review", "freelance AI engineer"],
     },
     "freelance": {
@@ -575,7 +626,8 @@ VARIANTS = {
                    "documentation is a book, and its chaos test passes only if no job is lost or run twice. I built "
                    "krypton and vibey as an open, censorship-free Claude Code and Codex replacement that writes code like "
                    "a principal software engineer without code slop—advancing towards AGI with superintelligence coming soon. "
-                   "I also wrote a plain-English book on RAG chatbots and mentored engineers across three projects.",
+                   "I also built an open-source course platform with spaced-repetition review and verifiable "
+                   "certificates, wrote a plain-English book on RAG chatbots and mentored engineers across three projects.",
         "highlights": [
             "**Design written as a paper.** vibey's design is published as a paper (not peer reviewed), backed by 86 "
             "architecture decision records and documentation written as a book.",
@@ -583,13 +635,15 @@ VARIANTS = {
             "and passes only if no job is lost or run twice; CI holds 100% branch-coverage floors.",
             "**Teaching.** Trained the junior developer who now owns a 20-service platform, wrote the Security-First "
             "Scrum framework and training manuals, and mentored junior developers on three projects.",
-            "**Open and licensed.** vibey is MIT-licensed, résumé content is CC BY 4.0, and anyone can volunteer.",
+            "**Open and licensed.** vibey and Arcadia are MIT-licensed, résumé content is CC BY 4.0, and anyone can volunteer.",
         ],
-        "order": ["vibey", "ei", "vizius", "llc", "apologist", "limaone"],
+        "order": ["vibey", "ei", "arcadia", "vizius", "llc", "apologist", "limaone"],
+        "pdf_omit": {"arcadia": ["config"], "apologist": ["depth"], "vizius": ["library"]},
         "skills": ["ai", "quality", "languages", "data", "platform"],
         "bullets": {
             "vibey": ["what", "ledger", "gates"],
             "ei": ["what"],
+            "arcadia": ["what", "config"],
             "vizius": ["payroll", "reports", "gateway", "library", "also"],
             "apologist": ["discover", "depth"],
             "llc": ["review", "chatbots"],
@@ -658,10 +712,11 @@ VARIANTS = {
             "**Open source, in public.** I maintain vibey (MIT), and its contributing guide and a volunteer page are "
             "public.",
         ],
-        "order": ["apologist", "llc", "vibey", "vizius", "limaone"],
-        "pdf_omit": {"apologist": ["gates"]},
+        "order": ["apologist", "llc", "vibey", "arcadia", "vizius", "limaone"],
+        "pdf_omit": {"apologist": ["gates", "depth"], "arcadia": ["config"]},
         "skills": ["ai", "platform", "security", "languages"],
         "bullets": {
+            "arcadia": ["what", "config"],
             "llc": ["chatbots", "push", "review"],
             "vibey": ["what", "ledger"],
             "vizius": ["gateway", "identity", "devsecops", "library"],
@@ -695,10 +750,11 @@ VARIANTS = {
             "**Replaced tools, not just added them.** Snow Portal replaced Alteryx at a fraction of the cost, and a "
             "versioned sync API for 114+ directory groups replaced a low-code workflow.",
         ],
-        "order": ["vizius", "limaone", "llc", "vibey", "apologist"],
-        "pdf_omit": {"vizius": ["library"], "apologist": ["gates"]},
+        "order": ["vizius", "limaone", "llc", "vibey", "learn", "apologist"],
+        "pdf_omit": {"vizius": ["library"], "apologist": ["gates", "privacy"], "learn": ["free"], "llc": ["review"]},
         "skills": ["ai", "platform", "data", "languages", "delivery"],
         "bullets": {
+            "learn": ["what", "free"],
             "vizius": ["gateway", "payroll", "reports", "identity", "devsecops", "library"],
             "apologist": ["discover", "privacy", "gates"],
             "llc": ["chatbots", "review"],
@@ -961,7 +1017,7 @@ def md():
         "[`llms.txt`](llms.txt) from a single set of facts, so no format can drift from another. The code is MIT; "
         "fork it for your own résumé.",
         "",
-        f"**[engineering-influence]({EI})** is the newest. Give it an idea and it writes a complete book, "
+        f"**[engineering-influence]({EI})** writes books. Give it an idea and it writes a complete book, "
         "non-fiction or a novel, with nobody in the loop, then builds what Amazon KDP asks for: interior PDF, EPUB, "
         "covers, listing and a quality report. A free model on your own machine does the writing, a book takes 9 to "
         "12 hours, and `--resume` picks up after a crash without redoing finished work. You read the book before you "
@@ -973,6 +1029,14 @@ def md():
         "",
         f"[Source and install guide]({EI}) · [Package on PyPI]({EI_PYPI}) · "
         f"[Decision records]({EI}/tree/main/docs/adr)",
+        "",
+        f"**[Arcadia]({ARCADIA})** is the newest. It is your own course site, free to run: it turns Markdown, DOCX, "
+        "EPUB or LaTeX into short lessons with graded practice, a daily review, quizzes, grades and certificates "
+        "anyone can verify, and serves them from Cloudflare's free plan for $0 a month. Payments, email and "
+        "narration are optional. It is the open-source engine behind "
+        f"[Learn with Adam]({LEARN}), where I teach from my own books.",
+        "",
+        f"[Source and quick start]({ARCADIA}#quick-start) · [Decision records]({ARCADIA}/tree/develop/docs/adr)",
         "",
     ]
 
@@ -1224,7 +1288,7 @@ def json_ld(v):
         "subjectOf": [{"@type": "CreativeWork", "name": t, "url": u} for t, _, u, _ in PUBLICATIONS]
                      + [{"@type": "SoftwareSourceCode", "name": n, "codeRepository": r,
                          "license": "https://opensource.org/licenses/MIT"}
-                        for n, r in (("vibey", VIBEY), ("engineering-influence", EI))],
+                        for n, r in (("vibey", VIBEY), ("engineering-influence", EI), ("arcadia", ARCADIA))],
     }
 
 
@@ -1286,7 +1350,7 @@ def json_resume():
         "publications": [{"name": t, "summary": d, "url": u, "releaseDate": y} for t, d, u, y in PUBLICATIONS],
         "skills": [{"name": k, "keywords": split_list(t)} for k, t in skills(v)],
         "meta": {"canonical": f"{RAW}/resume.json", "version": "v1.0.0",
-                 "lastModified": "2026-09-30"},
+                 "lastModified": "2026-12-13"},
     }
 
 
@@ -1305,6 +1369,9 @@ def llms_txt():
     L.append(f"- [Contribute to vibey]({VIBEY}/blob/develop/CONTRIBUTING.md): how to start")
     L.append(f"- [engineering-influence]({EI}): writes a complete book from an idea on a free local model and "
              "builds the KDP package; MIT; pip install engineering-influence")
+    L.append(f"- [Arcadia]({ARCADIA}): your own course site, free to run on Cloudflare's free plan; graded practice, "
+             "daily review, quizzes and verifiable certificates; MIT")
+    L.append(f"- [Learn with Adam]({LEARN}): the live course platform built on Arcadia, teaching from my books and code")
     L += ["", "## Fixed-scope engagements", "",
           "Available for contract work, each engagement a fixed scope with a written acceptance checklist. "
           "AI use is disclosed: " + AI_USE, ""]

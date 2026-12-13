@@ -57,13 +57,13 @@
 \end{center}
 \vspace{-6pt}
 \section*{Summary}
-For 14 years I've built production software, and lately I've written it up as carefully as I build it. vibey's design is a paper, its decisions are 86 architecture decision records, its documentation is a book, and its chaos test passes only if no job is lost or run twice. I built krypton and vibey as an open, censorship-free Claude Code and Codex replacement that writes code like a principal software engineer without code slop—advancing towards AGI with superintelligence coming soon. I also wrote a plain-English book on RAG chatbots and mentored engineers across three projects.\par
+For 14 years I've built production software, and lately I've written it up as carefully as I build it. vibey's design is a paper, its decisions are 86 architecture decision records, its documentation is a book, and its chaos test passes only if no job is lost or run twice. I built krypton and vibey as an open, censorship-free Claude Code and Codex replacement that writes code like a principal software engineer without code slop—advancing towards AGI with superintelligence coming soon. I also built an open-source course platform with spaced-repetition review and verifiable certificates, wrote a plain-English book on RAG chatbots and mentored engineers across three projects.\par
 \section*{Highlights}
 \begin{itemize}
 \item \textbf{Design written as a paper.} vibey's design is published as a paper (not peer reviewed), backed by 86 architecture decision records and documentation written as a book.
 \item \textbf{Claims pinned by tests.} A chaos test runs 500 jobs on 8 workers, crashes a fifth of them mid-job, and passes only if no job is lost or run twice; CI holds 100\% branch-coverage floors.
 \item \textbf{Teaching.} Trained the junior developer who now owns a 20-service platform, wrote the Security-First Scrum framework and training manuals, and mentored junior developers on three projects.
-\item \textbf{Open and licensed.} vibey is MIT-licensed, résumé content is CC BY 4.0, and anyone can volunteer.
+\item \textbf{Open and licensed.} vibey and Arcadia are MIT-licensed, résumé content is CC BY 4.0, and anyone can volunteer.
 \end{itemize}
 \section*{Professional Experience}
 \Needspace{4\baselineskip}
@@ -86,6 +86,14 @@ For 14 years I've built production software, and lately I've written it up as ca
 \end{itemize}
 \Needspace{4\baselineskip}
 \vspace{3pt}
+\noindent{\bfseries\fontsize{10pt}{13pt}\selectfont Arcadia (open source)} \hfill {\color{muted}\szmeta Dec 2026 – Present}\\[1pt]
+{\itshape Creator and maintainer}{\color{muted}\ \textbullet\ Greenville, SC}
+\vspace{2pt}
+\begin{itemize}
+\item \textbf{Arcadia} {\color{muted}(MIT)}. The open-source engine behind Learn with Adam: your own course site, free to run at \textbf{\$0 a month} on Cloudflare's free plan. Turns Markdown, DOCX, EPUB or LaTeX into lessons with graded practice, a daily review, quizzes, grades and verifiable certificates.
+\end{itemize}
+\Needspace{4\baselineskip}
+\vspace{3pt}
 \noindent{\bfseries\fontsize{10pt}{13pt}\selectfont The Vizius Group} \hfill {\color{muted}\szmeta Sep 2025 – Aug 2026}\\[1pt]
 {\itshape Senior Azure and AI Development Engineer}{\color{muted}\ \textbullet\ Greenville, SC}
 \vspace{2pt}
@@ -93,7 +101,6 @@ For 14 years I've built production software, and lately I've written it up as ca
 \item \textbf{AI payroll automation platform} {\color{muted}(co-lead, \textasciitilde{}420k lines)}. Twenty microservices across four human-approved phases, with the final submission modeled as irreversible; RAG over the document store, AI-directed spreadsheet corrections and earnings review. I owned the Terraform, 20 Helm charts, GitOps and 10 CI/CD workflows, backed by 585 test modules. The architecture was \textbf{production-ready at day 45}, and the junior developer I trained in parallel now owns it.
 \item \textbf{Technical report platform} {\color{muted}(lead, \textasciitilde{}54k lines)}. Turns electrical-testing instrument data into standards-aware client reports: mail-webhook ingestion with per-document fan-out, a multi-vendor parser seam, a deterministic deficiency analyzer with LLM review, and blocking data-quality gates. Added SAML 2.0 and Entra dual-issuer SSO, replaced a shared API key with per-user bearer auth, and wrote the SOC 2 readiness assessment, STRIDE threat model and ADRs. \textbf{Ended silent false-success deploys.}
 \item \textbf{AI governance gateway} {\color{muted}(sole architect, \textasciitilde{}54k lines)}. One OpenAI-compatible API in front of Azure AI, Anthropic, OpenAI, Cursor, Grok and Gemini, with per-project allowlists and fallback policy, Redis rate limits, per-call cost attribution with hard spend caps, and an HMAC-signed, hash-chained, write-once audit trail. Callers authenticate with Entra ID over workload identity, so no API keys sit in the path; agent sandboxing, egress policy and SSRF checks map to the OWASP LLM Top 10 and NIST AI RMF. \textbf{Three product teams moved onto it} and retired their app-held credentials.
-\item \textbf{Shared platform library.} The firm's Python library for logging, alerting, dead-letter consumers and the outbox pattern, through three major versions; \textbf{adopted by 17+ repositories} and four platforms. It lives on in the open as vibey-bootstrap, part of vibey.
 \item \textbf{Also.} A multi-system ticket relay (N-way sync, 653 tests); a multi-tenant observability portal; five architecture document sets, about 180 pages; the \textit{Security-First Scrum} framework and training manuals; mentoring junior developers on three projects.
 \end{itemize}
 \Needspace{4\baselineskip}
@@ -112,7 +119,6 @@ For 14 years I've built production software, and lately I've written it up as ca
 \vspace{2pt}
 \begin{itemize}
 \item \textbf{APG Insight} {\color{muted}(architect; Python, dbt, PostgreSQL, DuckDB)}. A monthly pipeline that works out what people ask a nonprofit's AI chat about, with no fixed category list: multilingual embeddings are clustered into 40 micro-topics and merged into 12 categories, a local open-weight model (Qwen3-4B) judges whether each is a real subject and names it, and every message joins up to three. Categories are stability-checked across refits and keep their keys from run to run. \textbf{Discovery and assignment for 120,901 messages take about two minutes on a laptop; a 27 GB, 5.14-million-row dump is read in 2.5 minutes without being restored.}
-\item \textbf{Subtopics, tone and conversations.} Each run splits every large, stable category into named subtopics up to three levels deep. An optional tone stage scores messages from Hostile to Friendly: a local model scores a sample (the teacher), a classifier trained on those scores labels the rest (the student), the student is checked out of fold, and a category it cannot judge is withheld. dbt traces conversations from message structure, so topic and tone roll up per conversation.
 \end{itemize}
 \Needspace{4\baselineskip}
 \vspace{3pt}
@@ -134,7 +140,7 @@ For 14 years I've built production software, and lately I've written it up as ca
 \item \textbf{GE HealthCare}, Junior Software Engineer {\color{muted}(2012--2013)}. A browser-based CT/MRI viewer with real-time 3D scrolling; built its full internationalization feature.
 \end{itemize}\endgroup
 \section*{Skills}
-{\szmeta \textbf{AI \& LLM systems:} Multi-vendor LLM gateways with cost and policy governance, agent sandboxing and egress policy, multi-agent orchestration, MCP servers, RAG (pgvector, FAISS, Azure AI Search, Pinecone), human-in-the-loop gating, structured outputs; Claude, Azure OpenAI/Foundry, GPT, Gemini, Mistral, vLLM, Ollama\par\vspace{2pt}\textbf{Quality:} pytest, Hypothesis, mutation and chaos testing, contract and end-to-end tests, mypy -{}-strict, ruff, import-linter-enforced onion architecture\par\vspace{2pt}\textbf{Languages:} Python 3.12 (FastAPI, SQLAlchemy 2, Pydantic, kopf), TypeScript/NestJS, Next.js + React, C\#/.NET, Java Spring Boot, SQL, KQL, Bash, gRPC/REST, OpenAPI\par\vspace{2pt}\textbf{Data \& integration:} PostgreSQL, Snowflake, SQL Server, Oracle, MongoDB, Redis, DuckDB, RabbitMQ; dbt and ELT pipelines; embeddings and clustering; ETL and API integrations (HubSpot, SharePoint, Salesforce, Microsoft Graph); event-driven pipelines (Service Bus, Event Hubs); data-quality gates; privacy thresholds on published counts\par\vspace{2pt}\textbf{Platform \& cloud:} Private AKS (workload identity, KEDA), Terraform, Bicep, Helm, Kustomize, Flux/Argo CD GitOps, GitHub Actions, Service Bus, Event Hubs, Key Vault, Private Endpoints, App Gateway + WAF, OpenTelemetry, PostgreSQL, Redis, Cosmos DB, AWS}\par
+{\szmeta \textbf{AI \& LLM systems:} Multi-vendor LLM gateways with cost and policy governance, agent sandboxing and egress policy, multi-agent orchestration, MCP servers, RAG (pgvector, FAISS, Azure AI Search, Pinecone), human-in-the-loop gating, structured outputs; Claude, Azure OpenAI/Foundry, GPT, Gemini, Mistral, vLLM, Ollama\par\vspace{2pt}\textbf{Quality:} pytest, Hypothesis, Vitest, Playwright, mutation and chaos testing, contract and end-to-end tests, mypy -{}-strict, ruff, import-linter-enforced onion architecture\par\vspace{2pt}\textbf{Languages:} Python 3.12 (FastAPI, SQLAlchemy 2, Pydantic, kopf), TypeScript/NestJS, Next.js + React, C\#/.NET, Java Spring Boot, SQL, KQL, Bash, gRPC/REST, OpenAPI\par\vspace{2pt}\textbf{Data \& integration:} PostgreSQL, Snowflake, SQL Server, Oracle, MongoDB, Redis, DuckDB, RabbitMQ; dbt and ELT pipelines; embeddings and clustering; ETL and API integrations (HubSpot, SharePoint, Salesforce, Microsoft Graph); event-driven pipelines (Service Bus, Event Hubs); data-quality gates; privacy thresholds on published counts\par\vspace{2pt}\textbf{Platform \& cloud:} Private AKS (workload identity, KEDA), Terraform, Bicep, Helm, Kustomize, Flux/Argo CD GitOps, GitHub Actions, Service Bus, Event Hubs, Key Vault, Private Endpoints, App Gateway + WAF, OpenTelemetry, PostgreSQL, Redis, Cosmos DB, AWS, Cloudflare Workers, Stripe}\par
 \section*{Open Source and Publications}\begin{itemize}
 \item \textbf{\href{https://github.com/the-vibey-project/vibey}{vibey}}. A Claude Code and Codex killer: completely free, censorship-free, open-source conductor for AI coding agents, five engine runners, the vibey-gh release tool, vibey-bootstrap and krypton apps for desktop, mobile, web and VS Code. Writes code like a principal software engineer with quality over slop, built toward AGI with superintelligence coming soon. MIT; pip install vibey-engine.
 \item \textbf{\href{https://github.com/the-vibey-project/vibey}{vibey-skills}}. A 149-plugin Claude Code skills marketplace, shipped inside vibey.

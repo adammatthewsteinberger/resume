@@ -169,6 +169,24 @@
         "Python",
         "MIT"
       ]
+    },
+    {
+      "name": "arcadia",
+      "description": "Arcadia (MIT). The open-source engine behind Learn with Adam: your own course site, free to run at $0 a month on Cloudflare's free plan. Turns Markdown, DOCX, EPUB or LaTeX into lessons with graded practice, a daily review, quizzes, grades and verifiable certificates.",
+      "url": "https://github.com/the-vibey-project/arcadia",
+      "startDate": "2026-12",
+      "roles": [
+        "Creator and maintainer"
+      ],
+      "highlights": [
+        "Published without leaking. Extracted from a private repository whose history held full book manuscripts, so it starts a fresh history. A privacy scan checks every commit against a private deny-list, and a secret scan runs in CI for everyone."
+      ],
+      "keywords": [
+        "course platform",
+        "Cloudflare Workers",
+        "TypeScript",
+        "MIT"
+      ]
     }
   ],
   "education": [
@@ -279,7 +297,9 @@
         "PostgreSQL",
         "Redis",
         "Cosmos DB",
-        "AWS"
+        "AWS",
+        "Cloudflare Workers",
+        "Stripe"
       ]
     },
     {
@@ -301,6 +321,6 @@
   "meta": {
     "canonical": "https://raw.githubusercontent.com/adammatthewsteinberger/resume/HEAD/resume.json",
     "version": "v1.0.0",
-    "lastModified": "2026-09-30"
+    "lastModified": "2026-12-13"
   }
 }

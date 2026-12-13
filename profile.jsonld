@@ -33,6 +33,8 @@
     "open source",
     "vibey",
     "engineering-influence",
+    "Arcadia",
+    "course platform",
     "long-running AI pipelines",
     "RAG chatbot",
     "AI security review",
@@ -146,6 +148,12 @@
       "@type": "SoftwareSourceCode",
       "name": "engineering-influence",
       "codeRepository": "https://github.com/adammatthewsteinberger/engineering-influence",
+      "license": "https://opensource.org/licenses/MIT"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "arcadia",
+      "codeRepository": "https://github.com/the-vibey-project/arcadia",
       "license": "https://opensource.org/licenses/MIT"
     }
   ]

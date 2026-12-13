@@ -7,13 +7,13 @@ Albany, NY · Greenville, SC · US remote | +1-864-517-4117 | adam@matthewsteinb
 Available now for engineering roles at universities and research groups. Albany, NY, Greenville, SC or US remote.
 
 SUMMARY
-For 14 years I've built production software, and lately I've written it up as carefully as I build it. vibey's design is a paper, its decisions are 86 architecture decision records, its documentation is a book, and its chaos test passes only if no job is lost or run twice. I built krypton and vibey as an open, censorship-free Claude Code and Codex replacement that writes code like a principal software engineer without code slop—advancing towards AGI with superintelligence coming soon. I also wrote a plain-English book on RAG chatbots and mentored engineers across three projects.
+For 14 years I've built production software, and lately I've written it up as carefully as I build it. vibey's design is a paper, its decisions are 86 architecture decision records, its documentation is a book, and its chaos test passes only if no job is lost or run twice. I built krypton and vibey as an open, censorship-free Claude Code and Codex replacement that writes code like a principal software engineer without code slop—advancing towards AGI with superintelligence coming soon. I also built an open-source course platform with spaced-repetition review and verifiable certificates, wrote a plain-English book on RAG chatbots and mentored engineers across three projects.
 
 HIGHLIGHTS
 - Design written as a paper. vibey's design is published as a paper (not peer reviewed), backed by 86 architecture decision records and documentation written as a book.
 - Claims pinned by tests. A chaos test runs 500 jobs on 8 workers, crashes a fifth of them mid-job, and passes only if no job is lost or run twice; CI holds 100% branch-coverage floors.
 - Teaching. Trained the junior developer who now owns a 20-service platform, wrote the Security-First Scrum framework and training manuals, and mentored junior developers on three projects.
-- Open and licensed. vibey is MIT-licensed, résumé content is CC BY 4.0, and anyone can volunteer.
+- Open and licensed. vibey and Arcadia are MIT-licensed, résumé content is CC BY 4.0, and anyone can volunteer.
 
 EXPERIENCE
 
@@ -26,6 +26,11 @@ Creator and maintainer | Aug 2026 – Present
 engineering-influence (open source) | Greenville, SC
 Creator and maintainer | Nov 2026 – Present
 - engineering-influence (MIT; on PyPI). Writes a complete book on a free local model and builds the KDP package: 9 to 12 hours per book, resumable after a crash, reviewed by a person before publication. A 100% branch-coverage gate; stable 1.0 in three weeks.
+
+Arcadia (open source) | Greenville, SC
+Creator and maintainer | Dec 2026 – Present
+- Arcadia (MIT). The open-source engine behind Learn with Adam: your own course site, free to run at $0 a month on Cloudflare's free plan. Turns Markdown, DOCX, EPUB or LaTeX into lessons with graded practice, a daily review, quizzes, grades and verifiable certificates.
+- One file makes it yours. Name, colours, prices, categories and legal names live in one type-checked `arcadia.config.ts`; the build stops on a typo, and a guided setup writes it. About 45k lines of TypeScript, 1,100+ tests, 14 architecture decision records, and 100% coverage floors on every package.
 
 The Vizius Group | Greenville, SC
 Senior Azure and AI Development Engineer | Sep 2025 – Aug 2026
@@ -61,10 +66,10 @@ EARLIER EXPERIENCE
 
 SKILLS
 - AI & LLM systems: Multi-vendor LLM gateways with cost and policy governance, agent sandboxing and egress policy, multi-agent orchestration, MCP servers, RAG (pgvector, FAISS, Azure AI Search, Pinecone), human-in-the-loop gating, structured outputs; Claude, Azure OpenAI/Foundry, GPT, Gemini, Mistral, vLLM, Ollama
-- Quality: pytest, Hypothesis, mutation and chaos testing, contract and end-to-end tests, mypy --strict, ruff, import-linter-enforced onion architecture
+- Quality: pytest, Hypothesis, Vitest, Playwright, mutation and chaos testing, contract and end-to-end tests, mypy --strict, ruff, import-linter-enforced onion architecture
 - Languages: Python 3.12 (FastAPI, SQLAlchemy 2, Pydantic, kopf), TypeScript/NestJS, Next.js + React, C#/.NET, Java Spring Boot, SQL, KQL, Bash, gRPC/REST, OpenAPI
 - Data & integration: PostgreSQL, Snowflake, SQL Server, Oracle, MongoDB, Redis, DuckDB, RabbitMQ; dbt and ELT pipelines; embeddings and clustering; ETL and API integrations (HubSpot, SharePoint, Salesforce, Microsoft Graph); event-driven pipelines (Service Bus, Event Hubs); data-quality gates; privacy thresholds on published counts
-- Platform & cloud: Private AKS (workload identity, KEDA), Terraform, Bicep, Helm, Kustomize, Flux/Argo CD GitOps, GitHub Actions, Service Bus, Event Hubs, Key Vault, Private Endpoints, App Gateway + WAF, OpenTelemetry, PostgreSQL, Redis, Cosmos DB, AWS
+- Platform & cloud: Private AKS (workload identity, KEDA), Terraform, Bicep, Helm, Kustomize, Flux/Argo CD GitOps, GitHub Actions, Service Bus, Event Hubs, Key Vault, Private Endpoints, App Gateway + WAF, OpenTelemetry, PostgreSQL, Redis, Cosmos DB, AWS, Cloudflare Workers, Stripe
 
 OPEN SOURCE
 - vibey (https://github.com/the-vibey-project/vibey): A Claude Code and Codex killer: completely free, censorship-free, open-source conductor for AI coding agents, five engine runners, the vibey-gh release tool, vibey-bootstrap and krypton apps for desktop, mobile, web and VS Code. Writes code like a principal software engineer with quality over slop, built toward AGI with superintelligence coming soon. MIT; pip install vibey-engine.
