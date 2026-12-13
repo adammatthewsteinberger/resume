@@ -145,46 +145,17 @@
       ],
       "highlights": [
         "Nothing is lost when an agent dies. Every decision, finding and handoff is a row in an append-only PostgreSQL ledger. Workers claim jobs under SKIP LOCKED leases, and a handoff to another vendor must pass a model-free no-loss check or it retries, escalates or waits for a person. A chaos test runs 500 jobs on 8 workers, crashes a fifth of them mid-job, and passes only if no job is lost or run twice.",
-        "Held to its own gates. 100% branch-coverage floors in CI, 86 architecture decision records, and a Helm chart (KEDA, kopf operator) installed on minikube in CI. In its first two months: 596 merged pull requests and 25 releases. The design is a paper; the documentation is a book."
+        "Held to its own gates. 100% branch-coverage floors in CI, 86 architecture decision records, and a Helm chart (KEDA, kopf operator) installed on minikube in CI. In its first two months: 596 merged pull requests and 25 releases. The design is a paper; the documentation is a book.",
+        "engineering-influence (MIT; on PyPI). Writes a complete book on a free local model and builds the KDP package: 9 to 12 hours per book, resumable after a crash, reviewed by a person before publication. A 100% branch-coverage gate; stable 1.0 in three weeks.",
+        "Arcadia (MIT). Your own course site, free to run at $0 a month on Cloudflare's free plan: turns Markdown, DOCX, EPUB or LaTeX into lessons with graded practice, a daily review, quizzes, grades and verifiable certificates. About 45k lines of TypeScript, 1,100+ tests, 14 architecture decision records, and a fresh public history guarded by a privacy scan. It is the engine behind Learn with Adam."
       ],
       "keywords": [
         "agent orchestration",
         "PostgreSQL",
         "Python",
-        "MIT"
-      ]
-    },
-    {
-      "name": "engineering-influence",
-      "description": "engineering-influence (MIT; on PyPI). Writes a complete book on a free local model and builds the KDP package: 9 to 12 hours per book, resumable after a crash, reviewed by a person before publication. A 100% branch-coverage gate; stable 1.0 in three weeks.",
-      "url": "https://github.com/adammatthewsteinberger/engineering-influence",
-      "startDate": "2026-11",
-      "roles": [
-        "Creator and maintainer"
-      ],
-      "highlights": [],
-      "keywords": [
-        "book generation",
-        "pipeline orchestration",
-        "Python",
-        "MIT"
-      ]
-    },
-    {
-      "name": "arcadia",
-      "description": "Arcadia (MIT). The open-source engine behind Learn with Adam: your own course site, free to run at $0 a month on Cloudflare's free plan. Turns Markdown, DOCX, EPUB or LaTeX into lessons with graded practice, a daily review, quizzes, grades and verifiable certificates.",
-      "url": "https://github.com/the-vibey-project/arcadia",
-      "startDate": "2026-12",
-      "roles": [
-        "Creator and maintainer"
-      ],
-      "highlights": [
-        "Published without leaking. Extracted from a private repository whose history held full book manuscripts, so it starts a fresh history. A privacy scan checks every commit against a private deny-list, and a secret scan runs in CI for everyone."
-      ],
-      "keywords": [
-        "course platform",
-        "Cloudflare Workers",
         "TypeScript",
+        "book generation",
+        "course platform",
         "MIT"
       ]
     }
