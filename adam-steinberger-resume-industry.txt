@@ -43,7 +43,7 @@ Creator and maintainer | Aug 2026 – Present
 
 Learn with Adam | Greenville, SC
 Creator and engineer | Dec 2026 – Present
-- Learn with Adam (live; private repository). My books and code as six courses and 135 lessons, with an FSRS-scheduled daily review, graded practice, quizzes, grades and verifiable certificates; a free first chapter and a Stripe Pro subscription. $0 a month on Cloudflare's free plan.
+- Learn with Adam (live; private repository). My books and code as six courses and 135 chapters, with an FSRS-scheduled daily review, graded practice, quizzes, grades and verifiable certificates; a free first chapter and a Stripe Pro subscription. $0 a month on Cloudflare's free plan.
 - Built to fit a free plan. An onion architecture enforced by dependency-cruiser, every page prerendered, the Worker held under 2.8 MiB, and an hourly check that emails me when any free-tier meter passes 70%. Pages that don't exist went from 38 to 55 ms of CPU to 0 to 3 ms by answering from a prerendered copy.
 
 The Apologist Project | Remote
