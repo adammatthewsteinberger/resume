@@ -34,13 +34,13 @@ Setup, including PostgreSQL, is in the [install guide](https://github.com/the-vi
 
 **This repository is a small tool too.** [`tools/build_resume.py`](tools/build_resume.py) is one Python file that renders this page, the PDF, Word and text résumés, a [JSON Resume](resume.json) file and [`llms.txt`](llms.txt) from a single set of facts, so no format can drift from another. The code is MIT; fork it for your own résumé.
 
-**[engineering-influence](https://github.com/adammatthewsteinberger/engineering-influence)** writes books. Give it an idea and it writes a complete book, non-fiction or a novel, with nobody in the loop, then builds what Amazon KDP asks for: interior PDF, EPUB, covers, listing and a quality report. A free model on your own machine does the writing, a book takes 9 to 12 hours, and `--resume` picks up after a crash without redoing finished work. You read the book before you publish it; nothing is uploaded for you.
+**[engineering-influence](https://github.com/the-vibey-project/engineering-influence)** writes books. Give it an idea and it writes a complete book, non-fiction or a novel, with nobody in the loop, then builds what Amazon KDP asks for: interior PDF, EPUB, covers, listing and a quality report. A free model on your own machine does the writing, a book takes 9 to 12 hours, and `--resume` picks up after a crash without redoing finished work. You read the book before you publish it; nothing is uploaded for you.
 
 ```bash
 uv tool install engineering-influence    # then: ei doctor --ready
 ```
 
-[Source and install guide](https://github.com/adammatthewsteinberger/engineering-influence) · [Package on PyPI](https://pypi.org/project/engineering-influence/) · [Decision records](https://github.com/adammatthewsteinberger/engineering-influence/tree/main/docs/adr)
+[Source and install guide](https://github.com/the-vibey-project/engineering-influence) · [Package on PyPI](https://pypi.org/project/engineering-influence/) · [Decision records](https://github.com/the-vibey-project/engineering-influence/tree/main/docs/adr)
 
 **[Arcadia](https://github.com/the-vibey-project/arcadia)** is the newest. It is your own course site, free to run: it turns Markdown, DOCX, EPUB or LaTeX into short lessons with graded practice, a daily review, quizzes, grades and certificates anyone can verify, and serves them from Cloudflare's free plan for $0 a month. Payments, email and narration are optional. It is the open-source engine behind [Learn with Adam](https://learnwithadam.matthewsteinberger.com), where I teach from my own books.
 
@@ -85,17 +85,8 @@ Each is a fixed price, quoted after the written intake. Proof and full scope for
 - **vibey & krypton** _(MIT; on PyPI as vibey-engine)_. Built as a Claude Code and Codex replacement: completely free, censorship-free, and open to everyone. Writes code the way a principal software engineer does so users get rigorous, production-grade quality instead of code slop, completely free of charge—architected as an AGI platform with superintelligence coming soon.
 - **Nothing is lost when an agent dies.** Every decision, finding and handoff is a row in an append-only PostgreSQL ledger. Workers claim jobs under SKIP LOCKED leases, and a handoff to another vendor must pass a model-free no-loss check or it retries, escalates or waits for a person. A chaos test runs 500 jobs on 8 workers, crashes a fifth of them mid-job, and passes only if **no job is lost or run twice**.
 - **Held to its own gates.** 100% branch-coverage floors in CI, 86 architecture decision records, and a Helm chart (KEDA, kopf operator) installed on minikube in CI. In its first two months: 596 merged pull requests and 25 releases. The design is a paper; the documentation is a book.
-
-### engineering-influence (open source)
-**Creator and maintainer** · Nov 2026 – Present · Greenville, SC
-
 - **engineering-influence** _(MIT; on PyPI)_. Writes a complete book on a free local model and builds the KDP package: **9 to 12 hours per book**, resumable after a crash, reviewed by a person before publication. A 100% branch-coverage gate; **stable 1.0 in three weeks.**
-
-### Arcadia (open source)
-**Creator and maintainer** · Dec 2026 – Present · Greenville, SC
-
-- **Arcadia** _(MIT)_. The open-source engine behind Learn with Adam: your own course site, free to run at **$0 a month** on Cloudflare's free plan. Turns Markdown, DOCX, EPUB or LaTeX into lessons with graded practice, a daily review, quizzes, grades and verifiable certificates.
-- **Published without leaking.** Extracted from a private repository whose history held full book manuscripts, so it starts a fresh history. A privacy scan checks every commit against a private deny-list, and a secret scan runs in CI for everyone.
+- **Arcadia** _(MIT)_. Your own course site, free to run at **$0 a month** on Cloudflare's free plan: turns Markdown, DOCX, EPUB or LaTeX into lessons with graded practice, a daily review, quizzes, grades and verifiable certificates. About 45k lines of TypeScript, 1,100+ tests, 14 architecture decision records, and a fresh public history guarded by a privacy scan. It is the engine behind Learn with Adam.
 
 ### The Vizius Group
 **Senior Azure and AI Development Engineer** · Sep 2025 – Aug 2026 · Greenville, SC
