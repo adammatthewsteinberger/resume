@@ -68,7 +68,7 @@ VIBEY = "https://github.com/the-vibey-project/vibey"
 VIBEY_DOCS = "https://the-vibey-project.github.io/vibey/main/"
 VIBEY_PYPI = "https://pypi.org/project/vibey-engine/"
 PAPER_URL = "https://the-vibey-project.github.io/vibey/main/paper.pdf"
-EI = "https://github.com/adammatthewsteinberger/engineering-influence"
+EI = "https://github.com/the-vibey-project/engineering-influence"
 EI_PYPI = "https://pypi.org/project/engineering-influence/"
 ARCADIA = "https://github.com/the-vibey-project/arcadia"
 LEARN = "https://learnwithadam.matthewsteinberger.com"
@@ -102,7 +102,7 @@ EXPERIENCE = [
         "key": "vibey", "org": "The Vibey Project (open source)", "loc": "Greenville, SC",
         "role": "Creator and maintainer", "start": "2026-08", "end": None,
         "url": VIBEY, "kind": "project", "project": "vibey",
-        "keywords": ["agent orchestration", "PostgreSQL", "Python", "MIT"],
+        "keywords": ["agent orchestration", "PostgreSQL", "Python", "TypeScript", "book generation", "course platform", "MIT"],
         "bullets": {
             "what": "**vibey & krypton** _(MIT; on PyPI as vibey-engine)_. Built as a Claude Code and Codex replacement: "
                     "completely free, censorship-free, and open to everyone. Writes code the way a principal software "
@@ -116,35 +116,14 @@ EXPERIENCE = [
             "gates": "**Held to its own gates.** 100% branch-coverage floors in CI, 86 architecture decision records, "
                      "and a Helm chart (KEDA, kopf operator) installed on minikube in CI. In its first two months: 596 "
                      "merged pull requests and 25 releases. The design is a paper; the documentation is a book.",
-        },
-    },
-    {
-        "key": "ei", "org": "engineering-influence (open source)", "loc": "Greenville, SC",
-        "role": "Creator and maintainer", "start": "2026-11", "end": None,
-        "url": EI, "kind": "project", "project": "engineering-influence",
-        "keywords": ["book generation", "pipeline orchestration", "Python", "MIT"],
-        "bullets": {
-            "what": "**engineering-influence** _(MIT; on PyPI)_. Writes a complete book on a free local model and "
-                    "builds the KDP package: **9 to 12 hours per book**, resumable after a crash, reviewed by a "
-                    "person before publication. A 100% branch-coverage gate; **stable 1.0 in three weeks.**",
-        },
-    },
-    {
-        "key": "arcadia", "org": "Arcadia (open source)", "loc": "Greenville, SC",
-        "role": "Creator and maintainer", "start": "2026-12", "end": None,
-        "url": ARCADIA, "kind": "project", "project": "arcadia",
-        "keywords": ["course platform", "Cloudflare Workers", "TypeScript", "MIT"],
-        "bullets": {
-            "what": "**Arcadia** _(MIT)_. The open-source engine behind Learn with Adam: your own course site, free to "
-                    "run at **$0 a month** on Cloudflare's free plan. Turns Markdown, DOCX, EPUB or LaTeX into lessons "
-                    "with graded practice, a daily review, quizzes, grades and verifiable certificates.",
-            "config": "**One file makes it yours.** Name, colours, prices, categories and legal names live in one "
-                      "type-checked `arcadia.config.ts`; the build stops on a typo, and a guided setup writes it. "
-                      "About 45k lines of TypeScript, 1,100+ tests, 14 architecture decision records, and 100% "
-                      "coverage floors on every package.",
-            "history": "**Published without leaking.** Extracted from a private repository whose history held full "
-                       "book manuscripts, so it starts a fresh history. A privacy scan checks every commit against a "
-                       "private deny-list, and a secret scan runs in CI for everyone.",
+            "ei": "**engineering-influence** _(MIT; on PyPI)_. Writes a complete book on a free local model and "
+                  "builds the KDP package: **9 to 12 hours per book**, resumable after a crash, reviewed by a "
+                  "person before publication. A 100% branch-coverage gate; **stable 1.0 in three weeks.**",
+            "arcadia": "**Arcadia** _(MIT)_. Your own course site, free to run at **$0 a month** on Cloudflare's free "
+                       "plan: turns Markdown, DOCX, EPUB or LaTeX into lessons with graded practice, a daily review, "
+                       "quizzes, grades and verifiable certificates. About 45k lines of TypeScript, 1,100+ tests, 14 "
+                       "architecture decision records, and a fresh public history guarded by a privacy scan. It is the "
+                       "engine behind Learn with Adam.",
         },
     },
     {
@@ -560,14 +539,10 @@ VARIANTS = {
             "**Open source, in public.** Creator of vibey, whose chaos test crashes a fifth of its workers mid-job and "
             "passes only if no job is lost or run twice, and of Arcadia, a course-site engine that is free to run.",
         ],
-        "order": ["vibey", "ei", "arcadia", "vizius", "apologist", "llc", "limaone"],
-        "pdf_omit": {"vizius": ["also", "library", "reports"], "llc": ["review"], "arcadia": ["history"],
-                    "apologist": ["privacy"], "vibey": ["gates"]},
+        "pdf_omit": {"vizius": ["also", "library", "reports"], "llc": ["review"]},
         "skills": ["ai", "identity", "security", "platform", "languages"],
         "bullets": {
-            "vibey": ["what", "ledger", "gates"],
-            "ei": ["what"],
-            "arcadia": ["what", "history"],
+            "vibey": ["what", "ledger", "gates", "ei", "arcadia"],
             "vizius": ["gateway", "identity", "payroll", "reports", "devsecops", "library", "also"],
             "apologist": ["discover", "privacy"],
             "llc": ["chatbots", "review"],
@@ -600,15 +575,14 @@ VARIANTS = {
             "pre-release reviews that caught an auth bypass, path traversal and SSRF.",
         ],
         "services": True,
-        "order": ["llc", "vibey", "ei", "vizius", "apologist", "limaone"],
+        "order": ["llc", "vibey", "vizius", "apologist", "limaone"],
         "pdf_omit": {"llc": ["push"], "apologist": ["excite"]},
         "skills": ["ai", "security", "identity", "languages"],
         "bullets": {
             "llc": ["chatbots", "review", "push"],
             "vizius": ["gateway", "identity", "reports", "devsecops"],
             "apologist": ["discover", "excite"],
-            "vibey": ["what", "ledger"],
-            "ei": ["what"],
+            "vibey": ["what", "ledger", "ei"],
         },
         "keywords": ["freelance AI engineer", "AI consultant", "RAG chatbot", "LLM gateway", "AI security review",
                      "SOC 2 readiness", "OWASP LLM Top 10", "Okta", "Microsoft Entra ID", "fixed-price",
@@ -637,13 +611,11 @@ VARIANTS = {
             "Scrum framework and training manuals, and mentored junior developers on three projects.",
             "**Open and licensed.** vibey and Arcadia are MIT-licensed, résumé content is CC BY 4.0, and anyone can volunteer.",
         ],
-        "order": ["vibey", "ei", "arcadia", "vizius", "llc", "apologist", "limaone"],
-        "pdf_omit": {"arcadia": ["config"], "apologist": ["depth"], "vizius": ["library"]},
+        "order": ["vibey", "vizius", "llc", "apologist", "limaone"],
+        "pdf_omit": {"vizius": ["library"], "apologist": ["depth"]},
         "skills": ["ai", "quality", "languages", "data", "platform"],
         "bullets": {
-            "vibey": ["what", "ledger", "gates"],
-            "ei": ["what"],
-            "arcadia": ["what", "config"],
+            "vibey": ["what", "ledger", "gates", "ei", "arcadia"],
             "vizius": ["payroll", "reports", "gateway", "library", "also"],
             "apologist": ["discover", "depth"],
             "llc": ["review", "chatbots"],
@@ -712,13 +684,12 @@ VARIANTS = {
             "**Open source, in public.** I maintain vibey (MIT), and its contributing guide and a volunteer page are "
             "public.",
         ],
-        "order": ["apologist", "llc", "vibey", "arcadia", "vizius", "limaone"],
-        "pdf_omit": {"apologist": ["gates", "depth"], "arcadia": ["config"]},
+        "order": ["apologist", "llc", "vibey", "vizius", "limaone"],
+        "pdf_omit": {"apologist": ["gates"]},
         "skills": ["ai", "platform", "security", "languages"],
         "bullets": {
-            "arcadia": ["what", "config"],
             "llc": ["chatbots", "push", "review"],
-            "vibey": ["what", "ledger"],
+            "vibey": ["what", "ledger", "arcadia"],
             "vizius": ["gateway", "identity", "devsecops", "library"],
             "apologist": ["excite", "discover", "depth", "privacy", "gates"],
         },
@@ -788,8 +759,7 @@ VARIANTS = {
         "pdf_omit": {"vizius": ["also", "library"]},
         "skills": ["identity", "security", "ai", "platform", "languages"],
         "bullets": {
-            "vibey": ["what", "ledger", "gates"],
-            "ei": ["what"],
+            "vibey": ["what", "ledger", "gates", "ei"],
             "vizius": ["identity", "gateway", "devsecops", "advisory", "payroll", "reports", "library", "also"],
             "apologist": ["privacy"],
             "llc": ["chatbots", "review"],
@@ -839,7 +809,7 @@ VARIANTS = {
 LISTED = {k: v for k, v in VARIANTS.items() if not v.get("legacy")}
 
 # Experience order per variant: open source first, because it is current and public.
-ORDER = ["vibey", "ei", "vizius", "apologist", "llc", "limaone"]
+ORDER = ["vibey", "vizius", "apologist", "llc", "limaone"]
 
 # ---------------------------------------------------------------- helpers
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()

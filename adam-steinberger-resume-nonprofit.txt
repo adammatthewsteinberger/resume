@@ -35,11 +35,7 @@ The Vibey Project (open source) | Greenville, SC
 Creator and maintainer | Aug 2026 – Present
 - vibey & krypton (MIT; on PyPI as vibey-engine). Built as a Claude Code and Codex replacement: completely free, censorship-free, and open to everyone. Writes code the way a principal software engineer does so users get rigorous, production-grade quality instead of code slop, completely free of charge—architected as an AGI platform with superintelligence coming soon.
 - Nothing is lost when an agent dies. Every decision, finding and handoff is a row in an append-only PostgreSQL ledger. Workers claim jobs under SKIP LOCKED leases, and a handoff to another vendor must pass a model-free no-loss check or it retries, escalates or waits for a person. A chaos test runs 500 jobs on 8 workers, crashes a fifth of them mid-job, and passes only if no job is lost or run twice.
-
-Arcadia (open source) | Greenville, SC
-Creator and maintainer | Dec 2026 – Present
-- Arcadia (MIT). The open-source engine behind Learn with Adam: your own course site, free to run at $0 a month on Cloudflare's free plan. Turns Markdown, DOCX, EPUB or LaTeX into lessons with graded practice, a daily review, quizzes, grades and verifiable certificates.
-- One file makes it yours. Name, colours, prices, categories and legal names live in one type-checked `arcadia.config.ts`; the build stops on a typo, and a guided setup writes it. About 45k lines of TypeScript, 1,100+ tests, 14 architecture decision records, and 100% coverage floors on every package.
+- Arcadia (MIT). Your own course site, free to run at $0 a month on Cloudflare's free plan: turns Markdown, DOCX, EPUB or LaTeX into lessons with graded practice, a daily review, quizzes, grades and verifiable certificates. About 45k lines of TypeScript, 1,100+ tests, 14 architecture decision records, and a fresh public history guarded by a privacy scan. It is the engine behind Learn with Adam.
 
 The Vizius Group | Greenville, SC
 Senior Azure and AI Development Engineer | Sep 2025 – Aug 2026

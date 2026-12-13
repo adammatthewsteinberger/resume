@@ -147,7 +147,7 @@
     {
       "@type": "SoftwareSourceCode",
       "name": "engineering-influence",
-      "codeRepository": "https://github.com/adammatthewsteinberger/engineering-influence",
+      "codeRepository": "https://github.com/the-vibey-project/engineering-influence",
       "license": "https://opensource.org/licenses/MIT"
     },
     {
