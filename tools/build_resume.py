@@ -29,8 +29,9 @@ coverage in pyproject.toml. Arcadia figures measured 2026-12-13 at origin/develo
 because it starts a fresh history, ADR 0013): 45,134 non-test lines of TypeScript, 156 test files, 1,167 it/test
 declarations, 14 ADRs, 100% per-package coverage floors in vitest.config.ts. Learn with Adam figures measured the same
 day at 740f6b2 (private repository; the live site is public): 223 commits from 2026-12-09 to 2026-12-13, 43,231
-non-test lines, 148 test files, 1,105 it/test declarations, 11 ADRs, six courses and 135 lessons in
-content/generated (38 + 11 + 5 + 27 + 16 + 38; the 2-lesson demo is excluded), and the 404 CPU change (38 to 55 ms
+non-test lines, 148 test files, 1,105 it/test declarations, 11 ADRs, six courses and 135 chapters in
+content/generated (38 + 11 + 5 + 27 + 16 + 38 chapters; the demo course is excluded; the live home page counts
+lessons separately, so "lessons" is not used for this figure), and the 404 CPU change (38 to 55 ms
 down to 0 to 3 ms) from ADR 0001 and the perf commit. "9 to 12 hours per book" is the author's own measurement of a full
 run, not something recorded in the repository. No invented metrics. When a figure changes, change it here and rebuild.
 
@@ -133,7 +134,7 @@ EXPERIENCE = [
         "keywords": ["course platform", "Cloudflare Workers", "Stripe", "TypeScript"],
         "bullets": {
             "what": "**Learn with Adam** _(live; private repository)_. My books and code as six courses and 135 "
-                    "lessons, with an FSRS-scheduled daily review, graded practice, quizzes, grades and verifiable "
+                    "chapters, with an FSRS-scheduled daily review, graded practice, quizzes, grades and verifiable "
                     "certificates; a free first chapter and a Stripe Pro subscription. **$0 a month** on Cloudflare's "
                     "free plan.",
             "free": "**Built to fit a free plan.** An onion architecture enforced by dependency-cruiser, every page "
