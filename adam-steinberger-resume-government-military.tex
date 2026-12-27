@@ -57,7 +57,7 @@
 \end{center}
 \vspace{-6pt}
 \section*{Summary}
-For 14 years I've built production systems in regulated industries: insurance, lending, healthcare and cybersecurity. I architect AI platforms whose identity, audit and supply-chain controls hold up to review: workload identity instead of stored secrets, hash-chained audit trails, signed builds with SBOMs, policy-as-code admission, and governance reconciled from Git. I build krypton and the vibey engine as a free, censorship-free Claude Code and Codex killer that writes code like a principal software engineer rather than slop, built toward an AGI platform with superintelligence coming soon. I also wrote a white paper on export-control compliance.\par
+For 14 years I've built production systems in regulated industries: insurance, lending, healthcare and cybersecurity. I architect AI platforms whose identity, audit and supply-chain controls hold up to review: workload identity instead of stored secrets, hash-chained audit trails, signed builds with SBOMs, policy-as-code admission, and governance reconciled from Git. I created vibey, a free and open-source AI principal software engineer that records every decision in a ledger the database refuses to rewrite and waits for a person at each approval. I also wrote a white paper on export-control compliance.\par
 \section*{Highlights}
 \begin{itemize}
 \item \textbf{Platforms other teams adopted.} Sole architect of a policy-enforced LLM gateway that three product teams moved onto, and they retired their app-held credentials. My platform library runs in 17+ repositories.
@@ -82,12 +82,12 @@ For 14 years I've built production systems in regulated industries: insurance, l
 \end{itemize}
 \Needspace{4\baselineskip}
 \vspace{3pt}
-\noindent{\bfseries\fontsize{10pt}{13pt}\selectfont The Vibey Project (open source)} \hfill {\color{muted}\szmeta Aug 2026 – Present}\\[1pt]
+\noindent{\bfseries\fontsize{10pt}{13pt}\selectfont The vibey project (open source)} \hfill {\color{muted}\szmeta Jul 2026 – Present}\\[1pt]
 {\itshape Creator and maintainer}{\color{muted}\ \textbullet\ Greenville, SC}
 \vspace{2pt}
 \begin{itemize}
-\item \textbf{vibey \& krypton} {\color{muted}(MIT; on PyPI as vibey-engine)}. Built as a Claude Code and Codex replacement: completely free, censorship-free, and open to everyone. Writes code the way a principal software engineer does so users get rigorous, production-grade quality instead of code slop, completely free of charge—architected as an AGI platform with superintelligence coming soon.
-\item \textbf{Nothing is lost when an agent dies.} Every decision, finding and handoff is a row in an append-only PostgreSQL ledger. Workers claim jobs under SKIP LOCKED leases, and a handoff to another vendor must pass a model-free no-loss check or it retries, escalates or waits for a person. A chaos test runs 500 jobs on 8 workers, crashes a fifth of them mid-job, and passes only if \textbf{no job is lost or run twice}.
+\item \textbf{vibey} {\color{muted}(MIT; on PyPI as vibey-engine)}. A free and open-source AI principal software engineer: a copilot for a Claude Code or Codex session that takes work from the first question to reviewed code. It questions you until the specification is testable, builds each piece in its own git worktree, runs the checks, repairs what fails, and brings the result back for your decision. \textbf{First stable release in December 2026.}
+\item \textbf{Nothing is lost when an agent dies.} Every decision, finding and handoff is a row in an append-only PostgreSQL ledger. Workers claim jobs under SKIP LOCKED leases, and a handoff to another engine must pass a model-free no-loss check or it retries, escalates or waits for a person. A chaos test runs 500 jobs on 8 workers, abandons one claim in five mid-job, and passes only if \textbf{no job is lost or committed twice}.
 \end{itemize}
 \Needspace{4\baselineskip}
 \vspace{3pt}
@@ -128,8 +128,8 @@ For 14 years I've built production systems in regulated industries: insurance, l
 \section*{Skills}
 {\szmeta \textbf{Identity \& access:} Microsoft Entra ID, Okta (core, IGA, Workflows), SAML 2.0, OIDC/OAuth 2.0, workload identity federation, RBAC (control and data plane), governance-as-code reconciliation, SOX-aligned access governance, GxP-classified functional specifications\par\vspace{2pt}\textbf{Security \& compliance:} Secretless delivery (OIDC federated credentials, managed identity, CSI-driver vault secrets); Trivy, Semgrep, CodeQL, Bandit, Gitleaks, Checkov, SBOM (Syft/CycloneDX), Cosign keyless signing, Kyverno/OPA admission; STRIDE threat modeling, SOC 2 readiness, OWASP LLM Top 10, NIST AI RMF\par\vspace{2pt}\textbf{Platform \& cloud:} Private AKS (workload identity, KEDA), Terraform, Bicep, Helm, Kustomize, Flux/Argo CD GitOps, GitHub Actions, Service Bus, Event Hubs, Key Vault, Private Endpoints, App Gateway + WAF, OpenTelemetry, PostgreSQL, Redis, Cosmos DB, AWS, Cloudflare Workers, Stripe\par\vspace{2pt}\textbf{AI \& LLM systems:} Multi-vendor LLM gateways with cost and policy governance, agent sandboxing and egress policy, multi-agent orchestration, MCP servers, RAG (pgvector, FAISS, Azure AI Search, Pinecone), human-in-the-loop gating, structured outputs; Claude, Azure OpenAI/Foundry, GPT, Gemini, Mistral, vLLM, Ollama\par\vspace{2pt}\textbf{Languages:} Python 3.12 (FastAPI, SQLAlchemy 2, Pydantic, kopf), TypeScript/NestJS, Next.js + React, C\#/.NET, Java Spring Boot, SQL, KQL, Bash, gRPC/REST, OpenAPI}\par
 \section*{Open Source and Publications}\begin{itemize}
-\item \textbf{\href{https://github.com/the-vibey-project/vibey}{vibey}}. A Claude Code and Codex killer: completely free, censorship-free, open-source conductor for AI coding agents, five engine runners, the vibey-gh release tool, vibey-bootstrap and krypton apps for desktop, mobile, web and VS Code. Writes code like a principal software engineer with quality over slop, built toward AGI with superintelligence coming soon. MIT; pip install vibey-engine.
-\item \textbf{\href{https://github.com/the-vibey-project/vibey}{vibey-skills}}. A 149-plugin Claude Code skills marketplace, shipped inside vibey.
+\item \textbf{\href{https://github.com/the-vibey-project/vibey}{vibey}}. A free and open-source AI principal software engineer: a copilot for a Claude Code or Codex session that takes work from the first question to reviewed code. Python and PostgreSQL, with the vibey-gh release tool and vibey-bootstrap in the same install. MIT; pip install vibey-engine.
+\item \textbf{\href{https://github.com/the-vibey-project/vibey}{vibey-skills}}. A 153-plugin Claude Code skills marketplace, shipped inside vibey.
 \item \textbf{\href{https://the-vibey-project.github.io/vibey/main/paper.pdf}{Ledger-Mediated Orchestration: Vendor-Independent Autonomous Software Delivery over a Pool of Coding Agents}}. Paper describing vibey's design (not peer reviewed).
 \item \textbf{\href{https://vibewithadam.matthewsteinberger.com/novice-to-navigator}{Novice to Navigator: Your Guide to AI Chatbots for Business}}. Plain-English guide to RAG chatbots for decision-makers; free online (ISBN 979-8274310628).
 \end{itemize}

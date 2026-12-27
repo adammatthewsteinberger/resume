@@ -6,7 +6,7 @@
     "email": "adam@matthewsteinberger.com",
     "phone": "+1-864-517-4117",
     "url": "https://vibewithadam.matthewsteinberger.com",
-    "summary": "For 14 years I've built production software for insurance, lending, healthcare and security teams. Lately I build krypton and the vibey engine in the open: a completely free, censorship-free Claude Code and Codex killer meant to replace both and open to everyone. It writes code the way a principal software engineer does so developers get quality code rather than slop, completely free of charge, paving the way to an AGI platform with superintelligence coming soon. I write architecture down before code, enforce 100% branch coverage, and ship systems with no lost jobs.",
+    "summary": "For 14 years I've built production software for insurance, lending, healthcare and security teams. Lately I build vibey in the open: a free AI principal software engineer that works as a copilot for a Claude Code or Codex session. It asks first, builds in isolation, checks its work and leaves the last word to a person. I write architecture down before code, put branch-coverage floors in CI, and train the people who inherit what I build.",
     "location": {
       "city": "Albany",
       "region": "NY",
@@ -137,15 +137,15 @@
   "projects": [
     {
       "name": "vibey",
-      "description": "vibey & krypton (MIT; on PyPI as vibey-engine). Built as a Claude Code and Codex replacement: completely free, censorship-free, and open to everyone. Writes code the way a principal software engineer does so users get rigorous, production-grade quality instead of code slop, completely free of charge—architected as an AGI platform with superintelligence coming soon.",
+      "description": "vibey (MIT; on PyPI as vibey-engine). A free and open-source AI principal software engineer: a copilot for a Claude Code or Codex session that takes work from the first question to reviewed code. It questions you until the specification is testable, builds each piece in its own git worktree, runs the checks, repairs what fails, and brings the result back for your decision. First stable release in December 2026.",
       "url": "https://github.com/the-vibey-project/vibey",
-      "startDate": "2026-08",
+      "startDate": "2026-07",
       "roles": [
         "Creator and maintainer"
       ],
       "highlights": [
-        "Nothing is lost when an agent dies. Every decision, finding and handoff is a row in an append-only PostgreSQL ledger. Workers claim jobs under SKIP LOCKED leases, and a handoff to another vendor must pass a model-free no-loss check or it retries, escalates or waits for a person. A chaos test runs 500 jobs on 8 workers, crashes a fifth of them mid-job, and passes only if no job is lost or run twice.",
-        "Held to its own gates. 100% branch-coverage floors in CI, 86 architecture decision records, and a Helm chart (KEDA, kopf operator) installed on minikube in CI. In its first two months: 596 merged pull requests and 25 releases. The design is a paper; the documentation is a book.",
+        "Nothing is lost when an agent dies. Every decision, finding and handoff is a row in an append-only PostgreSQL ledger. Workers claim jobs under SKIP LOCKED leases, and a handoff to another engine must pass a model-free no-loss check or it retries, escalates or waits for a person. A chaos test runs 500 jobs on 8 workers, abandons one claim in five mid-job, and passes only if no job is lost or committed twice.",
+        "Held to its own gates. 100% branch-coverage floors in CI on eight of nine layers, 141 architecture decision records, and a Helm chart (KEDA, kopf operator) installed on minikube in CI. More than 1,600 merged pull requests by December 2026. The design is a paper; the documentation is a book.",
         "engineering-influence (MIT; on PyPI). Writes a complete book on a free local model and builds the KDP package: 9 to 12 hours per book, resumable after a crash, reviewed by a person before publication. A 100% branch-coverage gate; stable 1.0 in three weeks.",
         "Arcadia (MIT). Your own course site, free to run at $0 a month on Cloudflare's free plan: turns Markdown, DOCX, EPUB or LaTeX into lessons with graded practice, a daily review, quizzes, grades and verifiable certificates. About 45k lines of TypeScript, 1,100+ tests, 14 architecture decision records, and a fresh public history guarded by a privacy scan. It is the engine behind Learn with Adam."
       ],
@@ -292,6 +292,6 @@
   "meta": {
     "canonical": "https://raw.githubusercontent.com/adammatthewsteinberger/resume/HEAD/resume.json",
     "version": "v1.0.0",
-    "lastModified": "2026-12-13"
+    "lastModified": "2026-12-27"
   }
 }

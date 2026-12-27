@@ -16,11 +16,11 @@ HIGHLIGHTS
 
 EXPERIENCE
 
-The Vibey Project (open source) | Greenville, SC
-Creator and maintainer | Aug 2026 – Present
-- vibey & krypton (MIT; on PyPI as vibey-engine). Built as a Claude Code and Codex replacement: completely free, censorship-free, and open to everyone. Writes code the way a principal software engineer does so users get rigorous, production-grade quality instead of code slop, completely free of charge—architected as an AGI platform with superintelligence coming soon.
-- Nothing is lost when an agent dies. Every decision, finding and handoff is a row in an append-only PostgreSQL ledger. Workers claim jobs under SKIP LOCKED leases, and a handoff to another vendor must pass a model-free no-loss check or it retries, escalates or waits for a person. A chaos test runs 500 jobs on 8 workers, crashes a fifth of them mid-job, and passes only if no job is lost or run twice.
-- Held to its own gates. 100% branch-coverage floors in CI, 86 architecture decision records, and a Helm chart (KEDA, kopf operator) installed on minikube in CI. In its first two months: 596 merged pull requests and 25 releases. The design is a paper; the documentation is a book.
+The vibey project (open source) | Greenville, SC
+Creator and maintainer | Jul 2026 – Present
+- vibey (MIT; on PyPI as vibey-engine). A free and open-source AI principal software engineer: a copilot for a Claude Code or Codex session that takes work from the first question to reviewed code. It questions you until the specification is testable, builds each piece in its own git worktree, runs the checks, repairs what fails, and brings the result back for your decision. First stable release in December 2026.
+- Nothing is lost when an agent dies. Every decision, finding and handoff is a row in an append-only PostgreSQL ledger. Workers claim jobs under SKIP LOCKED leases, and a handoff to another engine must pass a model-free no-loss check or it retries, escalates or waits for a person. A chaos test runs 500 jobs on 8 workers, abandons one claim in five mid-job, and passes only if no job is lost or committed twice.
+- Held to its own gates. 100% branch-coverage floors in CI on eight of nine layers, 141 architecture decision records, and a Helm chart (KEDA, kopf operator) installed on minikube in CI. More than 1,600 merged pull requests by December 2026. The design is a paper; the documentation is a book.
 
 The Vizius Group | Greenville, SC
 Senior Azure and AI Development Engineer | Sep 2025 – Aug 2026
@@ -64,8 +64,8 @@ SKILLS
 - Delivery: Discovery, a written solution, decomposition into work, then a mentored handoff; executive summaries for stakeholders; Scrum (CSM); author of Security-First Scrum
 
 OPEN SOURCE
-- vibey (https://github.com/the-vibey-project/vibey): A Claude Code and Codex killer: completely free, censorship-free, open-source conductor for AI coding agents, five engine runners, the vibey-gh release tool, vibey-bootstrap and krypton apps for desktop, mobile, web and VS Code. Writes code like a principal software engineer with quality over slop, built toward AGI with superintelligence coming soon. MIT; pip install vibey-engine.
-- vibey-skills (https://github.com/the-vibey-project/vibey): A 149-plugin Claude Code skills marketplace, shipped inside vibey.
+- vibey (https://github.com/the-vibey-project/vibey): A free and open-source AI principal software engineer: a copilot for a Claude Code or Codex session that takes work from the first question to reviewed code. Python and PostgreSQL, with the vibey-gh release tool and vibey-bootstrap in the same install. MIT; pip install vibey-engine.
+- vibey-skills (https://github.com/the-vibey-project/vibey): A 153-plugin Claude Code skills marketplace, shipped inside vibey.
 Volunteer with me: https://vibewithadam.matthewsteinberger.com/join-me
 
 PUBLICATIONS
