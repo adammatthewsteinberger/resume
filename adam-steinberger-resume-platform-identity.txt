@@ -17,7 +17,7 @@ HIGHLIGHTS
 EXPERIENCE
 
 The vibey project (open source) | Greenville, SC
-Creator and maintainer | Jul 2026 – Present
+Creator and maintainer | Aug 2026 – Present
 - vibey (MIT; on PyPI as vibey-engine). A free and open-source AI principal software engineer: a copilot for a Claude Code or Codex session that takes work from the first question to reviewed code. It questions you until the specification is testable, builds each piece in its own git worktree, runs the checks, repairs what fails, and brings the result back for your decision. First stable release in December 2026.
 - Nothing is lost when an agent dies. Every decision, finding and handoff is a row in an append-only PostgreSQL ledger. Workers claim jobs under SKIP LOCKED leases, and a handoff to another engine must pass a model-free no-loss check or it retries, escalates or waits for a person. A chaos test runs 500 jobs on 8 workers, abandons one claim in five mid-job, and passes only if no job is lost or committed twice.
 - Held to its own gates. 100% branch-coverage floors in CI on eight of nine layers, 141 architecture decision records, and a Helm chart (KEDA, kopf operator) installed on minikube in CI. More than 1,600 merged pull requests by December 2026. The design is a paper; the documentation is a book.

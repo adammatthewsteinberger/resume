@@ -28,7 +28,7 @@ Senior Azure and AI Development Engineer | Sep 2025 – Aug 2026
 - Also. A multi-system ticket relay (N-way sync, 653 tests); a multi-tenant observability portal; five architecture document sets, about 180 pages; the Security-First Scrum framework and training manuals; mentoring junior developers on three projects.
 
 The vibey project (open source) | Greenville, SC
-Creator and maintainer | Jul 2026 – Present
+Creator and maintainer | Aug 2026 – Present
 - vibey (MIT; on PyPI as vibey-engine). A free and open-source AI principal software engineer: a copilot for a Claude Code or Codex session that takes work from the first question to reviewed code. It questions you until the specification is testable, builds each piece in its own git worktree, runs the checks, repairs what fails, and brings the result back for your decision. First stable release in December 2026.
 - Nothing is lost when an agent dies. Every decision, finding and handoff is a row in an append-only PostgreSQL ledger. Workers claim jobs under SKIP LOCKED leases, and a handoff to another engine must pass a model-free no-loss check or it retries, escalates or waits for a person. A chaos test runs 500 jobs on 8 workers, abandons one claim in five mid-job, and passes only if no job is lost or committed twice.
 

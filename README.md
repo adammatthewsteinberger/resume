@@ -80,7 +80,7 @@ Each is a fixed price, quoted after the written intake. Proof and full scope for
 ## Experience
 
 ### The vibey project (open source)
-**Creator and maintainer** · Jul 2026 – Present · Greenville, SC
+**Creator and maintainer** · Aug 2026 – Present · Greenville, SC
 
 - **vibey** _(MIT; on PyPI as vibey-engine)_.
   - A free and open-source AI principal software engineer: a copilot for a Claude Code or Codex session that takes work from the first question to reviewed code

@@ -139,7 +139,7 @@
       "name": "vibey",
       "description": "vibey (MIT; on PyPI as vibey-engine). A free and open-source AI principal software engineer: a copilot for a Claude Code or Codex session that takes work from the first question to reviewed code. It questions you until the specification is testable, builds each piece in its own git worktree, runs the checks, repairs what fails, and brings the result back for your decision. First stable release in December 2026.",
       "url": "https://github.com/the-vibey-project/vibey",
-      "startDate": "2026-07",
+      "startDate": "2026-08",
       "roles": [
         "Creator and maintainer"
       ],
