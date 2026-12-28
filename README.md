@@ -10,41 +10,41 @@ Albany, NY · Greenville, SC · US remote · [+1-864-517-4117](tel:+18645174117)
 
 > Available now for Staff+ engineering roles and fixed-scope contract work. Albany, NY, Greenville, SC or US remote.
 
-**[Contribute to vibey](#open-source)** · [Hire me for a fixed-scope project](#fixed-scope-engagements) · [Hire me full-time](#experience)
+**[Try vibey](#open-source)** · [Hire me for a fixed-scope project](#fixed-scope-engagements) · [Hire me full-time](#experience)
 
 For 14 years I've built production software for insurance, lending, healthcare and security teams. Lately I build vibey in the open: a free AI principal software engineer that works as a copilot for a Claude Code or Codex session. It asks first, builds in isolation, checks its work and leaves the last word to a person. I write architecture down before code, put branch-coverage floors in CI, and train the people who inherit what I build.
 
 ## Open source
 
-**[vibey](https://github.com/the-vibey-project/vibey)** is where most of my current work happens. AI coding agents write code fast; shipping it well still takes an engineer. vibey does that part as a copilot for your Claude Code or Codex session: it questions you until the specification is testable, plans the work, builds each piece in its own git worktree, runs the checks, repairs what fails, and brings the result back for your decision. Every question and decision goes into a PostgreSQL ledger, so a crash or an empty credit balance loses nothing.
+**[vibey](https://github.com/the-vibey-project/vibey)** is a free AI principal software engineer. AI coding agents write code fast, but shipping it well still takes an engineer. vibey does that part beside your Claude Code or Codex session.
+
+- **It asks first.** You accept a testable specification before anything is built.
+- **It builds and checks.** Each piece gets its own git worktree. vibey runs the checks, repairs what fails and brings the result back for your decision.
+- **It keeps a record.** Every question and decision goes into a PostgreSQL ledger, so a crash or an empty credit balance loses nothing.
+
+**Try it** on macOS or Linux. Log in to Claude Code first, because vibey builds with it by default. One command sets up the rest:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/the-vibey-project/vibey/main/scripts/install.sh | sh -s -- --full
 ```
 
-That sets up everything on macOS or Linux, and the [install guide](https://github.com/the-vibey-project/vibey#install) says what it adds and how to skip parts. The [design paper](https://the-vibey-project.github.io/vibey/main/paper.pdf) explains why it works the way it does.
+The [install guide](https://github.com/the-vibey-project/vibey#install) says what it adds and how to skip parts. Then walk through [a first project](https://vibewithadam.matthewsteinberger.com/join-me). Spending has no cap until you set one.
 
-**Good ways in, if you'd like to help:**
+[Documentation](https://the-vibey-project.github.io/vibey/main/) · [Design paper](https://the-vibey-project.github.io/vibey/main/paper.pdf) · [Contributing guide](https://github.com/the-vibey-project/vibey/blob/develop/CONTRIBUTING.md)
 
-- **Add an engine.** Each coding agent runs behind one engine contract, checked by a conformance suite (`vibey doctor --conformance`). Another agent CLI is a well-bounded first contribution.
-- **Write a skill.** vibey-skills is a 153-plugin Claude Code marketplace, and a plugin is mostly Markdown. If you know a field well, that knowledge is useful there.
-- **Try to break it.** Run it on a real repository and open an issue for whatever surprised you. The [contributing guide](https://github.com/the-vibey-project/vibey/blob/develop/CONTRIBUTING.md) is command-level, and it treats anything unclear as a bug in the guide.
+**[engineering-influence](https://github.com/the-vibey-project/engineering-influence)** turns an idea into a complete non-fiction book or novel, with nobody in the loop. A free model on your own machine does the writing, and a book takes 9 to 12 hours.
 
-[Contributing](https://github.com/the-vibey-project/vibey/blob/develop/CONTRIBUTING.md) · [Open issues](https://github.com/the-vibey-project/vibey/issues) · [Docs](https://the-vibey-project.github.io/vibey/main/) · [Volunteer with me](https://vibewithadam.matthewsteinberger.com/join-me)
-
-**This repository is a small tool too.** [`tools/build_resume.py`](tools/build_resume.py) is one Python file that renders this page, the PDF, Word and text résumés, a [JSON Resume](resume.json) file and [`llms.txt`](llms.txt) from a single set of facts, so no format can drift from another. The code is MIT; fork it for your own résumé.
-
-**[engineering-influence](https://github.com/the-vibey-project/engineering-influence)** writes books. Give it an idea and it writes a complete book, non-fiction or a novel, with nobody in the loop, then builds what Amazon KDP asks for: interior PDF, EPUB, covers, listing and a quality report. A free model on your own machine does the writing, a book takes 9 to 12 hours, and `--resume` picks up after a crash without redoing finished work. You read the book before you publish it; nothing is uploaded for you.
-
-```bash
-uv tool install engineering-influence    # then: ei doctor --ready
-```
+- **You get what Amazon KDP asks for:** the interior PDF, the EPUB, the covers, the listing and a quality report.
+- **A crash costs nothing.** `--resume` picks up without redoing finished work.
+- **You read it first.** Nothing is uploaded for you.
 
 [Source and install guide](https://github.com/the-vibey-project/engineering-influence) · [Package on PyPI](https://pypi.org/project/engineering-influence/) · [Decision records](https://github.com/the-vibey-project/engineering-influence/tree/main/docs/adr)
 
-**[Arcadia](https://github.com/the-vibey-project/arcadia)** is the newest. It is your own course site, free to run: it turns Markdown, DOCX, EPUB or LaTeX into short lessons with graded practice, a daily review, quizzes, grades and certificates anyone can verify, and serves them from Cloudflare's free plan for $0 a month. Payments, email and narration are optional. It is the open-source engine behind [Learn with Adam](https://learnwithadam.matthewsteinberger.com), where I teach from my own books.
+**[Arcadia](https://github.com/the-vibey-project/arcadia)** is your own course site, for $0 a month on Cloudflare's free plan. It turns Markdown, DOCX, EPUB or LaTeX into short lessons. Learners get graded practice, a daily review, quizzes, grades and certificates that anyone can verify. Payments, email and narration are optional. It is the engine behind [Learn with Adam](https://learnwithadam.matthewsteinberger.com), where I teach from my own books.
 
 [Source and quick start](https://github.com/the-vibey-project/arcadia#quick-start) · [Decision records](https://github.com/the-vibey-project/arcadia/tree/develop/docs/adr)
+
+**This résumé is open source too.** One Python file, [`tools/build_resume.py`](tools/build_resume.py), makes this page, the PDF, Word and text versions, [`resume.json`](resume.json) and [`llms.txt`](llms.txt) from one set of facts, so they always agree. The code is MIT, so you can fork it for your own résumé.
 
 ## Fixed-scope engagements
 
@@ -82,36 +82,95 @@ Each is a fixed price, quoted after the written intake. Proof and full scope for
 ### The vibey project (open source)
 **Creator and maintainer** · Jul 2026 – Present · Greenville, SC
 
-- **vibey** _(MIT; on PyPI as vibey-engine)_. A free and open-source AI principal software engineer: a copilot for a Claude Code or Codex session that takes work from the first question to reviewed code. It questions you until the specification is testable, builds each piece in its own git worktree, runs the checks, repairs what fails, and brings the result back for your decision. **First stable release in December 2026.**
-- **Nothing is lost when an agent dies.** Every decision, finding and handoff is a row in an append-only PostgreSQL ledger. Workers claim jobs under SKIP LOCKED leases, and a handoff to another engine must pass a model-free no-loss check or it retries, escalates or waits for a person. A chaos test runs 500 jobs on 8 workers, abandons one claim in five mid-job, and passes only if **no job is lost or committed twice**.
-- **Held to its own gates.** 100% branch-coverage floors in CI on eight of nine layers, 141 architecture decision records, and a Helm chart (KEDA, kopf operator) installed on minikube in CI. More than 1,600 merged pull requests by December 2026. The design is a paper; the documentation is a book.
-- **engineering-influence** _(MIT; on PyPI)_. Writes a complete book on a free local model and builds the KDP package: **9 to 12 hours per book**, resumable after a crash, reviewed by a person before publication. A 100% branch-coverage gate; **stable 1.0 in three weeks.**
-- **Arcadia** _(MIT)_. Your own course site, free to run at **$0 a month** on Cloudflare's free plan: turns Markdown, DOCX, EPUB or LaTeX into lessons with graded practice, a daily review, quizzes, grades and verifiable certificates. About 45k lines of TypeScript, 1,100+ tests, 14 architecture decision records, and a fresh public history guarded by a privacy scan. It is the engine behind Learn with Adam.
+- **vibey** _(MIT; on PyPI as vibey-engine)_.
+  - A free and open-source AI principal software engineer: a copilot for a Claude Code or Codex session that takes work from the first question to reviewed code
+  - It questions you until the specification is testable, builds each piece in its own git worktree, runs the checks, repairs what fails, and brings the result back for your decision
+  - **First stable release in December 2026.**
+- **Nothing is lost when an agent dies.**
+  - Every decision, finding and handoff is a row in an append-only PostgreSQL ledger
+  - Workers claim jobs under SKIP LOCKED leases, and a handoff to another engine must pass a model-free no-loss check or it retries, escalates or waits for a person
+  - A chaos test runs 500 jobs on 8 workers, abandons one claim in five mid-job, and passes only if **no job is lost or committed twice**
+- **Held to its own gates.**
+  - 100% branch-coverage floors in CI on eight of nine layers, 141 architecture decision records, and a Helm chart (KEDA, kopf operator) installed on minikube in CI
+  - More than 1,600 merged pull requests by December 2026
+  - The design is a paper
+  - The documentation is a book
+- **engineering-influence** _(MIT; on PyPI)_.
+  - Writes a complete book on a free local model and builds the KDP package: **9 to 12 hours per book**, resumable after a crash, reviewed by a person before publication
+  - A 100% branch-coverage gate
+  - **Stable 1.0 in three weeks.**
+- **Arcadia** _(MIT)_.
+  - Your own course site, free to run at **$0 a month** on Cloudflare's free plan: turns Markdown, DOCX, EPUB or LaTeX into lessons with graded practice, a daily review, quizzes, grades and verifiable certificates
+  - About 45k lines of TypeScript, 1,100+ tests, 14 architecture decision records, and a fresh public history guarded by a privacy scan
+  - It is the engine behind Learn with Adam
 
 ### The Vizius Group
 **Senior Azure and AI Development Engineer** · Sep 2025 – Aug 2026 · Greenville, SC
 
-- **AI governance gateway** _(sole architect, ~54k lines)_. One OpenAI-compatible API in front of Azure AI, Anthropic, OpenAI, Cursor, Grok and Gemini, with per-project allowlists and fallback policy, Redis rate limits, per-call cost attribution with hard spend caps, and an HMAC-signed, hash-chained, write-once audit trail. Callers authenticate with Entra ID over workload identity, so no API keys sit in the path; agent sandboxing, egress policy and SSRF checks map to the OWASP LLM Top 10 and NIST AI RMF. **Three product teams moved onto it** and retired their app-held credentials.
-- **Identity governance as code** _(sole author, two control planes)_. A Kubernetes operator (kopf) that reconciles directory governance against Git-declared custom resources, with fully secretless multi-tenant auth and an LLM that drafts pull requests for judgment calls. A second platform manages 40 identity-provider resource kinds with drift classification: safe drift is fixed automatically, destructive changes wait for a pull request and a human approval, and any point in time can be restored. A versioned, idempotent sync API for 114+ directory groups **replaced a low-code workflow**.
-- **AI payroll automation platform** _(co-lead, ~420k lines)_. Twenty microservices across four human-approved phases, with the final submission modeled as irreversible; RAG over the document store, AI-directed spreadsheet corrections and earnings review. I owned the Terraform, 20 Helm charts, GitOps and 10 CI/CD workflows, backed by 585 test modules. The architecture was **production-ready at day 45**, and the junior developer I trained in parallel now owns it.
-- **Technical report platform** _(lead, ~54k lines)_. Turns electrical-testing instrument data into standards-aware client reports: mail-webhook ingestion with per-document fan-out, a multi-vendor parser seam, a deterministic deficiency analyzer with LLM review, and blocking data-quality gates. Added SAML 2.0 and Entra dual-issuer SSO, replaced a shared API key with per-user bearer auth, and wrote the SOC 2 readiness assessment, STRIDE threat model and ADRs. **Ended silent false-success deploys.**
-- **Secretless DevSecOps.** OIDC workload identity federation for 20 CI workflows across 9 repositories; supply-chain pipelines with SAST, SCA, IaC and secret scanning, SBOMs, keyless signing and policy-as-code admission. My own security reviews **caught an auth bypass, path traversal, SSRF, a timing-unsafe comparison, query injection and an over-scoped CI credential before release**. Led a cross-tenant production migration onto OIDC and least-privilege RBAC.
-- **Shared platform library.** The firm's Python library for logging, alerting, dead-letter consumers and the outbox pattern, through three major versions; **adopted by 17+ repositories** and four platforms. It lives on in the open as vibey-bootstrap, part of vibey.
-- **Also.** A multi-system ticket relay (N-way sync, 653 tests); a multi-tenant observability portal; five architecture document sets, about 180 pages; the *Security-First Scrum* framework and training manuals; mentoring junior developers on three projects.
+- **AI governance gateway** _(sole architect, ~54k lines)_.
+  - One OpenAI-compatible API in front of Azure AI, Anthropic, OpenAI, Cursor, Grok and Gemini, with per-project allowlists and fallback policy, Redis rate limits, per-call cost attribution with hard spend caps, and an HMAC-signed, hash-chained, write-once audit trail
+  - Callers authenticate with Entra ID over workload identity, so no API keys sit in the path
+  - Agent sandboxing, egress policy and SSRF checks map to the OWASP LLM Top 10 and NIST AI RMF
+  - **Three product teams moved onto it** and retired their app-held credentials
+- **Identity governance as code** _(sole author, two control planes)_.
+  - A Kubernetes operator (kopf) that reconciles directory governance against Git-declared custom resources, with fully secretless multi-tenant auth and an LLM that drafts pull requests for judgment calls
+  - A second platform manages 40 identity-provider resource kinds with drift classification: safe drift is fixed automatically, destructive changes wait for a pull request and a human approval, and any point in time can be restored
+  - A versioned, idempotent sync API for 114+ directory groups **replaced a low-code workflow**
+- **AI payroll automation platform** _(co-lead, ~420k lines)_.
+  - Twenty microservices across four human-approved phases, with the final submission modeled as irreversible
+  - RAG over the document store, AI-directed spreadsheet corrections and earnings review
+  - I owned the Terraform, 20 Helm charts, GitOps and 10 CI/CD workflows, backed by 585 test modules
+  - The architecture was **production-ready at day 45**, and the junior developer I trained in parallel now owns it
+- **Technical report platform** _(lead, ~54k lines)_.
+  - Turns electrical-testing instrument data into standards-aware client reports: mail-webhook ingestion with per-document fan-out, a multi-vendor parser seam, a deterministic deficiency analyzer with LLM review, and blocking data-quality gates
+  - Added SAML 2.0 and Entra dual-issuer SSO, replaced a shared API key with per-user bearer auth, and wrote the SOC 2 readiness assessment, STRIDE threat model and ADRs
+  - **Ended silent false-success deploys.**
+- **Secretless DevSecOps.**
+  - OIDC workload identity federation for 20 CI workflows across 9 repositories
+  - Supply-chain pipelines with SAST, SCA, IaC and secret scanning, SBOMs, keyless signing and policy-as-code admission
+  - My own security reviews **caught an auth bypass, path traversal, SSRF, a timing-unsafe comparison, query injection and an over-scoped CI credential before release**
+  - Led a cross-tenant production migration onto OIDC and least-privilege RBAC
+- **Shared platform library.**
+  - The firm's Python library for logging, alerting, dead-letter consumers and the outbox pattern, through three major versions
+  - **Adopted by 17+ repositories** and four platforms
+  - It lives on in the open as vibey-bootstrap, part of vibey
+- **Also.**
+  - A multi-system ticket relay (N-way sync, 653 tests)
+  - A multi-tenant observability portal
+  - Five architecture document sets, about 180 pages
+  - The *Security-First Scrum* framework and training manuals
+  - Mentoring junior developers on three projects
 
 ### The Apologist Project
 **Volunteer Software Architect** · Apr 2026 – Present · Remote
 
-- **Project Excite.** An adapter-based relay service that hands people from an AI chat to live volunteers on Chatwoot or EchoGlobal: an explicit session state machine with idempotent teardown, Redis-backed sessions, HMAC-verified webhooks and QStash-queued delivery. Shipped as split PR stacks with security hardening (DOMPurify, CORS allowlist, Sentry PII off, rate limiting).
-- **APG Insight** _(architect; Python, dbt, PostgreSQL, DuckDB)_. A monthly pipeline that works out what people ask a nonprofit's AI chat about, with no fixed category list: multilingual embeddings are clustered into 40 micro-topics and merged into 12 categories, a local open-weight model (Qwen3-4B) judges whether each is a real subject and names it, and every message joins up to three. Categories are stability-checked across refits and keep their keys from run to run. **Discovery and assignment for 120,901 messages take about two minutes on a laptop; a 27 GB, 5.14-million-row dump is read in 2.5 minutes without being restored.**
-- **Subtopics, tone and conversations.** Each run splits every large, stable category into named subtopics up to three levels deep. An optional tone stage scores messages from Hostile to Friendly: a local model scores a sample (the teacher), a classifier trained on those scores labels the rest (the student), the student is checked out of fold, and a category it cannot judge is withheld. dbt traces conversations from message structure, so topic and tone roll up per conversation.
-- **A public portal that answers questions without exposing anyone.** A visitor asks what a month talked about; the question is matched against the month's message vectors and the matches are split into topics that come from the data (no taxonomy in the code, and no language model sees the question). A count appears only when ten different people stand behind it, and each secret has one reader, so a compromised portal (Next.js over a read-only API) cannot reach the pipeline or the text. Built and tested end to end; not yet deployed.
-- **Held to its own gates.** 120 architecture decision records, 100% branch coverage on 4,500+ tests, and a queue-driven install (control-plane database, KEDA-scaled stage workers, Helm and Kustomize) exercised on minikube, including stopping a pod mid-task. **A dbt step that ran 4 hours 20 minutes without finishing now builds in about a minute**, and a test fails if the slow query shape returns.
+- **Project Excite.**
+  - An adapter-based relay service that hands people from an AI chat to live volunteers on Chatwoot or EchoGlobal: an explicit session state machine with idempotent teardown, Redis-backed sessions, HMAC-verified webhooks and QStash-queued delivery
+  - Shipped as split PR stacks with security hardening (DOMPurify, CORS allowlist, Sentry PII off, rate limiting)
+- **APG Insight** _(architect; Python, dbt, PostgreSQL, DuckDB)_.
+  - A monthly pipeline that works out what people ask a nonprofit's AI chat about, with no fixed category list: multilingual embeddings are clustered into 40 micro-topics and merged into 12 categories, a local open-weight model (Qwen3-4B) judges whether each is a real subject and names it, and every message joins up to three
+  - Categories are stability-checked across refits and keep their keys from run to run
+  - **Discovery and assignment for 120,901 messages take about two minutes on a laptop; a 27 GB, 5.14-million-row dump is read in 2.5 minutes without being restored.**
+- **Subtopics, tone and conversations.**
+  - Each run splits every large, stable category into named subtopics up to three levels deep
+  - An optional tone stage scores messages from Hostile to Friendly: a local model scores a sample (the teacher), a classifier trained on those scores labels the rest (the student), the student is checked out of fold, and a category it cannot judge is withheld
+  - dbt traces conversations from message structure, so topic and tone roll up per conversation
+- **A public portal that answers questions without exposing anyone.**
+  - A visitor asks what a month talked about
+  - The question is matched against the month's message vectors and the matches are split into topics that come from the data (no taxonomy in the code, and no language model sees the question)
+  - A count appears only when ten different people stand behind it, and each secret has one reader, so a compromised portal (Next.js over a read-only API) cannot reach the pipeline or the text
+  - Built and tested end to end
+  - Not yet deployed
+- **Held to its own gates.**
+  - 120 architecture decision records, 100% branch coverage on 4,500+ tests, and a queue-driven install (control-plane database, KEDA-scaled stage workers, Helm and Kustomize) exercised on minikube, including stopping a pod mid-task
+  - **A dbt step that ran 4 hours 20 minutes without finishing now builds in about a minute**, and a test fails if the slow query shape returns
 
 ### Adam Matthew Steinberger LLC
 **Senior Software Engineering Consultant** · Mar 2025 – Aug 2025 · Greenville, SC
 
-- **Two RAG chatbots, 30 days each.** One fully self-hosted for a non-profit (Mistral-7B, FAISS and vLLM, with Grafana and Prometheus on every token and no external dependencies); one cloud-based for a sales agency (Gemini RAG with API-driven web search).
+- **Two RAG chatbots, 30 days each.**
+  - One fully self-hosted for a non-profit (Mistral-7B, FAISS and vLLM, with Grafana and Prometheus on every token and no external dependencies)
+  - One cloud-based for a sales agency (Gemini RAG with API-driven web search)
 - **Codebase review.** 59,000 lines across 190+ files reviewed in 10 hours; found 5% test coverage and missing auth middleware, and delivered a technical brief, executive summary and phased roadmap.
 
 ### Lima One Capital

@@ -612,7 +612,7 @@ VARIANTS = {
             "and passes only if no job is lost or committed twice; CI holds 100% branch-coverage floors.",
             "**Teaching.** Trained the junior developer who now owns a 20-service platform, wrote the Security-First "
             "Scrum framework and training manuals, and mentored junior developers on three projects.",
-            "**Open and licensed.** vibey and Arcadia are MIT-licensed, résumé content is CC BY 4.0, and anyone can volunteer.",
+            "**Open and licensed.** vibey and Arcadia are MIT-licensed, résumé content is CC BY 4.0, and anyone can reuse them.",
         ],
         "order": ["vibey", "vizius", "llc", "apologist", "limaone"],
         "pdf_omit": {"vizius": ["library"], "apologist": ["depth"]},
@@ -683,7 +683,7 @@ VARIANTS = {
             "**Volunteer architect.** Since April 2026, software architect for The Apologist Project: a relay that "
             "hands people from an AI chat to live volunteers, and a monthly pipeline that finds what the chat's "
             "users talk about, publishing only what ten people stand behind.",
-            "**Open source, in public.** I maintain vibey (MIT), and its contributing guide and a volunteer page are "
+            "**Open source, in public.** I maintain vibey (MIT), and its code, tests and decision records are "
             "public.",
         ],
         "order": ["apologist", "llc", "vibey", "vizius", "limaone"],
@@ -937,6 +937,27 @@ def files(v):
 
 
 # ---------------------------------------------------------------- README (default framing, FOSS first)
+def readable(bullet, limit=30):
+    """A long bullet as its bold lead plus one sub-point per sentence or semicolon clause; no word changes."""
+    if len(bullet.split()) <= limit:
+        return [f"- {bullet}"]
+    lead = re.match(r"\*\*[^*]+?\*\*(?: _\([^)]*\)_)?\.?(?= )", bullet)
+    head, rest = (lead.group(0), bullet[lead.end():].strip()) if lead else ("", bullet)
+    parts, depth, start = [], 0, 0
+    for i, ch in enumerate(rest):
+        depth += (ch == "(") - (ch == ")")
+        after = re.match(r"\** (?=[A-Z*]|dbt )", rest[i + 1:])
+        end = i + 1 + len(after.group(0).rstrip()) if ch == "." and after else i
+        whole = rest[start:end].count("**") % 2 == 0  # never cut a bold phrase in half
+        if depth == 0 and whole and ((ch == ";" and rest[i + 1:i + 2] == " ") or (ch == "." and after)):
+            parts.append(rest[start:end].strip())
+            start = end + (ch == ";")
+    parts = [x.rstrip(".") for x in [*parts, rest[start:].strip()] if x]
+    if not head or len(parts) < 2:
+        return [f"- {bullet}"]
+    return [f"- {head}"] + [f"  - {re.sub(r'^([*]*)(?!dbt )(.)', lambda m: m[1] + m[2].upper(), x)}" for x in parts]
+
+
 def md():
     v = VARIANTS["default"]
     L = [f"# {NAME}", "", f"**{v['title']}**", "", v["tagline"], ""]
@@ -948,7 +969,7 @@ def md():
     L.append("")
     L.append(f"> {v['availability']}")
     L.append("")
-    L.append("**[Contribute to vibey](#open-source)** · [Hire me for a fixed-scope project](#fixed-scope-engagements) · "
+    L.append("**[Try vibey](#open-source)** · [Hire me for a fixed-scope project](#fixed-scope-engagements) · "
              "[Hire me full-time](#experience)")
     L.append("")
     L.append(v["summary"])
@@ -957,57 +978,49 @@ def md():
     L += [
         "## Open source",
         "",
-        f"**[vibey]({VIBEY})** is where most of my current work happens. AI coding agents write code fast; shipping it "
-        "well still takes an engineer. vibey does that part as a copilot for your Claude Code or Codex session: it "
-        "questions you until the specification is testable, plans the work, builds each piece in its own git "
-        "worktree, runs the checks, repairs what fails, and brings the result back for your decision. Every question "
-        "and decision goes into a PostgreSQL ledger, so a crash or an empty credit balance loses nothing.",
+        f"**[vibey]({VIBEY})** is a free AI principal software engineer. AI coding agents write code fast, but shipping "
+        "it well still takes an engineer. vibey does that part beside your Claude Code or Codex session.",
+        "",
+        "- **It asks first.** You accept a testable specification before anything is built.",
+        "- **It builds and checks.** Each piece gets its own git worktree. vibey runs the checks, repairs what fails "
+        "and brings the result back for your decision.",
+        "- **It keeps a record.** Every question and decision goes into a PostgreSQL ledger, so a crash or an empty "
+        "credit balance loses nothing.",
+        "",
+        "**Try it** on macOS or Linux. Log in to Claude Code first, because vibey builds with it by default. One command "
+        "sets up the rest:",
         "",
         "```bash",
         "curl -fsSL https://raw.githubusercontent.com/the-vibey-project/vibey/main/scripts/install.sh | sh -s -- --full",
         "```",
         "",
-        f"That sets up everything on macOS or Linux, and the [install guide]({VIBEY}#install) says what it adds and how "
-        f"to skip parts. The [design paper]({PAPER_URL}) explains why it works the way it does.",
+        f"The [install guide]({VIBEY}#install) says what it adds and how to skip parts. Then walk through "
+        f"[a first project]({JOIN_ME}). Spending has no cap until you set one.",
         "",
-        "**Good ways in, if you'd like to help:**",
+        f"[Documentation]({VIBEY_DOCS}) · [Design paper]({PAPER_URL}) · "
+        f"[Contributing guide]({VIBEY}/blob/develop/CONTRIBUTING.md)",
         "",
-        "- **Add an engine.** Each coding agent runs behind one engine contract, checked by a conformance suite "
-        "(`vibey doctor --conformance`). Another agent CLI is a well-bounded first contribution.",
-        "- **Write a skill.** vibey-skills is a 153-plugin Claude Code marketplace, and a plugin is mostly Markdown. "
-        "If you know a field well, that knowledge is useful there.",
-        "- **Try to break it.** Run it on a real repository and open an issue for whatever surprised you. "
-        f"The [contributing guide]({VIBEY}/blob/develop/CONTRIBUTING.md) is command-level, and it treats anything "
-        "unclear as a bug in the guide.",
+        f"**[engineering-influence]({EI})** turns an idea into a complete non-fiction book or novel, with nobody in the "
+        "loop. A free model on your own machine does the writing, and a book takes 9 to 12 hours.",
         "",
-        f"[Contributing]({VIBEY}/blob/develop/CONTRIBUTING.md) · [Open issues]({VIBEY}/issues) · "
-        f"[Docs]({VIBEY_DOCS}) · [Volunteer with me]({JOIN_ME})",
-        "",
-        "**This repository is a small tool too.** [`tools/build_resume.py`](tools/build_resume.py) is one Python "
-        "file that renders this page, the PDF, Word and text résumés, a [JSON Resume](resume.json) file and "
-        "[`llms.txt`](llms.txt) from a single set of facts, so no format can drift from another. The code is MIT; "
-        "fork it for your own résumé.",
-        "",
-        f"**[engineering-influence]({EI})** writes books. Give it an idea and it writes a complete book, "
-        "non-fiction or a novel, with nobody in the loop, then builds what Amazon KDP asks for: interior PDF, EPUB, "
-        "covers, listing and a quality report. A free model on your own machine does the writing, a book takes 9 to "
-        "12 hours, and `--resume` picks up after a crash without redoing finished work. You read the book before you "
-        "publish it; nothing is uploaded for you.",
-        "",
-        "```bash",
-        "uv tool install engineering-influence    # then: ei doctor --ready",
-        "```",
+        "- **You get what Amazon KDP asks for:** the interior PDF, the EPUB, the covers, the listing and a quality "
+        "report.",
+        "- **A crash costs nothing.** `--resume` picks up without redoing finished work.",
+        "- **You read it first.** Nothing is uploaded for you.",
         "",
         f"[Source and install guide]({EI}) · [Package on PyPI]({EI_PYPI}) · "
         f"[Decision records]({EI}/tree/main/docs/adr)",
         "",
-        f"**[Arcadia]({ARCADIA})** is the newest. It is your own course site, free to run: it turns Markdown, DOCX, "
-        "EPUB or LaTeX into short lessons with graded practice, a daily review, quizzes, grades and certificates "
-        "anyone can verify, and serves them from Cloudflare's free plan for $0 a month. Payments, email and "
-        "narration are optional. It is the open-source engine behind "
+        f"**[Arcadia]({ARCADIA})** is your own course site, for $0 a month on Cloudflare's free plan. It turns Markdown, "
+        "DOCX, EPUB or LaTeX into short lessons. Learners get graded practice, a daily review, quizzes, grades and "
+        "certificates that anyone can verify. Payments, email and narration are optional. It is the engine behind "
         f"[Learn with Adam]({LEARN}), where I teach from my own books.",
         "",
         f"[Source and quick start]({ARCADIA}#quick-start) · [Decision records]({ARCADIA}/tree/develop/docs/adr)",
+        "",
+        "**This résumé is open source too.** One Python file, [`tools/build_resume.py`](tools/build_resume.py), makes "
+        "this page, the PDF, Word and text versions, [`resume.json`](resume.json) and [`llms.txt`](llms.txt) from one "
+        "set of facts, so they always agree. The code is MIT, so you can fork it for your own résumé.",
         "",
     ]
 
@@ -1021,7 +1034,8 @@ def md():
         L.append(f"**{e['role']}** · {span(e['start'], e['end'])} · {e['loc']}")
         L.append("")
         # The README has no page limit, so it shows every bullet of the volunteer entry in full.
-        L += [f"- {b}" for b in (list(e["bullets"].values()) if e["key"] == "apologist" else bullets)]
+        for b in (list(e["bullets"].values()) if e["key"] == "apologist" else bullets):
+            L += readable(b)
         L.append("")
     L += ["### Earlier experience", ""]
     for org, role, loc, s, e, line in EARLIER:
@@ -1337,7 +1351,8 @@ def llms_txt():
              "session, with an append-only PostgreSQL ledger; MIT; pip install vibey-engine")
     L.append(f"- [vibey documentation]({VIBEY_DOCS}): install, architecture, decision records")
     L.append(f"- [Ledger-Mediated Orchestration (paper)]({PAPER_URL}): vibey's design (not peer reviewed)")
-    L.append(f"- [Contribute to vibey]({VIBEY}/blob/develop/CONTRIBUTING.md): how to start")
+    L.append(f"- [Try vibey]({JOIN_ME}): a first project, step by step")
+    L.append(f"- [Contributing guide]({VIBEY}/blob/develop/CONTRIBUTING.md): how to change vibey itself")
     L.append(f"- [engineering-influence]({EI}): writes a complete book from an idea on a free local model and "
              "builds the KDP package; MIT; pip install engineering-influence")
     L.append(f"- [Arcadia]({ARCADIA}): your own course site, free to run on Cloudflare's free plan; graded practice, "

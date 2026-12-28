@@ -1,10 +1,8 @@
 # Contributing
 
-This repository holds one person's résumé, so most contributions belong somewhere else. Here is where each kind of help lands best.
+This repository holds one person's résumé, so there are two useful things to do here: report a mistake, or reuse the builder.
 
-## Want to work on open source with me?
-
-Head to **[vibey](https://github.com/the-vibey-project/vibey)**. Its [contributing guide](https://github.com/the-vibey-project/vibey/blob/develop/CONTRIBUTING.md) walks through setup, the branch model and the quality gates command by command. Good first contributions are a new engine adapter, a skill plugin, or an issue describing what surprised you when you ran it on a real repository. If you'd like to help in a broader way, see [vibewithadam.matthewsteinberger.com/join-me](https://vibewithadam.matthewsteinberger.com/join-me).
+**Looking for vibey?** [Try a first project](https://vibewithadam.matthewsteinberger.com/join-me), or go to [its repository](https://github.com/the-vibey-project/vibey). To change vibey itself, read its [contributing guide](https://github.com/the-vibey-project/vibey/blob/develop/CONTRIBUTING.md).
 
 ## Found a problem with this résumé?
 
