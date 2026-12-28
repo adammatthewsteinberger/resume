@@ -24,8 +24,8 @@ GitHub, PyPI, and the-vibey-project/vibey at main e33b15431, version 1.0.1 (vibe
 2026-12-27: 141 ADRs in docs/architecture/decisions, 1,626 merged PRs, 153 vibey-skills plugins (157 in the
 marketplace with vibey-gh's four), chaos test at tests/infrastructure/db/test_chaos.py (500 jobs, 8 workers, each
 claim abandoned with probability 0.2), 100% branch-coverage floors on eight of nine layers in ci.yml). vibey's
-version line was renumbered before 1.0, so no release count is given. Its start month, July 2026, is the author's
-own; the first commit in the history is 2026-08-09.
+version line was renumbered before 1.0, so no release count is given. Its start month is August 2026; the first
+commit in the history is 2026-08-09.
 engineering-influence figures measured 2026-12-05 at v1.0.1 (first commit 2026-11-03, v1.0.0
 2026-11-25): 56,606 lines under src/, 5,108 test functions, 18 ADRs, fail_under = 100 with branch
 coverage in pyproject.toml. Arcadia figures measured 2026-12-13 at origin/develop 89aa979 (public, MIT; 12 commits
@@ -104,7 +104,7 @@ CONTACT = [
 EXPERIENCE = [
     {
         "key": "vibey", "org": "The vibey project (open source)", "loc": "Greenville, SC",
-        "role": "Creator and maintainer", "start": "2026-07", "end": None,
+        "role": "Creator and maintainer", "start": "2026-08", "end": None,
         "url": VIBEY, "kind": "project", "project": "vibey",
         "keywords": ["agent orchestration", "PostgreSQL", "Python", "TypeScript", "book generation", "course platform", "MIT"],
         "bullets": {
