@@ -20,9 +20,12 @@ freelance, industry). They change the title, summary, highlights, skill order an
 appear. They never change a fact. Bullets are written once, in EXPERIENCE, and referenced by key.
 
 Sources of truth: LinkedIn profile export (2026-08-18), vibewithadam.matthewsteinberger.com,
-GitHub, PyPI, and the-vibey-project/vibey at vibey-v4.2.0 (vibey figures measured 2026-10-07:
-86 ADRs, 25 releases, 596 merged PRs, 149-plugin skills marketplace, chaos test at
-tests/infrastructure/db/test_chaos.py, 100% branch-coverage floors in ci.yml).
+GitHub, PyPI, and the-vibey-project/vibey at main e33b15431, version 1.0.1 (vibey figures measured
+2026-12-27: 141 ADRs in docs/architecture/decisions, 1,626 merged PRs, 153 vibey-skills plugins (157 in the
+marketplace with vibey-gh's four), chaos test at tests/infrastructure/db/test_chaos.py (500 jobs, 8 workers, each
+claim abandoned with probability 0.2), 100% branch-coverage floors on eight of nine layers in ci.yml). vibey's
+version line was renumbered before 1.0, so no release count is given. Its start month, July 2026, is the author's
+own; the first commit in the history is 2026-08-09.
 engineering-influence figures measured 2026-12-05 at v1.0.1 (first commit 2026-11-03, v1.0.0
 2026-11-25): 56,606 lines under src/, 5,108 test functions, 18 ADRs, fail_under = 100 with branch
 coverage in pyproject.toml. Arcadia figures measured 2026-12-13 at origin/develop 89aa979 (public, MIT; 12 commits
@@ -100,23 +103,25 @@ CONTACT = [
 # Dates are YYYY-MM or YYYY; end=None means Present.
 EXPERIENCE = [
     {
-        "key": "vibey", "org": "The Vibey Project (open source)", "loc": "Greenville, SC",
-        "role": "Creator and maintainer", "start": "2026-08", "end": None,
+        "key": "vibey", "org": "The vibey project (open source)", "loc": "Greenville, SC",
+        "role": "Creator and maintainer", "start": "2026-07", "end": None,
         "url": VIBEY, "kind": "project", "project": "vibey",
         "keywords": ["agent orchestration", "PostgreSQL", "Python", "TypeScript", "book generation", "course platform", "MIT"],
         "bullets": {
-            "what": "**vibey & krypton** _(MIT; on PyPI as vibey-engine)_. Built as a Claude Code and Codex replacement: "
-                    "completely free, censorship-free, and open to everyone. Writes code the way a principal software "
-                    "engineer does so users get rigorous, production-grade quality instead of code slop, completely "
-                    "free of charge—architected as an AGI platform with superintelligence coming soon.",
+            "what": "**vibey** _(MIT; on PyPI as vibey-engine)_. A free and open-source AI principal software "
+                    "engineer: a copilot for a Claude Code or Codex session that takes work from the first question "
+                    "to reviewed code. It questions you until the specification is testable, builds each piece in "
+                    "its own git worktree, runs the checks, repairs what fails, and brings the result back for your "
+                    "decision. **First stable release in December 2026.**",
             "ledger": "**Nothing is lost when an agent dies.** Every decision, finding and handoff is a row in an "
                       "append-only PostgreSQL ledger. Workers claim jobs under SKIP LOCKED leases, and a handoff to "
-                      "another vendor must pass a model-free no-loss check or it retries, escalates or waits for a "
-                      "person. A chaos test runs 500 jobs on 8 workers, crashes a fifth of them mid-job, and passes "
-                      "only if **no job is lost or run twice**.",
-            "gates": "**Held to its own gates.** 100% branch-coverage floors in CI, 86 architecture decision records, "
-                     "and a Helm chart (KEDA, kopf operator) installed on minikube in CI. In its first two months: 596 "
-                     "merged pull requests and 25 releases. The design is a paper; the documentation is a book.",
+                      "another engine must pass a model-free no-loss check or it retries, escalates or waits for a "
+                      "person. A chaos test runs 500 jobs on 8 workers, abandons one claim in five mid-job, and "
+                      "passes only if **no job is lost or committed twice**.",
+            "gates": "**Held to its own gates.** 100% branch-coverage floors in CI on eight of nine layers, 141 "
+                     "architecture decision records, and a Helm chart (KEDA, kopf operator) installed on minikube in "
+                     "CI. More than 1,600 merged pull requests by December 2026. The design is a paper; the "
+                     "documentation is a book.",
             "ei": "**engineering-influence** _(MIT; on PyPI)_. Writes a complete book on a free local model and "
                   "builds the KDP package: **9 to 12 hours per book**, resumable after a crash, reviewed by a "
                   "person before publication. A 100% branch-coverage gate; **stable 1.0 in three weeks.**",
@@ -280,12 +285,11 @@ EARLIER = [
 
 OPEN_SOURCE = [
     ("vibey", VIBEY,
-     "A Claude Code and Codex killer: completely free, censorship-free, open-source conductor for AI coding agents, "
-     "five engine runners, the vibey-gh release tool, vibey-bootstrap and krypton apps for desktop, mobile, web and "
-     "VS Code. Writes code like a principal software engineer with quality over slop, built toward AGI with "
-     "superintelligence coming soon. MIT; pip install vibey-engine."),
+     "A free and open-source AI principal software engineer: a copilot for a Claude Code or Codex session that takes "
+     "work from the first question to reviewed code. Python and PostgreSQL, with the vibey-gh release tool and "
+     "vibey-bootstrap in the same install. MIT; pip install vibey-engine."),
     ("vibey-skills", VIBEY,
-     "A 149-plugin Claude Code skills marketplace, shipped inside vibey."),
+     "A 153-plugin Claude Code skills marketplace, shipped inside vibey."),
 ]
 
 PUBLICATIONS = [
@@ -521,24 +525,23 @@ VARIANTS = {
         "stem": "adam-steinberger-resume",
         "label": "FOSS developers",
         "title": "Staff Software Engineer · AI platforms, identity and agent infrastructure",
-        "tagline": "Creator of vibey and krypton: a free, censorship-free Claude Code and Codex killer that writes "
-                   "code like a principal engineer without slop, built toward AGI with superintelligence coming soon.",
+        "tagline": "Creator of vibey, a free and open-source AI principal software engineer that works beside Claude "
+                   "Code and Codex, from the first question to reviewed code.",
         "availability": "Available now for Staff+ engineering roles and fixed-scope contract work. Albany, NY, Greenville, SC or US remote.",
         "summary": "For 14 years I've built production software for insurance, lending, healthcare and security teams. "
-                   "Lately I build krypton and the vibey engine in the open: a completely free, censorship-free Claude "
-                   "Code and Codex killer meant to replace both and open to everyone. It writes code the way a principal "
-                   "software engineer does so developers get quality code rather than slop, completely free of charge, "
-                   "paving the way to an AGI platform with superintelligence coming soon. I write architecture down before "
-                   "code, enforce 100% branch coverage, and ship systems with no lost jobs.",
+                   "Lately I build vibey in the open: a free AI principal software engineer that works as a copilot "
+                   "for a Claude Code or Codex session. It asks first, builds in isolation, checks its work and leaves "
+                   "the last word to a person. I write architecture down before code, put branch-coverage floors in "
+                   "CI, and train the people who inherit what I build.",
         "highlights": [
-            "**Claude Code & Codex replacement.** Built krypton and vibey engine completely free, censorship-free and "
-            "open to everyone, writing code like a principal software engineer with quality over slop.",
+            "**vibey, in public.** Creator of a free and open-source AI principal software engineer. Its chaos test "
+            "abandons one job claim in five and passes only if no job is lost or committed twice.",
             "**Platforms other teams adopted.** Sole architect of a policy-enforced LLM gateway that three product "
             "teams moved onto, and they retired the credentials their apps held. My platform library runs in 17+ repositories.",
             "**Identity at depth.** Sole author of two identity-governance-as-code control planes (40 resource kinds, "
             "multi-tenant, no stored tenant secrets) and advisor to a SOX-regulated enterprise of about 5,700 identities.",
-            "**Open source, in public.** Creator of vibey, whose chaos test crashes a fifth of its workers mid-job and "
-            "passes only if no job is lost or run twice, and of Arcadia, a course-site engine that is free to run.",
+            "**More open source.** engineering-influence writes a complete book on a local model, and Arcadia is a "
+            "course-site engine that is free to run. Both are MIT-licensed.",
         ],
         "pdf_omit": {"vizius": ["also", "library", "reports"], "llc": ["review"]},
         "skills": ["ai", "identity", "security", "platform", "languages"],
@@ -564,9 +567,9 @@ VARIANTS = {
         "summary": "For 14 years I've built production software for insurance, lending, healthcare and security "
                    "teams. Now I sell that work as fixed-scope engagements. I've delivered two RAG chatbots in "
                    "30 days each, reviewed a 59,000-line codebase in 10 hours, and architected an AI gateway that "
-                   "three product teams adopted. I also build krypton and the vibey engine as a free, censorship-free "
-                   "Claude Code and Codex killer that writes code like a principal software engineer, architected as an "
-                   "AGI platform with superintelligence coming soon.",
+                   "three product teams adopted. I also created vibey, a free and open-source AI principal software "
+                   "engineer: it questions you until the specification is testable, checks the work and brings it "
+                   "back for your decision, which is how I run an engagement too.",
         "highlights": [
             "**Fast from zero.** Two RAG chatbots delivered in 30 days each, one fully self-hosted so no data left "
             "the client's servers; a 59,000-line codebase reviewed in 10 hours with a phased roadmap.",
@@ -597,17 +600,16 @@ VARIANTS = {
                    "tests, and the code is open.",
         "availability": "Available now for engineering roles at universities and research groups. Albany, NY, Greenville, SC or US remote.",
         "summary": "For 14 years I've built production software, and lately I've written it up as carefully as I "
-                   "build it. vibey's design is a paper, its decisions are 86 architecture decision records, its "
-                   "documentation is a book, and its chaos test passes only if no job is lost or run twice. I built "
-                   "krypton and vibey as an open, censorship-free Claude Code and Codex replacement that writes code like "
-                   "a principal software engineer without code slop—advancing towards AGI with superintelligence coming soon. "
+                   "build it. I created vibey, a free and open-source AI principal software engineer. Its design is a "
+                   "paper, its decisions are 141 architecture decision records, its documentation is a book, and its "
+                   "chaos test passes only if no job is lost or committed twice. "
                    "I also built an open-source course platform with spaced-repetition review and verifiable "
                    "certificates, wrote a plain-English book on RAG chatbots and mentored engineers across three projects.",
         "highlights": [
-            "**Design written as a paper.** vibey's design is published as a paper (not peer reviewed), backed by 86 "
+            "**Design written as a paper.** vibey's design is published as a paper (not peer reviewed), backed by 141 "
             "architecture decision records and documentation written as a book.",
-            "**Claims pinned by tests.** A chaos test runs 500 jobs on 8 workers, crashes a fifth of them mid-job, "
-            "and passes only if no job is lost or run twice; CI holds 100% branch-coverage floors.",
+            "**Claims pinned by tests.** A chaos test runs 500 jobs on 8 workers, abandons one claim in five mid-job, "
+            "and passes only if no job is lost or committed twice; CI holds 100% branch-coverage floors.",
             "**Teaching.** Trained the junior developer who now owns a 20-service platform, wrote the Security-First "
             "Scrum framework and training manuals, and mentored junior developers on three projects.",
             "**Open and licensed.** vibey and Arcadia are MIT-licensed, résumé content is CC BY 4.0, and anyone can volunteer.",
@@ -635,9 +637,8 @@ VARIANTS = {
                    "healthcare and cybersecurity. I architect AI platforms whose identity, audit and supply-chain "
                    "controls hold up to review: workload identity instead of stored secrets, hash-chained audit "
                    "trails, signed builds with SBOMs, policy-as-code admission, and governance reconciled from Git. "
-                   "I build krypton and the vibey engine as a free, censorship-free Claude Code and Codex killer that "
-                   "writes code like a principal software engineer rather than slop, built toward an AGI platform with "
-                   "superintelligence coming soon. I also wrote a white paper on export-control compliance.",
+                   "I created vibey, a free and open-source AI principal software engineer that records every decision "
+                   "in a ledger the database refuses to rewrite and waits for a person at each approval. I also wrote a white paper on export-control compliance.",
         "highlights": [
             "**Platforms other teams adopted.** Sole architect of a policy-enforced LLM gateway that three product "
             "teams moved onto, and they retired their app-held credentials. My platform library runs in 17+ repositories.",
@@ -671,9 +672,9 @@ VARIANTS = {
         "summary": "For 14 years I've built production software for insurance, lending, healthcare and security "
                    "teams. Recently that has included non-profit work: a fully self-hosted RAG chatbot delivered in "
                    "30 days, web push notifications delivered in 5 billable hours against a 30-hour estimate, and, "
-                   "since April, volunteer architecture for The Apologist Project. In open source, I built krypton and "
-                   "the vibey engine as a free, censorship-free Claude Code and Codex killer that writes code like a principal "
-                   "engineer so mission-driven orgs get quality code instead of slop, built toward AGI with superintelligence coming soon.",
+                   "since April, volunteer architecture for The Apologist Project. In open source, I created "
+                   "vibey, a free AI principal software engineer that a small team can cap by budget and, with its "
+                   "local engine switched on, run on its own hardware.",
         "highlights": [
             "**Self-hosted AI, no outside dependencies.** A RAG chatbot for a non-profit in 30 days on Mistral-7B, "
             "FAISS and vLLM, with Grafana and Prometheus watching every token.",
@@ -707,10 +708,9 @@ VARIANTS = {
         "availability": "Available now for Staff+ engineering roles in industry. Albany, NY, Greenville, SC or US remote.",
         "summary": "For 14 years I've turned unclear business problems into production systems for insurance, lending, "
                    "healthcare, manufacturing and industrial-testing teams. Most recently I architected AI platforms "
-                   "that put language models into real operational work, and built krypton and the vibey engine as a "
-                   "Claude Code and Codex killer—completely free, censorship-free, open to everyone, and writing code "
-                   "the way a principal software engineer does so teams get quality code not slop, advancing toward an "
-                   "AGI platform with superintelligence coming soon.",
+                   "that put language models into real operational work, and created vibey, a free and "
+                   "open-source AI principal software engineer that takes work from the first question to reviewed "
+                   "code beside Claude Code and Codex.",
         "highlights": [
             "**Platforms other teams adopted.** Sole architect of a policy-enforced LLM gateway that three product "
             "teams moved onto, and they retired the credentials their apps held. My platform library runs in 17+ repositories.",
@@ -957,24 +957,24 @@ def md():
     L += [
         "## Open source",
         "",
-        f"**[vibey]({VIBEY})** is where most of my current work happens. If you've left an AI coding agent "
-        "running overnight, you've met the gap it fills. An agent can finish a task, but it can't interview you "
-        "until the spec is sharp, keep going when one vendor's credits run out, or remember what was decided after "
-        "a crash. vibey keeps all of that in a PostgreSQL ledger instead of a chat session, and moves work between "
-        "engines without losing an open question.",
+        f"**[vibey]({VIBEY})** is where most of my current work happens. AI coding agents write code fast; shipping it "
+        "well still takes an engineer. vibey does that part as a copilot for your Claude Code or Codex session: it "
+        "questions you until the specification is testable, plans the work, builds each piece in its own git "
+        "worktree, runs the checks, repairs what fails, and brings the result back for your decision. Every question "
+        "and decision goes into a PostgreSQL ledger, so a crash or an empty credit balance loses nothing.",
         "",
         "```bash",
-        "uv tool install vibey-engine    # or: pipx install vibey-engine",
+        "curl -fsSL https://raw.githubusercontent.com/the-vibey-project/vibey/main/scripts/install.sh | sh -s -- --full",
         "```",
         "",
-        f"Setup, including PostgreSQL, is in the [install guide]({VIBEY}#install). "
-        f"The [design paper]({PAPER_URL}) explains why it works the way it does.",
+        f"That sets up everything on macOS or Linux, and the [install guide]({VIBEY}#install) says what it adds and how "
+        f"to skip parts. The [design paper]({PAPER_URL}) explains why it works the way it does.",
         "",
         "**Good ways in, if you'd like to help:**",
         "",
         "- **Add an engine.** Each coding agent runs behind one engine contract, checked by a conformance suite "
         "(`vibey doctor --conformance`). Another agent CLI is a well-bounded first contribution.",
-        "- **Write a skill.** vibey-skills is a 140-plugin Claude Code marketplace, and a plugin is mostly Markdown. "
+        "- **Write a skill.** vibey-skills is a 153-plugin Claude Code marketplace, and a plugin is mostly Markdown. "
         "If you know a field well, that knowledge is useful there.",
         "- **Try to break it.** Run it on a real repository and open an issue for whatever surprised you. "
         f"The [contributing guide]({VIBEY}/blob/develop/CONTRIBUTING.md) is command-level, and it treats anything "
@@ -1150,7 +1150,7 @@ def upwork_overview():
     L += ["", "Proof:"] + [f"• {s['proof']}" for s in SERVICES]
     L += ["", "How I work:"] + [f"• {h_} {t}" for h_, t in WORKING_STYLE]
     L += ["", f"How I use AI: {AI_USE}", "",
-          "Open source: I maintain vibey, an MIT-licensed conductor for AI coding agents, so you can read the code "
+          "Open source: I maintain vibey, a free AI principal software engineer (MIT), so you can read the code "
           "I write in public before you hire me.", "",
           "Message me with the outcome you need. I'll send a short written intake, then a fixed scope and price."]
     return hook, "\n".join(L)
@@ -1321,7 +1321,7 @@ def json_resume():
         "publications": [{"name": t, "summary": d, "url": u, "releaseDate": y} for t, d, u, y in PUBLICATIONS],
         "skills": [{"name": k, "keywords": split_list(t)} for k, t in skills(v)],
         "meta": {"canonical": f"{RAW}/resume.json", "version": "v1.0.0",
-                 "lastModified": "2026-12-13"},
+                 "lastModified": "2026-12-27"},
     }
 
 
@@ -1333,8 +1333,8 @@ def llms_txt():
     L += ["Key facts, each traceable to the résumé and to public repositories:"]
     L += [f"- {plain(b)}" for b in v["highlights"]]
     L += ["", "## Open source", ""]
-    L.append(f"- [vibey]({VIBEY}): conductor for AI coding agents with an append-only PostgreSQL ledger; "
-             "MIT; pip install vibey-engine")
+    L.append(f"- [vibey]({VIBEY}): free and open-source AI principal software engineer, a copilot for a Claude Code or Codex "
+             "session, with an append-only PostgreSQL ledger; MIT; pip install vibey-engine")
     L.append(f"- [vibey documentation]({VIBEY_DOCS}): install, architecture, decision records")
     L.append(f"- [Ledger-Mediated Orchestration (paper)]({PAPER_URL}): vibey's design (not peer reviewed)")
     L.append(f"- [Contribute to vibey]({VIBEY}/blob/develop/CONTRIBUTING.md): how to start")

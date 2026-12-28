@@ -2,7 +2,7 @@
 
 **Staff Software Engineer · AI platforms, identity and agent infrastructure**
 
-Creator of vibey and krypton: a free, censorship-free Claude Code and Codex killer that writes code like a principal engineer without slop, built toward AGI with superintelligence coming soon.
+Creator of vibey, a free and open-source AI principal software engineer that works beside Claude Code and Codex, from the first question to reviewed code.
 
 Albany, NY · Greenville, SC · US remote · [+1-864-517-4117](tel:+18645174117) · [adam@matthewsteinberger.com](mailto:adam@matthewsteinberger.com) · [linkedin.com/in/adammatthewsteinberger](https://www.linkedin.com/in/adammatthewsteinberger/) · [github.com/adammatthewsteinberger](https://github.com/adammatthewsteinberger) · [vibewithadam.matthewsteinberger.com](https://vibewithadam.matthewsteinberger.com)
 
@@ -12,22 +12,22 @@ Albany, NY · Greenville, SC · US remote · [+1-864-517-4117](tel:+18645174117)
 
 **[Contribute to vibey](#open-source)** · [Hire me for a fixed-scope project](#fixed-scope-engagements) · [Hire me full-time](#experience)
 
-For 14 years I've built production software for insurance, lending, healthcare and security teams. Lately I build krypton and the vibey engine in the open: a completely free, censorship-free Claude Code and Codex killer meant to replace both and open to everyone. It writes code the way a principal software engineer does so developers get quality code rather than slop, completely free of charge, paving the way to an AGI platform with superintelligence coming soon. I write architecture down before code, enforce 100% branch coverage, and ship systems with no lost jobs.
+For 14 years I've built production software for insurance, lending, healthcare and security teams. Lately I build vibey in the open: a free AI principal software engineer that works as a copilot for a Claude Code or Codex session. It asks first, builds in isolation, checks its work and leaves the last word to a person. I write architecture down before code, put branch-coverage floors in CI, and train the people who inherit what I build.
 
 ## Open source
 
-**[vibey](https://github.com/the-vibey-project/vibey)** is where most of my current work happens. If you've left an AI coding agent running overnight, you've met the gap it fills. An agent can finish a task, but it can't interview you until the spec is sharp, keep going when one vendor's credits run out, or remember what was decided after a crash. vibey keeps all of that in a PostgreSQL ledger instead of a chat session, and moves work between engines without losing an open question.
+**[vibey](https://github.com/the-vibey-project/vibey)** is where most of my current work happens. AI coding agents write code fast; shipping it well still takes an engineer. vibey does that part as a copilot for your Claude Code or Codex session: it questions you until the specification is testable, plans the work, builds each piece in its own git worktree, runs the checks, repairs what fails, and brings the result back for your decision. Every question and decision goes into a PostgreSQL ledger, so a crash or an empty credit balance loses nothing.
 
 ```bash
-uv tool install vibey-engine    # or: pipx install vibey-engine
+curl -fsSL https://raw.githubusercontent.com/the-vibey-project/vibey/main/scripts/install.sh | sh -s -- --full
 ```
 
-Setup, including PostgreSQL, is in the [install guide](https://github.com/the-vibey-project/vibey#install). The [design paper](https://the-vibey-project.github.io/vibey/main/paper.pdf) explains why it works the way it does.
+That sets up everything on macOS or Linux, and the [install guide](https://github.com/the-vibey-project/vibey#install) says what it adds and how to skip parts. The [design paper](https://the-vibey-project.github.io/vibey/main/paper.pdf) explains why it works the way it does.
 
 **Good ways in, if you'd like to help:**
 
 - **Add an engine.** Each coding agent runs behind one engine contract, checked by a conformance suite (`vibey doctor --conformance`). Another agent CLI is a well-bounded first contribution.
-- **Write a skill.** vibey-skills is a 140-plugin Claude Code marketplace, and a plugin is mostly Markdown. If you know a field well, that knowledge is useful there.
+- **Write a skill.** vibey-skills is a 153-plugin Claude Code marketplace, and a plugin is mostly Markdown. If you know a field well, that knowledge is useful there.
 - **Try to break it.** Run it on a real repository and open an issue for whatever surprised you. The [contributing guide](https://github.com/the-vibey-project/vibey/blob/develop/CONTRIBUTING.md) is command-level, and it treats anything unclear as a bug in the guide.
 
 [Contributing](https://github.com/the-vibey-project/vibey/blob/develop/CONTRIBUTING.md) · [Open issues](https://github.com/the-vibey-project/vibey/issues) · [Docs](https://the-vibey-project.github.io/vibey/main/) · [Volunteer with me](https://vibewithadam.matthewsteinberger.com/join-me)
@@ -72,19 +72,19 @@ Each is a fixed price, quoted after the written intake. Proof and full scope for
 
 ## Highlights
 
-- **Claude Code & Codex replacement.** Built krypton and vibey engine completely free, censorship-free and open to everyone, writing code like a principal software engineer with quality over slop.
+- **vibey, in public.** Creator of a free and open-source AI principal software engineer. Its chaos test abandons one job claim in five and passes only if no job is lost or committed twice.
 - **Platforms other teams adopted.** Sole architect of a policy-enforced LLM gateway that three product teams moved onto, and they retired the credentials their apps held. My platform library runs in 17+ repositories.
 - **Identity at depth.** Sole author of two identity-governance-as-code control planes (40 resource kinds, multi-tenant, no stored tenant secrets) and advisor to a SOX-regulated enterprise of about 5,700 identities.
-- **Open source, in public.** Creator of vibey, whose chaos test crashes a fifth of its workers mid-job and passes only if no job is lost or run twice, and of Arcadia, a course-site engine that is free to run.
+- **More open source.** engineering-influence writes a complete book on a local model, and Arcadia is a course-site engine that is free to run. Both are MIT-licensed.
 
 ## Experience
 
-### The Vibey Project (open source)
-**Creator and maintainer** · Aug 2026 – Present · Greenville, SC
+### The vibey project (open source)
+**Creator and maintainer** · Jul 2026 – Present · Greenville, SC
 
-- **vibey & krypton** _(MIT; on PyPI as vibey-engine)_. Built as a Claude Code and Codex replacement: completely free, censorship-free, and open to everyone. Writes code the way a principal software engineer does so users get rigorous, production-grade quality instead of code slop, completely free of charge—architected as an AGI platform with superintelligence coming soon.
-- **Nothing is lost when an agent dies.** Every decision, finding and handoff is a row in an append-only PostgreSQL ledger. Workers claim jobs under SKIP LOCKED leases, and a handoff to another vendor must pass a model-free no-loss check or it retries, escalates or waits for a person. A chaos test runs 500 jobs on 8 workers, crashes a fifth of them mid-job, and passes only if **no job is lost or run twice**.
-- **Held to its own gates.** 100% branch-coverage floors in CI, 86 architecture decision records, and a Helm chart (KEDA, kopf operator) installed on minikube in CI. In its first two months: 596 merged pull requests and 25 releases. The design is a paper; the documentation is a book.
+- **vibey** _(MIT; on PyPI as vibey-engine)_. A free and open-source AI principal software engineer: a copilot for a Claude Code or Codex session that takes work from the first question to reviewed code. It questions you until the specification is testable, builds each piece in its own git worktree, runs the checks, repairs what fails, and brings the result back for your decision. **First stable release in December 2026.**
+- **Nothing is lost when an agent dies.** Every decision, finding and handoff is a row in an append-only PostgreSQL ledger. Workers claim jobs under SKIP LOCKED leases, and a handoff to another engine must pass a model-free no-loss check or it retries, escalates or waits for a person. A chaos test runs 500 jobs on 8 workers, abandons one claim in five mid-job, and passes only if **no job is lost or committed twice**.
+- **Held to its own gates.** 100% branch-coverage floors in CI on eight of nine layers, 141 architecture decision records, and a Helm chart (KEDA, kopf operator) installed on minikube in CI. More than 1,600 merged pull requests by December 2026. The design is a paper; the documentation is a book.
 - **engineering-influence** _(MIT; on PyPI)_. Writes a complete book on a free local model and builds the KDP package: **9 to 12 hours per book**, resumable after a crash, reviewed by a person before publication. A 100% branch-coverage gate; **stable 1.0 in three weeks.**
 - **Arcadia** _(MIT)_. Your own course site, free to run at **$0 a month** on Cloudflare's free plan: turns Markdown, DOCX, EPUB or LaTeX into lessons with graded practice, a daily review, quizzes, grades and verifiable certificates. About 45k lines of TypeScript, 1,100+ tests, 14 architecture decision records, and a fresh public history guarded by a privacy scan. It is the engine behind Learn with Adam.
 

@@ -10,7 +10,7 @@ Platform rules this kit keeps: every proposal is written and sent by a person; n
 AI Platform Engineer | RAG, LLM Gateways, Okta/Entra & AI Security
 ```
 
-**Overview. The first 242 characters show before "more"** (3,256 / 5,000 characters)
+**Overview. The first 242 characters show before "more"** (3,253 / 5,000 characters)
 
 ```text
 I put AI into production for teams that can't afford a leak: RAG chatbots on your own documents, LLM gateways with spend caps and audit trails, and security reviews that find the gaps first. 14 years in production; written-first, fixed-scope.
@@ -39,7 +39,7 @@ How I work:
 
 How I use AI: I build with AI coding agents, run through vibey under the same tests and review gates I would hold a person to. I scope, review and sign off on every deliverable myself, and I will tell you which parts were agent-assisted. For sensitive work I switch off any platform or vendor setting that would let your code or messages train a model.
 
-Open source: I maintain vibey, an MIT-licensed conductor for AI coding agents, so you can read the code I write in public before you hire me.
+Open source: I maintain vibey, a free AI principal software engineer (MIT), so you can read the code I write in public before you hire me.
 
 Message me with the outcome you need. I'll send a short written intake, then a fixed scope and price.
 ```
